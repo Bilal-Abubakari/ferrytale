@@ -1,0 +1,156 @@
+{
+  "$schema": "../../schema/level.schema.json",
+  "id": "w1-05",
+  "world": 1,
+  "index": 5,
+  "title": "Many Hands",
+  "intro": "Biscuit the dog barks at the wolf. Either rower can keep the peace.",
+  "par": 9,
+  "entities": [
+    {
+      "id": "farmer",
+      "kind": "farmer",
+      "name": "Farmer Fern",
+      "tags": [
+        "human"
+      ],
+      "emoji": "🧑‍🌾",
+      "weightKg": 75,
+      "canRow": true
+    },
+    {
+      "id": "kid",
+      "kind": "kid",
+      "name": "Little Tam",
+      "tags": [
+        "human"
+      ],
+      "emoji": "🧒",
+      "weightKg": 30,
+      "canRow": true
+    },
+    {
+      "id": "wolf",
+      "kind": "wolf",
+      "emoji": "🐺",
+      "weightKg": 40,
+      "canRow": false,
+      "tags": []
+    },
+    {
+      "id": "goat",
+      "kind": "goat",
+      "emoji": "🐐",
+      "weightKg": 30,
+      "canRow": false,
+      "tags": []
+    },
+    {
+      "id": "cabbage",
+      "kind": "cabbage",
+      "emoji": "🥬",
+      "weightKg": 2,
+      "canRow": false,
+      "tags": []
+    },
+    {
+      "id": "dog",
+      "kind": "dog",
+      "name": "Biscuit",
+      "emoji": "🐕",
+      "weightKg": 20,
+      "canRow": false,
+      "tags": []
+    }
+  ],
+  "boats": [
+    {
+      "id": "boat",
+      "seats": 2,
+      "requiresRower": true,
+      "location": "left"
+    }
+  ],
+  "constraints": [
+    {
+      "type": "unattendedPair",
+      "a": {
+        "ids": [
+          "wolf"
+        ]
+      },
+      "b": {
+        "ids": [
+          "goat"
+        ]
+      },
+      "guardian": {
+        "tags": [
+          "human"
+        ]
+      },
+      "message": "The wolf chases the goat when nobody is watching!",
+      "effect": "chase"
+    },
+    {
+      "type": "unattendedPair",
+      "a": {
+        "ids": [
+          "goat"
+        ]
+      },
+      "b": {
+        "ids": [
+          "cabbage"
+        ]
+      },
+      "guardian": {
+        "tags": [
+          "human"
+        ]
+      },
+      "message": "Left alone, the goat munches the cabbage.",
+      "effect": "munch"
+    },
+    {
+      "type": "unattendedPair",
+      "a": {
+        "ids": [
+          "dog"
+        ]
+      },
+      "b": {
+        "ids": [
+          "wolf"
+        ]
+      },
+      "guardian": {
+        "tags": [
+          "human"
+        ]
+      },
+      "message": "Biscuit and the wolf start a barking match!",
+      "effect": "bark"
+    },
+    {
+      "type": "unattendedPair",
+      "a": {
+        "ids": [
+          "wolf"
+        ]
+      },
+      "b": {
+        "ids": [
+          "kid"
+        ]
+      },
+      "guardian": {
+        "ids": [
+          "farmer"
+        ]
+      },
+      "message": "The wolf chases Little Tam around the field! Only the farmer can calm it.",
+      "effect": "chase"
+    }
+  ]
+}

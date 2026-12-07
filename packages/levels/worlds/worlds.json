@@ -1,0 +1,16 @@
+[
+  { "world": 1, "slug": "meadow-ferry", "name": "Meadow Ferry", "biome": "Sunny farmland", "mechanic": "Unattended pairs", "ruleCard": "pairs",
+    "palette": { "water": "#4fb3c9", "sky": "#ffe9b8", "land": "#8fcf6a", "accent": "#ff8c42" } },
+  { "world": 2, "slug": "heavy-hearts-harbor", "name": "Heavy Hearts Harbor", "biome": "Fishing village", "mechanic": "Weight limits", "ruleCard": "weight",
+    "palette": { "water": "#2f8fb3", "sky": "#cfe8f7", "land": "#d9c29a", "accent": "#e8505b" } },
+  { "world": 3, "slug": "witchwood-bayou", "name": "Witchwood Bayou", "biome": "Misty swamp with fireflies", "mechanic": "Outnumbering", "ruleCard": "outnumber",
+    "palette": { "water": "#3e6b5a", "sky": "#9b8bc4", "land": "#5c7a45", "accent": "#c6f56b" } },
+  { "world": 4, "slug": "castle-couples", "name": "Castle Couples", "biome": "Medieval moat", "mechanic": "Jealous couples", "ruleCard": "couples",
+    "palette": { "water": "#3b7fa6", "sky": "#f3d9e8", "land": "#9aa86b", "accent": "#d4a017" } },
+  { "world": 5, "slug": "family-rapids", "name": "Family Rapids", "biome": "Jungle river", "mechanic": "Guardian rules", "ruleCard": "guardian",
+    "palette": { "water": "#2aa38b", "sky": "#d6f2c4", "land": "#3f8f3a", "accent": "#ffb627" } },
+  { "world": 6, "slug": "lantern-night", "name": "Lantern Night", "biome": "Moonlit river", "mechanic": "Time budget", "ruleCard": "time",
+    "palette": { "water": "#1d3557", "sky": "#2b2d5c", "land": "#3d4f6b", "accent": "#ffd166" } },
+  { "world": 7, "slug": "storm-delta", "name": "Storm Delta", "biome": "Stormy archipelago", "mechanic": "Islands, currents and two boats", "ruleCard": "currents",
+    "palette": { "water": "#4a6670", "sky": "#8d99a6", "land": "#6b705c", "accent": "#5ec8f2" } }
+]

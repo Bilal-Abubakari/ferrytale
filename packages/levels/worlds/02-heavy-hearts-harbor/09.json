@@ -1,0 +1,115 @@
+{
+  "$schema": "../../schema/level.schema.json",
+  "id": "w2-09",
+  "world": 2,
+  "index": 9,
+  "title": "Grandpa's Day Out",
+  "intro": "Grandpa Jo is coming to the regatta, and so are Biscuit and Pepper.",
+  "par": 11,
+  "entities": [
+    {
+      "id": "father",
+      "kind": "father",
+      "name": "Captain Hugo",
+      "tags": [
+        "person"
+      ],
+      "emoji": "👨",
+      "weightKg": 80,
+      "canRow": true
+    },
+    {
+      "id": "mother",
+      "kind": "mother",
+      "name": "Mara",
+      "tags": [
+        "person"
+      ],
+      "emoji": "👩",
+      "weightKg": 60,
+      "canRow": true
+    },
+    {
+      "id": "pip",
+      "kind": "daughter",
+      "name": "Pip",
+      "tags": [
+        "person"
+      ],
+      "emoji": "👧",
+      "weightKg": 40,
+      "canRow": true
+    },
+    {
+      "id": "wren",
+      "kind": "daughter",
+      "name": "Wren",
+      "tags": [
+        "person"
+      ],
+      "emoji": "👧",
+      "weightKg": 40,
+      "canRow": true
+    },
+    {
+      "id": "grandpa",
+      "kind": "grandpa",
+      "name": "Grandpa Jo",
+      "tags": [
+        "person"
+      ],
+      "emoji": "👴",
+      "weightKg": 70,
+      "canRow": true
+    },
+    {
+      "id": "dog",
+      "kind": "dog",
+      "name": "Biscuit",
+      "emoji": "🐕",
+      "weightKg": 20,
+      "canRow": false,
+      "tags": []
+    },
+    {
+      "id": "cat",
+      "kind": "cat",
+      "name": "Pepper",
+      "emoji": "🐈",
+      "weightKg": 10,
+      "canRow": false,
+      "tags": []
+    }
+  ],
+  "boats": [
+    {
+      "id": "boat",
+      "seats": 2,
+      "requiresRower": true,
+      "location": "left",
+      "maxWeightKg": 100
+    }
+  ],
+  "constraints": [
+    {
+      "type": "unattendedPair",
+      "a": {
+        "ids": [
+          "dog"
+        ]
+      },
+      "b": {
+        "ids": [
+          "cat"
+        ]
+      },
+      "guardian": {
+        "tags": [
+          "person"
+        ]
+      },
+      "message": "Biscuit chases Pepper around the dock!",
+      "effect": "chase"
+    }
+  ]
+}

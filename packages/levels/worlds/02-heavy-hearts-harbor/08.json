@@ -1,0 +1,103 @@
+{
+  "$schema": "../../schema/level.schema.json",
+  "id": "w2-08",
+  "world": 2,
+  "index": 8,
+  "title": "Gull Patrol",
+  "intro": "The whole family and the gull. 80 kg is a tight squeeze.",
+  "par": 11,
+  "entities": [
+    {
+      "id": "father",
+      "kind": "father",
+      "name": "Captain Hugo",
+      "tags": [
+        "person"
+      ],
+      "emoji": "👨",
+      "weightKg": 80,
+      "canRow": true
+    },
+    {
+      "id": "mother",
+      "kind": "mother",
+      "name": "Mara",
+      "tags": [
+        "person"
+      ],
+      "emoji": "👩",
+      "weightKg": 60,
+      "canRow": true
+    },
+    {
+      "id": "pip",
+      "kind": "daughter",
+      "name": "Pip",
+      "tags": [
+        "person"
+      ],
+      "emoji": "👧",
+      "weightKg": 40,
+      "canRow": true
+    },
+    {
+      "id": "wren",
+      "kind": "daughter",
+      "name": "Wren",
+      "tags": [
+        "person"
+      ],
+      "emoji": "👧",
+      "weightKg": 40,
+      "canRow": true
+    },
+    {
+      "id": "gull",
+      "kind": "gull",
+      "emoji": "🐦",
+      "weightKg": 5,
+      "canRow": false,
+      "tags": []
+    },
+    {
+      "id": "fish",
+      "kind": "fish",
+      "name": "Fish basket",
+      "emoji": "🐟",
+      "weightKg": 15,
+      "canRow": false,
+      "tags": []
+    }
+  ],
+  "boats": [
+    {
+      "id": "boat",
+      "seats": 2,
+      "requiresRower": true,
+      "location": "left",
+      "maxWeightKg": 80
+    }
+  ],
+  "constraints": [
+    {
+      "type": "unattendedPair",
+      "a": {
+        "ids": [
+          "gull"
+        ]
+      },
+      "b": {
+        "ids": [
+          "fish"
+        ]
+      },
+      "guardian": {
+        "tags": [
+          "person"
+        ]
+      },
+      "message": "The gull swoops in and steals a fish!",
+      "effect": "swoop"
+    }
+  ]
+}

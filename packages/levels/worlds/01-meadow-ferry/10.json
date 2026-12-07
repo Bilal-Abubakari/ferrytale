@@ -1,0 +1,196 @@
+{
+  "$schema": "../../schema/level.schema.json",
+  "id": "w1-10",
+  "world": 1,
+  "index": 10,
+  "title": "Market Day",
+  "intro": "Everything is going to market today. Little Tam is coming to help.",
+  "par": 13,
+  "entities": [
+    {
+      "id": "farmer",
+      "kind": "farmer",
+      "name": "Farmer Fern",
+      "tags": [
+        "human"
+      ],
+      "emoji": "🧑‍🌾",
+      "weightKg": 75,
+      "canRow": true
+    },
+    {
+      "id": "kid",
+      "kind": "kid",
+      "name": "Little Tam",
+      "tags": [
+        "human"
+      ],
+      "emoji": "🧒",
+      "weightKg": 30,
+      "canRow": true
+    },
+    {
+      "id": "wolf",
+      "kind": "wolf",
+      "emoji": "🐺",
+      "weightKg": 40,
+      "canRow": false,
+      "tags": []
+    },
+    {
+      "id": "goat",
+      "kind": "goat",
+      "emoji": "🐐",
+      "weightKg": 30,
+      "canRow": false,
+      "tags": []
+    },
+    {
+      "id": "cabbage",
+      "kind": "cabbage",
+      "emoji": "🥬",
+      "weightKg": 2,
+      "canRow": false,
+      "tags": []
+    },
+    {
+      "id": "cat",
+      "kind": "cat",
+      "name": "Pepper",
+      "emoji": "🐈",
+      "weightKg": 5,
+      "canRow": false,
+      "tags": []
+    },
+    {
+      "id": "mouse",
+      "kind": "mouse",
+      "emoji": "🐭",
+      "weightKg": 1,
+      "canRow": false,
+      "tags": []
+    },
+    {
+      "id": "cheese",
+      "kind": "cheese",
+      "emoji": "🧀",
+      "weightKg": 2,
+      "canRow": false,
+      "tags": []
+    }
+  ],
+  "boats": [
+    {
+      "id": "boat",
+      "seats": 2,
+      "requiresRower": true,
+      "location": "left",
+      "skin": "market"
+    }
+  ],
+  "flags": [
+    "boss"
+  ],
+  "constraints": [
+    {
+      "type": "unattendedPair",
+      "a": {
+        "ids": [
+          "wolf"
+        ]
+      },
+      "b": {
+        "ids": [
+          "goat"
+        ]
+      },
+      "guardian": {
+        "tags": [
+          "human"
+        ]
+      },
+      "message": "The wolf chases the goat when nobody is watching!",
+      "effect": "chase"
+    },
+    {
+      "type": "unattendedPair",
+      "a": {
+        "ids": [
+          "goat"
+        ]
+      },
+      "b": {
+        "ids": [
+          "cabbage"
+        ]
+      },
+      "guardian": {
+        "tags": [
+          "human"
+        ]
+      },
+      "message": "Left alone, the goat munches the cabbage.",
+      "effect": "munch"
+    },
+    {
+      "type": "unattendedPair",
+      "a": {
+        "ids": [
+          "cat"
+        ]
+      },
+      "b": {
+        "ids": [
+          "mouse"
+        ]
+      },
+      "guardian": {
+        "tags": [
+          "human"
+        ]
+      },
+      "message": "Pepper chases the mouse into its hole!",
+      "effect": "chase"
+    },
+    {
+      "type": "unattendedPair",
+      "a": {
+        "ids": [
+          "mouse"
+        ]
+      },
+      "b": {
+        "ids": [
+          "cheese"
+        ]
+      },
+      "guardian": {
+        "tags": [
+          "human"
+        ]
+      },
+      "message": "The mouse nibbles the cheese.",
+      "effect": "munch"
+    },
+    {
+      "type": "unattendedPair",
+      "a": {
+        "ids": [
+          "wolf"
+        ]
+      },
+      "b": {
+        "ids": [
+          "kid"
+        ]
+      },
+      "guardian": {
+        "ids": [
+          "farmer"
+        ]
+      },
+      "message": "The wolf chases Little Tam around the field! Only the farmer can calm it.",
+      "effect": "chase"
+    }
+  ]
+}

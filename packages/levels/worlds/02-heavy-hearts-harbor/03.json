@@ -1,0 +1,63 @@
+{
+  "$schema": "../../schema/level.schema.json",
+  "id": "w2-03",
+  "world": 2,
+  "index": 3,
+  "title": "The Heavy Trunk",
+  "intro": "Grandma's old trunk weighs as much as a daughter, and trunks can't row.",
+  "par": 7,
+  "entities": [
+    {
+      "id": "father",
+      "kind": "father",
+      "name": "Captain Hugo",
+      "tags": [
+        "person"
+      ],
+      "emoji": "👨",
+      "weightKg": 80,
+      "canRow": true
+    },
+    {
+      "id": "pip",
+      "kind": "daughter",
+      "name": "Pip",
+      "tags": [
+        "person"
+      ],
+      "emoji": "👧",
+      "weightKg": 40,
+      "canRow": true
+    },
+    {
+      "id": "wren",
+      "kind": "daughter",
+      "name": "Wren",
+      "tags": [
+        "person"
+      ],
+      "emoji": "👧",
+      "weightKg": 40,
+      "canRow": true
+    },
+    {
+      "id": "trunk",
+      "kind": "luggage",
+      "name": "Old Trunk",
+      "emoji": "🧳",
+      "weightKg": 40,
+      "canRow": false,
+      "tags": []
+    }
+  ],
+  "boats": [
+    {
+      "id": "boat",
+      "seats": 2,
+      "requiresRower": true,
+      "location": "left",
+      "maxWeightKg": 80
+    }
+  ],
+  "constraints": []
+}

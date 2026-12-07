@@ -1,0 +1,78 @@
+{
+  "$schema": "../../schema/level.schema.json",
+  "id": "w1-02",
+  "world": 1,
+  "index": 2,
+  "title": "Scarecrow Duty",
+  "intro": "Crows steal corn, unless the farmer or the scarecrow is keeping watch.",
+  "par": 5,
+  "entities": [
+    {
+      "id": "farmer",
+      "kind": "farmer",
+      "name": "Farmer Fern",
+      "tags": [
+        "human"
+      ],
+      "emoji": "🧑‍🌾",
+      "weightKg": 75,
+      "canRow": true
+    },
+    {
+      "id": "scarecrow",
+      "kind": "scarecrow",
+      "name": "Mister Straw",
+      "emoji": "🎃",
+      "weightKg": 8,
+      "canRow": false,
+      "tags": []
+    },
+    {
+      "id": "crow",
+      "kind": "crow",
+      "emoji": "🐦‍⬛",
+      "weightKg": 1,
+      "canRow": false,
+      "tags": []
+    },
+    {
+      "id": "corn",
+      "kind": "corn",
+      "emoji": "🌽",
+      "weightKg": 3,
+      "canRow": false,
+      "tags": []
+    }
+  ],
+  "boats": [
+    {
+      "id": "boat",
+      "seats": 2,
+      "requiresRower": true,
+      "location": "left"
+    }
+  ],
+  "constraints": [
+    {
+      "type": "unattendedPair",
+      "a": {
+        "ids": [
+          "crow"
+        ]
+      },
+      "b": {
+        "ids": [
+          "corn"
+        ]
+      },
+      "guardian": {
+        "ids": [
+          "farmer",
+          "scarecrow"
+        ]
+      },
+      "message": "The crow pecks the corn when no one is on guard.",
+      "effect": "peck"
+    }
+  ]
+}

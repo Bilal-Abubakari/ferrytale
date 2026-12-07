@@ -1,0 +1,65 @@
+{
+  "$schema": "../../schema/level.schema.json",
+  "id": "w2-04",
+  "world": 2,
+  "index": 4,
+  "title": "Mum Joins In",
+  "intro": "Mara weighs 60 kg. The boat still only holds 80.",
+  "par": 9,
+  "entities": [
+    {
+      "id": "father",
+      "kind": "father",
+      "name": "Captain Hugo",
+      "tags": [
+        "person"
+      ],
+      "emoji": "👨",
+      "weightKg": 80,
+      "canRow": true
+    },
+    {
+      "id": "mother",
+      "kind": "mother",
+      "name": "Mara",
+      "tags": [
+        "person"
+      ],
+      "emoji": "👩",
+      "weightKg": 60,
+      "canRow": true
+    },
+    {
+      "id": "pip",
+      "kind": "daughter",
+      "name": "Pip",
+      "tags": [
+        "person"
+      ],
+      "emoji": "👧",
+      "weightKg": 40,
+      "canRow": true
+    },
+    {
+      "id": "wren",
+      "kind": "daughter",
+      "name": "Wren",
+      "tags": [
+        "person"
+      ],
+      "emoji": "👧",
+      "weightKg": 40,
+      "canRow": true
+    }
+  ],
+  "boats": [
+    {
+      "id": "boat",
+      "seats": 2,
+      "requiresRower": true,
+      "location": "left",
+      "maxWeightKg": 80
+    }
+  ],
+  "constraints": []
+}

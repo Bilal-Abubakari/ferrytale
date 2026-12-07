@@ -1,0 +1,26 @@
+{
+  "name": "@ferrytale/web",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "vite",
+    "build": "tsc -p tsconfig.json && vite build",
+    "preview": "vite preview",
+    "typecheck": "tsc -p tsconfig.json",
+    "e2e": "playwright test"
+  },
+  "dependencies": {
+    "@ferrytale/engine": "workspace:*",
+    "@ferrytale/levels": "workspace:*",
+    "react": "18",
+    "react-dom": "18",
+    "zustand": "^5.1.0"
+  },
+  "devDependencies": {
+    "@types/react": "18",
+    "@types/react-dom": "18",
+    "@vitejs/plugin-react": "^6.3.1",
+    "vite": "^8.4.1"
+  }
+}

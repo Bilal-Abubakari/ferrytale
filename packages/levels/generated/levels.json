@@ -1,0 +1,2322 @@
+{
+  "worlds": [
+    {
+      "world": 1,
+      "slug": "meadow-ferry",
+      "name": "Meadow Ferry",
+      "biome": "Sunny farmland",
+      "mechanic": "Unattended pairs",
+      "ruleCard": "pairs",
+      "palette": {
+        "water": "#4fb3c9",
+        "sky": "#ffe9b8",
+        "land": "#8fcf6a",
+        "accent": "#ff8c42"
+      }
+    },
+    {
+      "world": 2,
+      "slug": "heavy-hearts-harbor",
+      "name": "Heavy Hearts Harbor",
+      "biome": "Fishing village",
+      "mechanic": "Weight limits",
+      "ruleCard": "weight",
+      "palette": {
+        "water": "#2f8fb3",
+        "sky": "#cfe8f7",
+        "land": "#d9c29a",
+        "accent": "#e8505b"
+      }
+    },
+    {
+      "world": 3,
+      "slug": "witchwood-bayou",
+      "name": "Witchwood Bayou",
+      "biome": "Misty swamp with fireflies",
+      "mechanic": "Outnumbering",
+      "ruleCard": "outnumber",
+      "palette": {
+        "water": "#3e6b5a",
+        "sky": "#9b8bc4",
+        "land": "#5c7a45",
+        "accent": "#c6f56b"
+      }
+    },
+    {
+      "world": 4,
+      "slug": "castle-couples",
+      "name": "Castle Couples",
+      "biome": "Medieval moat",
+      "mechanic": "Jealous couples",
+      "ruleCard": "couples",
+      "palette": {
+        "water": "#3b7fa6",
+        "sky": "#f3d9e8",
+        "land": "#9aa86b",
+        "accent": "#d4a017"
+      }
+    },
+    {
+      "world": 5,
+      "slug": "family-rapids",
+      "name": "Family Rapids",
+      "biome": "Jungle river",
+      "mechanic": "Guardian rules",
+      "ruleCard": "guardian",
+      "palette": {
+        "water": "#2aa38b",
+        "sky": "#d6f2c4",
+        "land": "#3f8f3a",
+        "accent": "#ffb627"
+      }
+    },
+    {
+      "world": 6,
+      "slug": "lantern-night",
+      "name": "Lantern Night",
+      "biome": "Moonlit river",
+      "mechanic": "Time budget",
+      "ruleCard": "time",
+      "palette": {
+        "water": "#1d3557",
+        "sky": "#2b2d5c",
+        "land": "#3d4f6b",
+        "accent": "#ffd166"
+      }
+    },
+    {
+      "world": 7,
+      "slug": "storm-delta",
+      "name": "Storm Delta",
+      "biome": "Stormy archipelago",
+      "mechanic": "Islands, currents and two boats",
+      "ruleCard": "currents",
+      "palette": {
+        "water": "#4a6670",
+        "sky": "#8d99a6",
+        "land": "#6b705c",
+        "accent": "#5ec8f2"
+      }
+    }
+  ],
+  "levels": [
+    {
+      "$schema": "../../schema/level.schema.json",
+      "id": "w1-01",
+      "world": 1,
+      "index": 1,
+      "title": "First Crossing",
+      "intro": "Get everyone across. The wolf and the goat must never be left alone together.",
+      "entities": [
+        {
+          "id": "farmer",
+          "kind": "farmer",
+          "name": "Farmer Fern",
+          "weightKg": 75,
+          "canRow": true,
+          "tags": [
+            "human"
+          ],
+          "emoji": "🧑‍🌾"
+        },
+        {
+          "id": "wolf",
+          "kind": "wolf",
+          "weightKg": 40,
+          "canRow": false,
+          "tags": [],
+          "emoji": "🐺"
+        },
+        {
+          "id": "goat",
+          "kind": "goat",
+          "weightKg": 30,
+          "canRow": false,
+          "tags": [],
+          "emoji": "🐐"
+        }
+      ],
+      "boats": [
+        {
+          "id": "boat",
+          "seats": 2,
+          "requiresRower": true,
+          "location": "left"
+        }
+      ],
+      "constraints": [
+        {
+          "message": "The wolf chases the goat when nobody is watching!",
+          "effect": "chase",
+          "type": "unattendedPair",
+          "a": {
+            "ids": [
+              "wolf"
+            ]
+          },
+          "b": {
+            "ids": [
+              "goat"
+            ]
+          },
+          "guardian": {
+            "ids": [
+              "farmer"
+            ]
+          }
+        }
+      ],
+      "par": 3,
+      "flags": [
+        "tutorial",
+        "new-mechanic"
+      ],
+      "ruleCard": "pairs",
+      "coach": [
+        "Tap the goat to put it in the boat.",
+        "Tap Row to cross the river.",
+        "Come back for the wolf. Only the farmer can row."
+      ]
+    },
+    {
+      "$schema": "../../schema/level.schema.json",
+      "id": "w1-02",
+      "world": 1,
+      "index": 2,
+      "title": "Scarecrow Duty",
+      "intro": "Crows steal corn, unless the farmer or the scarecrow is keeping watch.",
+      "entities": [
+        {
+          "id": "farmer",
+          "kind": "farmer",
+          "name": "Farmer Fern",
+          "weightKg": 75,
+          "canRow": true,
+          "tags": [
+            "human"
+          ],
+          "emoji": "🧑‍🌾"
+        },
+        {
+          "id": "scarecrow",
+          "kind": "scarecrow",
+          "name": "Mister Straw",
+          "weightKg": 8,
+          "canRow": false,
+          "tags": [],
+          "emoji": "🎃"
+        },
+        {
+          "id": "crow",
+          "kind": "crow",
+          "weightKg": 1,
+          "canRow": false,
+          "tags": [],
+          "emoji": "🐦‍⬛"
+        },
+        {
+          "id": "corn",
+          "kind": "corn",
+          "weightKg": 3,
+          "canRow": false,
+          "tags": [],
+          "emoji": "🌽"
+        }
+      ],
+      "boats": [
+        {
+          "id": "boat",
+          "seats": 2,
+          "requiresRower": true,
+          "location": "left"
+        }
+      ],
+      "constraints": [
+        {
+          "message": "The crow pecks the corn when no one is on guard.",
+          "effect": "peck",
+          "type": "unattendedPair",
+          "a": {
+            "ids": [
+              "crow"
+            ]
+          },
+          "b": {
+            "ids": [
+              "corn"
+            ]
+          },
+          "guardian": {
+            "ids": [
+              "farmer",
+              "scarecrow"
+            ]
+          }
+        }
+      ],
+      "par": 5
+    },
+    {
+      "$schema": "../../schema/level.schema.json",
+      "id": "w1-03",
+      "world": 1,
+      "index": 3,
+      "title": "Little Rower",
+      "intro": "Little Tam can row too, but the wolf loves to chase Tam around.",
+      "entities": [
+        {
+          "id": "farmer",
+          "kind": "farmer",
+          "name": "Farmer Fern",
+          "weightKg": 75,
+          "canRow": true,
+          "tags": [
+            "human"
+          ],
+          "emoji": "🧑‍🌾"
+        },
+        {
+          "id": "kid",
+          "kind": "kid",
+          "name": "Little Tam",
+          "weightKg": 30,
+          "canRow": true,
+          "tags": [
+            "human"
+          ],
+          "emoji": "🧒"
+        },
+        {
+          "id": "wolf",
+          "kind": "wolf",
+          "weightKg": 40,
+          "canRow": false,
+          "tags": [],
+          "emoji": "🐺"
+        },
+        {
+          "id": "goat",
+          "kind": "goat",
+          "weightKg": 30,
+          "canRow": false,
+          "tags": [],
+          "emoji": "🐐"
+        },
+        {
+          "id": "cabbage",
+          "kind": "cabbage",
+          "weightKg": 2,
+          "canRow": false,
+          "tags": [],
+          "emoji": "🥬"
+        }
+      ],
+      "boats": [
+        {
+          "id": "boat",
+          "seats": 2,
+          "requiresRower": true,
+          "location": "left"
+        }
+      ],
+      "constraints": [
+        {
+          "message": "The wolf chases the goat when nobody is watching!",
+          "effect": "chase",
+          "type": "unattendedPair",
+          "a": {
+            "ids": [
+              "wolf"
+            ]
+          },
+          "b": {
+            "ids": [
+              "goat"
+            ]
+          },
+          "guardian": {
+            "ids": [
+              "farmer"
+            ]
+          }
+        },
+        {
+          "message": "Left alone, the goat munches the cabbage.",
+          "effect": "munch",
+          "type": "unattendedPair",
+          "a": {
+            "ids": [
+              "goat"
+            ]
+          },
+          "b": {
+            "ids": [
+              "cabbage"
+            ]
+          },
+          "guardian": {
+            "ids": [
+              "farmer"
+            ]
+          }
+        },
+        {
+          "message": "The wolf chases Little Tam around the field! Only the farmer can calm it.",
+          "effect": "chase",
+          "type": "unattendedPair",
+          "a": {
+            "ids": [
+              "wolf"
+            ]
+          },
+          "b": {
+            "ids": [
+              "kid"
+            ]
+          },
+          "guardian": {
+            "ids": [
+              "farmer"
+            ]
+          }
+        }
+      ],
+      "par": 7
+    },
+    {
+      "$schema": "../../schema/level.schema.json",
+      "id": "w1-04",
+      "world": 1,
+      "index": 4,
+      "title": "The Old Riddle",
+      "intro": "The riddle that started it all: a wolf, a goat and a cabbage.",
+      "entities": [
+        {
+          "id": "farmer",
+          "kind": "farmer",
+          "name": "Farmer Fern",
+          "weightKg": 75,
+          "canRow": true,
+          "tags": [
+            "human"
+          ],
+          "emoji": "🧑‍🌾"
+        },
+        {
+          "id": "wolf",
+          "kind": "wolf",
+          "weightKg": 40,
+          "canRow": false,
+          "tags": [],
+          "emoji": "🐺"
+        },
+        {
+          "id": "goat",
+          "kind": "goat",
+          "weightKg": 30,
+          "canRow": false,
+          "tags": [],
+          "emoji": "🐐"
+        },
+        {
+          "id": "cabbage",
+          "kind": "cabbage",
+          "weightKg": 2,
+          "canRow": false,
+          "tags": [],
+          "emoji": "🥬"
+        }
+      ],
+      "boats": [
+        {
+          "id": "boat",
+          "seats": 2,
+          "requiresRower": true,
+          "location": "left"
+        }
+      ],
+      "constraints": [
+        {
+          "message": "The wolf chases the goat when nobody is watching!",
+          "effect": "chase",
+          "type": "unattendedPair",
+          "a": {
+            "ids": [
+              "wolf"
+            ]
+          },
+          "b": {
+            "ids": [
+              "goat"
+            ]
+          },
+          "guardian": {
+            "ids": [
+              "farmer"
+            ]
+          }
+        },
+        {
+          "message": "Left alone, the goat munches the cabbage.",
+          "effect": "munch",
+          "type": "unattendedPair",
+          "a": {
+            "ids": [
+              "goat"
+            ]
+          },
+          "b": {
+            "ids": [
+              "cabbage"
+            ]
+          },
+          "guardian": {
+            "ids": [
+              "farmer"
+            ]
+          }
+        }
+      ],
+      "par": 7
+    },
+    {
+      "$schema": "../../schema/level.schema.json",
+      "id": "w1-05",
+      "world": 1,
+      "index": 5,
+      "title": "Many Hands",
+      "intro": "Biscuit the dog barks at the wolf. Either rower can keep the peace.",
+      "entities": [
+        {
+          "id": "farmer",
+          "kind": "farmer",
+          "name": "Farmer Fern",
+          "weightKg": 75,
+          "canRow": true,
+          "tags": [
+            "human"
+          ],
+          "emoji": "🧑‍🌾"
+        },
+        {
+          "id": "kid",
+          "kind": "kid",
+          "name": "Little Tam",
+          "weightKg": 30,
+          "canRow": true,
+          "tags": [
+            "human"
+          ],
+          "emoji": "🧒"
+        },
+        {
+          "id": "wolf",
+          "kind": "wolf",
+          "weightKg": 40,
+          "canRow": false,
+          "tags": [],
+          "emoji": "🐺"
+        },
+        {
+          "id": "goat",
+          "kind": "goat",
+          "weightKg": 30,
+          "canRow": false,
+          "tags": [],
+          "emoji": "🐐"
+        },
+        {
+          "id": "cabbage",
+          "kind": "cabbage",
+          "weightKg": 2,
+          "canRow": false,
+          "tags": [],
+          "emoji": "🥬"
+        },
+        {
+          "id": "dog",
+          "kind": "dog",
+          "name": "Biscuit",
+          "weightKg": 20,
+          "canRow": false,
+          "tags": [],
+          "emoji": "🐕"
+        }
+      ],
+      "boats": [
+        {
+          "id": "boat",
+          "seats": 2,
+          "requiresRower": true,
+          "location": "left"
+        }
+      ],
+      "constraints": [
+        {
+          "message": "The wolf chases the goat when nobody is watching!",
+          "effect": "chase",
+          "type": "unattendedPair",
+          "a": {
+            "ids": [
+              "wolf"
+            ]
+          },
+          "b": {
+            "ids": [
+              "goat"
+            ]
+          },
+          "guardian": {
+            "tags": [
+              "human"
+            ]
+          }
+        },
+        {
+          "message": "Left alone, the goat munches the cabbage.",
+          "effect": "munch",
+          "type": "unattendedPair",
+          "a": {
+            "ids": [
+              "goat"
+            ]
+          },
+          "b": {
+            "ids": [
+              "cabbage"
+            ]
+          },
+          "guardian": {
+            "tags": [
+              "human"
+            ]
+          }
+        },
+        {
+          "message": "Biscuit and the wolf start a barking match!",
+          "effect": "bark",
+          "type": "unattendedPair",
+          "a": {
+            "ids": [
+              "dog"
+            ]
+          },
+          "b": {
+            "ids": [
+              "wolf"
+            ]
+          },
+          "guardian": {
+            "tags": [
+              "human"
+            ]
+          }
+        },
+        {
+          "message": "The wolf chases Little Tam around the field! Only the farmer can calm it.",
+          "effect": "chase",
+          "type": "unattendedPair",
+          "a": {
+            "ids": [
+              "wolf"
+            ]
+          },
+          "b": {
+            "ids": [
+              "kid"
+            ]
+          },
+          "guardian": {
+            "ids": [
+              "farmer"
+            ]
+          }
+        }
+      ],
+      "par": 9
+    },
+    {
+      "$schema": "../../schema/level.schema.json",
+      "id": "w1-06",
+      "world": 1,
+      "index": 6,
+      "title": "Wide Load",
+      "intro": "A roomy new boat! The fox, chicken, corn and dog still need minding.",
+      "entities": [
+        {
+          "id": "farmer",
+          "kind": "farmer",
+          "name": "Farmer Fern",
+          "weightKg": 75,
+          "canRow": true,
+          "tags": [
+            "human"
+          ],
+          "emoji": "🧑‍🌾"
+        },
+        {
+          "id": "dog",
+          "kind": "dog",
+          "name": "Biscuit",
+          "weightKg": 20,
+          "canRow": false,
+          "tags": [],
+          "emoji": "🐕"
+        },
+        {
+          "id": "fox",
+          "kind": "fox",
+          "weightKg": 8,
+          "canRow": false,
+          "tags": [],
+          "emoji": "🦊"
+        },
+        {
+          "id": "chicken",
+          "kind": "chicken",
+          "weightKg": 3,
+          "canRow": false,
+          "tags": [],
+          "emoji": "🐔"
+        },
+        {
+          "id": "corn",
+          "kind": "corn",
+          "weightKg": 3,
+          "canRow": false,
+          "tags": [],
+          "emoji": "🌽"
+        }
+      ],
+      "boats": [
+        {
+          "id": "boat",
+          "seats": 3,
+          "requiresRower": true,
+          "location": "left",
+          "skin": "wide"
+        }
+      ],
+      "constraints": [
+        {
+          "message": "The fox chases the chicken in circles!",
+          "effect": "chase",
+          "type": "unattendedPair",
+          "a": {
+            "ids": [
+              "fox"
+            ]
+          },
+          "b": {
+            "ids": [
+              "chicken"
+            ]
+          },
+          "guardian": {
+            "ids": [
+              "farmer"
+            ]
+          }
+        },
+        {
+          "message": "The chicken pecks up all the corn.",
+          "effect": "peck",
+          "type": "unattendedPair",
+          "a": {
+            "ids": [
+              "chicken"
+            ]
+          },
+          "b": {
+            "ids": [
+              "corn"
+            ]
+          },
+          "guardian": {
+            "ids": [
+              "farmer"
+            ]
+          }
+        },
+        {
+          "message": "Biscuit chases the fox around the barn!",
+          "effect": "chase",
+          "type": "unattendedPair",
+          "a": {
+            "ids": [
+              "dog"
+            ]
+          },
+          "b": {
+            "ids": [
+              "fox"
+            ]
+          },
+          "guardian": {
+            "ids": [
+              "farmer"
+            ]
+          }
+        }
+      ],
+      "par": 3,
+      "flags": [
+        "breather"
+      ]
+    },
+    {
+      "$schema": "../../schema/level.schema.json",
+      "id": "w1-07",
+      "world": 1,
+      "index": 7,
+      "title": "Crows and Corn",
+      "intro": "Mister Straw guards the corn, but the goat thinks he looks tasty.",
+      "entities": [
+        {
+          "id": "farmer",
+          "kind": "farmer",
+          "name": "Farmer Fern",
+          "weightKg": 75,
+          "canRow": true,
+          "tags": [
+            "human"
+          ],
+          "emoji": "🧑‍🌾"
+        },
+        {
+          "id": "scarecrow",
+          "kind": "scarecrow",
+          "name": "Mister Straw",
+          "weightKg": 8,
+          "canRow": false,
+          "tags": [],
+          "emoji": "🎃"
+        },
+        {
+          "id": "crow",
+          "kind": "crow",
+          "weightKg": 1,
+          "canRow": false,
+          "tags": [],
+          "emoji": "🐦‍⬛"
+        },
+        {
+          "id": "corn",
+          "kind": "corn",
+          "weightKg": 3,
+          "canRow": false,
+          "tags": [],
+          "emoji": "🌽"
+        },
+        {
+          "id": "goat",
+          "kind": "goat",
+          "weightKg": 30,
+          "canRow": false,
+          "tags": [],
+          "emoji": "🐐"
+        }
+      ],
+      "boats": [
+        {
+          "id": "boat",
+          "seats": 2,
+          "requiresRower": true,
+          "location": "left"
+        }
+      ],
+      "constraints": [
+        {
+          "message": "The crow pecks the corn when no one is on guard.",
+          "effect": "peck",
+          "type": "unattendedPair",
+          "a": {
+            "ids": [
+              "crow"
+            ]
+          },
+          "b": {
+            "ids": [
+              "corn"
+            ]
+          },
+          "guardian": {
+            "ids": [
+              "farmer",
+              "scarecrow"
+            ]
+          }
+        },
+        {
+          "message": "The goat gobbles up the corn.",
+          "effect": "munch",
+          "type": "unattendedPair",
+          "a": {
+            "ids": [
+              "goat"
+            ]
+          },
+          "b": {
+            "ids": [
+              "corn"
+            ]
+          },
+          "guardian": {
+            "ids": [
+              "farmer"
+            ]
+          }
+        },
+        {
+          "message": "The goat nibbles the straw right out of Mister Straw!",
+          "effect": "munch",
+          "type": "unattendedPair",
+          "a": {
+            "ids": [
+              "goat"
+            ]
+          },
+          "b": {
+            "ids": [
+              "scarecrow"
+            ]
+          },
+          "guardian": {
+            "ids": [
+              "farmer"
+            ]
+          }
+        }
+      ],
+      "par": 9
+    },
+    {
+      "$schema": "../../schema/level.schema.json",
+      "id": "w1-08",
+      "world": 1,
+      "index": 8,
+      "title": "Barnyard Shuffle",
+      "intro": "Five animals, two rowers, one small boat.",
+      "entities": [
+        {
+          "id": "farmer",
+          "kind": "farmer",
+          "name": "Farmer Fern",
+          "weightKg": 75,
+          "canRow": true,
+          "tags": [
+            "human"
+          ],
+          "emoji": "🧑‍🌾"
+        },
+        {
+          "id": "kid",
+          "kind": "kid",
+          "name": "Little Tam",
+          "weightKg": 30,
+          "canRow": true,
+          "tags": [
+            "human"
+          ],
+          "emoji": "🧒"
+        },
+        {
+          "id": "wolf",
+          "kind": "wolf",
+          "weightKg": 40,
+          "canRow": false,
+          "tags": [],
+          "emoji": "🐺"
+        },
+        {
+          "id": "goat",
+          "kind": "goat",
+          "weightKg": 30,
+          "canRow": false,
+          "tags": [],
+          "emoji": "🐐"
+        },
+        {
+          "id": "cabbage",
+          "kind": "cabbage",
+          "weightKg": 2,
+          "canRow": false,
+          "tags": [],
+          "emoji": "🥬"
+        },
+        {
+          "id": "dog",
+          "kind": "dog",
+          "name": "Biscuit",
+          "weightKg": 20,
+          "canRow": false,
+          "tags": [],
+          "emoji": "🐕"
+        },
+        {
+          "id": "cat",
+          "kind": "cat",
+          "name": "Pepper",
+          "weightKg": 5,
+          "canRow": false,
+          "tags": [],
+          "emoji": "🐈"
+        }
+      ],
+      "boats": [
+        {
+          "id": "boat",
+          "seats": 2,
+          "requiresRower": true,
+          "location": "left"
+        }
+      ],
+      "constraints": [
+        {
+          "message": "The wolf chases the goat when nobody is watching!",
+          "effect": "chase",
+          "type": "unattendedPair",
+          "a": {
+            "ids": [
+              "wolf"
+            ]
+          },
+          "b": {
+            "ids": [
+              "goat"
+            ]
+          },
+          "guardian": {
+            "tags": [
+              "human"
+            ]
+          }
+        },
+        {
+          "message": "Left alone, the goat munches the cabbage.",
+          "effect": "munch",
+          "type": "unattendedPair",
+          "a": {
+            "ids": [
+              "goat"
+            ]
+          },
+          "b": {
+            "ids": [
+              "cabbage"
+            ]
+          },
+          "guardian": {
+            "tags": [
+              "human"
+            ]
+          }
+        },
+        {
+          "message": "Biscuit chases Pepper up a tree!",
+          "effect": "chase",
+          "type": "unattendedPair",
+          "a": {
+            "ids": [
+              "dog"
+            ]
+          },
+          "b": {
+            "ids": [
+              "cat"
+            ]
+          },
+          "guardian": {
+            "tags": [
+              "human"
+            ]
+          }
+        },
+        {
+          "message": "Biscuit and the wolf start a barking match!",
+          "effect": "bark",
+          "type": "unattendedPair",
+          "a": {
+            "ids": [
+              "wolf"
+            ]
+          },
+          "b": {
+            "ids": [
+              "dog"
+            ]
+          },
+          "guardian": {
+            "tags": [
+              "human"
+            ]
+          }
+        },
+        {
+          "message": "The wolf chases Little Tam around the field! Only the farmer can calm it.",
+          "effect": "chase",
+          "type": "unattendedPair",
+          "a": {
+            "ids": [
+              "wolf"
+            ]
+          },
+          "b": {
+            "ids": [
+              "kid"
+            ]
+          },
+          "guardian": {
+            "ids": [
+              "farmer"
+            ]
+          }
+        }
+      ],
+      "par": 11
+    },
+    {
+      "$schema": "../../schema/level.schema.json",
+      "id": "w1-09",
+      "world": 1,
+      "index": 9,
+      "title": "Two Troubles",
+      "intro": "Two chains of trouble and a boat for three.",
+      "entities": [
+        {
+          "id": "farmer",
+          "kind": "farmer",
+          "name": "Farmer Fern",
+          "weightKg": 75,
+          "canRow": true,
+          "tags": [
+            "human"
+          ],
+          "emoji": "🧑‍🌾"
+        },
+        {
+          "id": "wolf",
+          "kind": "wolf",
+          "weightKg": 40,
+          "canRow": false,
+          "tags": [],
+          "emoji": "🐺"
+        },
+        {
+          "id": "goat",
+          "kind": "goat",
+          "weightKg": 30,
+          "canRow": false,
+          "tags": [],
+          "emoji": "🐐"
+        },
+        {
+          "id": "cabbage",
+          "kind": "cabbage",
+          "weightKg": 2,
+          "canRow": false,
+          "tags": [],
+          "emoji": "🥬"
+        },
+        {
+          "id": "cat",
+          "kind": "cat",
+          "name": "Pepper",
+          "weightKg": 5,
+          "canRow": false,
+          "tags": [],
+          "emoji": "🐈"
+        },
+        {
+          "id": "mouse",
+          "kind": "mouse",
+          "weightKg": 1,
+          "canRow": false,
+          "tags": [],
+          "emoji": "🐭"
+        },
+        {
+          "id": "dog",
+          "kind": "dog",
+          "name": "Biscuit",
+          "weightKg": 20,
+          "canRow": false,
+          "tags": [],
+          "emoji": "🐕"
+        }
+      ],
+      "boats": [
+        {
+          "id": "boat",
+          "seats": 3,
+          "requiresRower": true,
+          "location": "left",
+          "skin": "wide"
+        }
+      ],
+      "constraints": [
+        {
+          "message": "The wolf chases the goat when nobody is watching!",
+          "effect": "chase",
+          "type": "unattendedPair",
+          "a": {
+            "ids": [
+              "wolf"
+            ]
+          },
+          "b": {
+            "ids": [
+              "goat"
+            ]
+          },
+          "guardian": {
+            "ids": [
+              "farmer"
+            ]
+          }
+        },
+        {
+          "message": "Left alone, the goat munches the cabbage.",
+          "effect": "munch",
+          "type": "unattendedPair",
+          "a": {
+            "ids": [
+              "goat"
+            ]
+          },
+          "b": {
+            "ids": [
+              "cabbage"
+            ]
+          },
+          "guardian": {
+            "ids": [
+              "farmer"
+            ]
+          }
+        },
+        {
+          "message": "Pepper chases the mouse into its hole!",
+          "effect": "chase",
+          "type": "unattendedPair",
+          "a": {
+            "ids": [
+              "cat"
+            ]
+          },
+          "b": {
+            "ids": [
+              "mouse"
+            ]
+          },
+          "guardian": {
+            "ids": [
+              "farmer"
+            ]
+          }
+        },
+        {
+          "message": "Biscuit chases Pepper up a tree!",
+          "effect": "chase",
+          "type": "unattendedPair",
+          "a": {
+            "ids": [
+              "dog"
+            ]
+          },
+          "b": {
+            "ids": [
+              "cat"
+            ]
+          },
+          "guardian": {
+            "ids": [
+              "farmer"
+            ]
+          }
+        },
+        {
+          "message": "Biscuit herds the goat into the pond!",
+          "effect": "chase",
+          "type": "unattendedPair",
+          "a": {
+            "ids": [
+              "dog"
+            ]
+          },
+          "b": {
+            "ids": [
+              "goat"
+            ]
+          },
+          "guardian": {
+            "ids": [
+              "farmer"
+            ]
+          }
+        }
+      ],
+      "par": 7
+    },
+    {
+      "$schema": "../../schema/level.schema.json",
+      "id": "w1-10",
+      "world": 1,
+      "index": 10,
+      "title": "Market Day",
+      "intro": "Everything is going to market today. Little Tam is coming to help.",
+      "entities": [
+        {
+          "id": "farmer",
+          "kind": "farmer",
+          "name": "Farmer Fern",
+          "weightKg": 75,
+          "canRow": true,
+          "tags": [
+            "human"
+          ],
+          "emoji": "🧑‍🌾"
+        },
+        {
+          "id": "kid",
+          "kind": "kid",
+          "name": "Little Tam",
+          "weightKg": 30,
+          "canRow": true,
+          "tags": [
+            "human"
+          ],
+          "emoji": "🧒"
+        },
+        {
+          "id": "wolf",
+          "kind": "wolf",
+          "weightKg": 40,
+          "canRow": false,
+          "tags": [],
+          "emoji": "🐺"
+        },
+        {
+          "id": "goat",
+          "kind": "goat",
+          "weightKg": 30,
+          "canRow": false,
+          "tags": [],
+          "emoji": "🐐"
+        },
+        {
+          "id": "cabbage",
+          "kind": "cabbage",
+          "weightKg": 2,
+          "canRow": false,
+          "tags": [],
+          "emoji": "🥬"
+        },
+        {
+          "id": "cat",
+          "kind": "cat",
+          "name": "Pepper",
+          "weightKg": 5,
+          "canRow": false,
+          "tags": [],
+          "emoji": "🐈"
+        },
+        {
+          "id": "mouse",
+          "kind": "mouse",
+          "weightKg": 1,
+          "canRow": false,
+          "tags": [],
+          "emoji": "🐭"
+        },
+        {
+          "id": "cheese",
+          "kind": "cheese",
+          "weightKg": 2,
+          "canRow": false,
+          "tags": [],
+          "emoji": "🧀"
+        }
+      ],
+      "boats": [
+        {
+          "id": "boat",
+          "seats": 2,
+          "requiresRower": true,
+          "location": "left",
+          "skin": "market"
+        }
+      ],
+      "constraints": [
+        {
+          "message": "The wolf chases the goat when nobody is watching!",
+          "effect": "chase",
+          "type": "unattendedPair",
+          "a": {
+            "ids": [
+              "wolf"
+            ]
+          },
+          "b": {
+            "ids": [
+              "goat"
+            ]
+          },
+          "guardian": {
+            "tags": [
+              "human"
+            ]
+          }
+        },
+        {
+          "message": "Left alone, the goat munches the cabbage.",
+          "effect": "munch",
+          "type": "unattendedPair",
+          "a": {
+            "ids": [
+              "goat"
+            ]
+          },
+          "b": {
+            "ids": [
+              "cabbage"
+            ]
+          },
+          "guardian": {
+            "tags": [
+              "human"
+            ]
+          }
+        },
+        {
+          "message": "Pepper chases the mouse into its hole!",
+          "effect": "chase",
+          "type": "unattendedPair",
+          "a": {
+            "ids": [
+              "cat"
+            ]
+          },
+          "b": {
+            "ids": [
+              "mouse"
+            ]
+          },
+          "guardian": {
+            "tags": [
+              "human"
+            ]
+          }
+        },
+        {
+          "message": "The mouse nibbles the cheese.",
+          "effect": "munch",
+          "type": "unattendedPair",
+          "a": {
+            "ids": [
+              "mouse"
+            ]
+          },
+          "b": {
+            "ids": [
+              "cheese"
+            ]
+          },
+          "guardian": {
+            "tags": [
+              "human"
+            ]
+          }
+        },
+        {
+          "message": "The wolf chases Little Tam around the field! Only the farmer can calm it.",
+          "effect": "chase",
+          "type": "unattendedPair",
+          "a": {
+            "ids": [
+              "wolf"
+            ]
+          },
+          "b": {
+            "ids": [
+              "kid"
+            ]
+          },
+          "guardian": {
+            "ids": [
+              "farmer"
+            ]
+          }
+        }
+      ],
+      "par": 13,
+      "flags": [
+        "boss"
+      ]
+    },
+    {
+      "$schema": "../../schema/level.schema.json",
+      "id": "w2-01",
+      "world": 2,
+      "index": 1,
+      "title": "Two Daughters",
+      "intro": "The little boat holds 80 kg. Captain Hugo weighs 80 kg, and Pip and Wren weigh 40 kg each.",
+      "entities": [
+        {
+          "id": "father",
+          "kind": "father",
+          "name": "Captain Hugo",
+          "weightKg": 80,
+          "canRow": true,
+          "tags": [
+            "person"
+          ],
+          "emoji": "👨"
+        },
+        {
+          "id": "pip",
+          "kind": "daughter",
+          "name": "Pip",
+          "weightKg": 40,
+          "canRow": true,
+          "tags": [
+            "person"
+          ],
+          "emoji": "👧"
+        },
+        {
+          "id": "wren",
+          "kind": "daughter",
+          "name": "Wren",
+          "weightKg": 40,
+          "canRow": true,
+          "tags": [
+            "person"
+          ],
+          "emoji": "👧"
+        }
+      ],
+      "boats": [
+        {
+          "id": "boat",
+          "seats": 2,
+          "maxWeightKg": 80,
+          "requiresRower": true,
+          "location": "left"
+        }
+      ],
+      "constraints": [],
+      "par": 5,
+      "flags": [
+        "tutorial",
+        "new-mechanic"
+      ],
+      "ruleCard": "weight",
+      "coach": [
+        "Watch the weight gauge on the boat.",
+        "Pip and Wren can row together."
+      ]
+    },
+    {
+      "$schema": "../../schema/level.schema.json",
+      "id": "w2-02",
+      "world": 2,
+      "index": 2,
+      "title": "Biscuit Comes Too",
+      "intro": "A slightly bigger boat. Biscuit can't row, but he's not leaving without his family.",
+      "entities": [
+        {
+          "id": "father",
+          "kind": "father",
+          "name": "Captain Hugo",
+          "weightKg": 80,
+          "canRow": true,
+          "tags": [
+            "person"
+          ],
+          "emoji": "👨"
+        },
+        {
+          "id": "pip",
+          "kind": "daughter",
+          "name": "Pip",
+          "weightKg": 40,
+          "canRow": true,
+          "tags": [
+            "person"
+          ],
+          "emoji": "👧"
+        },
+        {
+          "id": "wren",
+          "kind": "daughter",
+          "name": "Wren",
+          "weightKg": 40,
+          "canRow": true,
+          "tags": [
+            "person"
+          ],
+          "emoji": "👧"
+        },
+        {
+          "id": "dog",
+          "kind": "dog",
+          "name": "Biscuit",
+          "weightKg": 20,
+          "canRow": false,
+          "tags": [],
+          "emoji": "🐕"
+        }
+      ],
+      "boats": [
+        {
+          "id": "boat",
+          "seats": 2,
+          "maxWeightKg": 100,
+          "requiresRower": true,
+          "location": "left"
+        }
+      ],
+      "constraints": [],
+      "par": 5
+    },
+    {
+      "$schema": "../../schema/level.schema.json",
+      "id": "w2-03",
+      "world": 2,
+      "index": 3,
+      "title": "The Heavy Trunk",
+      "intro": "Grandma's old trunk weighs as much as a daughter, and trunks can't row.",
+      "entities": [
+        {
+          "id": "father",
+          "kind": "father",
+          "name": "Captain Hugo",
+          "weightKg": 80,
+          "canRow": true,
+          "tags": [
+            "person"
+          ],
+          "emoji": "👨"
+        },
+        {
+          "id": "pip",
+          "kind": "daughter",
+          "name": "Pip",
+          "weightKg": 40,
+          "canRow": true,
+          "tags": [
+            "person"
+          ],
+          "emoji": "👧"
+        },
+        {
+          "id": "wren",
+          "kind": "daughter",
+          "name": "Wren",
+          "weightKg": 40,
+          "canRow": true,
+          "tags": [
+            "person"
+          ],
+          "emoji": "👧"
+        },
+        {
+          "id": "trunk",
+          "kind": "luggage",
+          "name": "Old Trunk",
+          "weightKg": 40,
+          "canRow": false,
+          "tags": [],
+          "emoji": "🧳"
+        }
+      ],
+      "boats": [
+        {
+          "id": "boat",
+          "seats": 2,
+          "maxWeightKg": 80,
+          "requiresRower": true,
+          "location": "left"
+        }
+      ],
+      "constraints": [],
+      "par": 7
+    },
+    {
+      "$schema": "../../schema/level.schema.json",
+      "id": "w2-04",
+      "world": 2,
+      "index": 4,
+      "title": "Mum Joins In",
+      "intro": "Mara weighs 60 kg. The boat still only holds 80.",
+      "entities": [
+        {
+          "id": "father",
+          "kind": "father",
+          "name": "Captain Hugo",
+          "weightKg": 80,
+          "canRow": true,
+          "tags": [
+            "person"
+          ],
+          "emoji": "👨"
+        },
+        {
+          "id": "mother",
+          "kind": "mother",
+          "name": "Mara",
+          "weightKg": 60,
+          "canRow": true,
+          "tags": [
+            "person"
+          ],
+          "emoji": "👩"
+        },
+        {
+          "id": "pip",
+          "kind": "daughter",
+          "name": "Pip",
+          "weightKg": 40,
+          "canRow": true,
+          "tags": [
+            "person"
+          ],
+          "emoji": "👧"
+        },
+        {
+          "id": "wren",
+          "kind": "daughter",
+          "name": "Wren",
+          "weightKg": 40,
+          "canRow": true,
+          "tags": [
+            "person"
+          ],
+          "emoji": "👧"
+        }
+      ],
+      "boats": [
+        {
+          "id": "boat",
+          "seats": 2,
+          "maxWeightKg": 80,
+          "requiresRower": true,
+          "location": "left"
+        }
+      ],
+      "constraints": [],
+      "par": 9
+    },
+    {
+      "$schema": "../../schema/level.schema.json",
+      "id": "w2-05",
+      "world": 2,
+      "index": 5,
+      "title": "Holiday Bags",
+      "intro": "Off on holiday! The boat holds 100 kg, and so does the pile of luggage.",
+      "entities": [
+        {
+          "id": "father",
+          "kind": "father",
+          "name": "Captain Hugo",
+          "weightKg": 80,
+          "canRow": true,
+          "tags": [
+            "person"
+          ],
+          "emoji": "👨"
+        },
+        {
+          "id": "mother",
+          "kind": "mother",
+          "name": "Mara",
+          "weightKg": 60,
+          "canRow": true,
+          "tags": [
+            "person"
+          ],
+          "emoji": "👩"
+        },
+        {
+          "id": "pip",
+          "kind": "daughter",
+          "name": "Pip",
+          "weightKg": 40,
+          "canRow": true,
+          "tags": [
+            "person"
+          ],
+          "emoji": "👧"
+        },
+        {
+          "id": "wren",
+          "kind": "daughter",
+          "name": "Wren",
+          "weightKg": 40,
+          "canRow": true,
+          "tags": [
+            "person"
+          ],
+          "emoji": "👧"
+        },
+        {
+          "id": "trunk",
+          "kind": "luggage",
+          "name": "Old Trunk",
+          "weightKg": 40,
+          "canRow": false,
+          "tags": [],
+          "emoji": "🧳"
+        }
+      ],
+      "boats": [
+        {
+          "id": "boat",
+          "seats": 2,
+          "maxWeightKg": 100,
+          "requiresRower": true,
+          "location": "left"
+        }
+      ],
+      "constraints": [],
+      "par": 9
+    },
+    {
+      "$schema": "../../schema/level.schema.json",
+      "id": "w2-06",
+      "world": 2,
+      "index": 6,
+      "title": "The Holiday Barge",
+      "intro": "A barge with three seats and room for 120 kg. Enjoy the view!",
+      "entities": [
+        {
+          "id": "father",
+          "kind": "father",
+          "name": "Captain Hugo",
+          "weightKg": 80,
+          "canRow": true,
+          "tags": [
+            "person"
+          ],
+          "emoji": "👨"
+        },
+        {
+          "id": "mother",
+          "kind": "mother",
+          "name": "Mara",
+          "weightKg": 60,
+          "canRow": true,
+          "tags": [
+            "person"
+          ],
+          "emoji": "👩"
+        },
+        {
+          "id": "pip",
+          "kind": "daughter",
+          "name": "Pip",
+          "weightKg": 40,
+          "canRow": true,
+          "tags": [
+            "person"
+          ],
+          "emoji": "👧"
+        },
+        {
+          "id": "wren",
+          "kind": "daughter",
+          "name": "Wren",
+          "weightKg": 40,
+          "canRow": true,
+          "tags": [
+            "person"
+          ],
+          "emoji": "👧"
+        },
+        {
+          "id": "dog",
+          "kind": "dog",
+          "name": "Biscuit",
+          "weightKg": 20,
+          "canRow": false,
+          "tags": [],
+          "emoji": "🐕"
+        }
+      ],
+      "boats": [
+        {
+          "id": "boat",
+          "seats": 3,
+          "maxWeightKg": 120,
+          "requiresRower": true,
+          "location": "left",
+          "skin": "barge"
+        }
+      ],
+      "constraints": [],
+      "par": 5,
+      "flags": [
+        "breather"
+      ]
+    },
+    {
+      "$schema": "../../schema/level.schema.json",
+      "id": "w2-07",
+      "world": 2,
+      "index": 7,
+      "title": "Gull Watch",
+      "intro": "A cheeky gull is eyeing the fish basket. Someone has to stay with it.",
+      "entities": [
+        {
+          "id": "father",
+          "kind": "father",
+          "name": "Captain Hugo",
+          "weightKg": 80,
+          "canRow": true,
+          "tags": [
+            "person"
+          ],
+          "emoji": "👨"
+        },
+        {
+          "id": "pip",
+          "kind": "daughter",
+          "name": "Pip",
+          "weightKg": 40,
+          "canRow": true,
+          "tags": [
+            "person"
+          ],
+          "emoji": "👧"
+        },
+        {
+          "id": "wren",
+          "kind": "daughter",
+          "name": "Wren",
+          "weightKg": 40,
+          "canRow": true,
+          "tags": [
+            "person"
+          ],
+          "emoji": "👧"
+        },
+        {
+          "id": "gull",
+          "kind": "gull",
+          "weightKg": 5,
+          "canRow": false,
+          "tags": [],
+          "emoji": "🐦"
+        },
+        {
+          "id": "fish",
+          "kind": "fish",
+          "name": "Fish basket",
+          "weightKg": 15,
+          "canRow": false,
+          "tags": [],
+          "emoji": "🐟"
+        }
+      ],
+      "boats": [
+        {
+          "id": "boat",
+          "seats": 2,
+          "maxWeightKg": 80,
+          "requiresRower": true,
+          "location": "left"
+        }
+      ],
+      "constraints": [
+        {
+          "message": "The gull swoops in and steals a fish!",
+          "effect": "swoop",
+          "type": "unattendedPair",
+          "a": {
+            "ids": [
+              "gull"
+            ]
+          },
+          "b": {
+            "ids": [
+              "fish"
+            ]
+          },
+          "guardian": {
+            "tags": [
+              "person"
+            ]
+          }
+        }
+      ],
+      "par": 9
+    },
+    {
+      "$schema": "../../schema/level.schema.json",
+      "id": "w2-08",
+      "world": 2,
+      "index": 8,
+      "title": "Gull Patrol",
+      "intro": "The whole family and the gull. 80 kg is a tight squeeze.",
+      "entities": [
+        {
+          "id": "father",
+          "kind": "father",
+          "name": "Captain Hugo",
+          "weightKg": 80,
+          "canRow": true,
+          "tags": [
+            "person"
+          ],
+          "emoji": "👨"
+        },
+        {
+          "id": "mother",
+          "kind": "mother",
+          "name": "Mara",
+          "weightKg": 60,
+          "canRow": true,
+          "tags": [
+            "person"
+          ],
+          "emoji": "👩"
+        },
+        {
+          "id": "pip",
+          "kind": "daughter",
+          "name": "Pip",
+          "weightKg": 40,
+          "canRow": true,
+          "tags": [
+            "person"
+          ],
+          "emoji": "👧"
+        },
+        {
+          "id": "wren",
+          "kind": "daughter",
+          "name": "Wren",
+          "weightKg": 40,
+          "canRow": true,
+          "tags": [
+            "person"
+          ],
+          "emoji": "👧"
+        },
+        {
+          "id": "gull",
+          "kind": "gull",
+          "weightKg": 5,
+          "canRow": false,
+          "tags": [],
+          "emoji": "🐦"
+        },
+        {
+          "id": "fish",
+          "kind": "fish",
+          "name": "Fish basket",
+          "weightKg": 15,
+          "canRow": false,
+          "tags": [],
+          "emoji": "🐟"
+        }
+      ],
+      "boats": [
+        {
+          "id": "boat",
+          "seats": 2,
+          "maxWeightKg": 80,
+          "requiresRower": true,
+          "location": "left"
+        }
+      ],
+      "constraints": [
+        {
+          "message": "The gull swoops in and steals a fish!",
+          "effect": "swoop",
+          "type": "unattendedPair",
+          "a": {
+            "ids": [
+              "gull"
+            ]
+          },
+          "b": {
+            "ids": [
+              "fish"
+            ]
+          },
+          "guardian": {
+            "tags": [
+              "person"
+            ]
+          }
+        }
+      ],
+      "par": 11
+    },
+    {
+      "$schema": "../../schema/level.schema.json",
+      "id": "w2-09",
+      "world": 2,
+      "index": 9,
+      "title": "Grandpa's Day Out",
+      "intro": "Grandpa Jo is coming to the regatta, and so are Biscuit and Pepper.",
+      "entities": [
+        {
+          "id": "father",
+          "kind": "father",
+          "name": "Captain Hugo",
+          "weightKg": 80,
+          "canRow": true,
+          "tags": [
+            "person"
+          ],
+          "emoji": "👨"
+        },
+        {
+          "id": "mother",
+          "kind": "mother",
+          "name": "Mara",
+          "weightKg": 60,
+          "canRow": true,
+          "tags": [
+            "person"
+          ],
+          "emoji": "👩"
+        },
+        {
+          "id": "pip",
+          "kind": "daughter",
+          "name": "Pip",
+          "weightKg": 40,
+          "canRow": true,
+          "tags": [
+            "person"
+          ],
+          "emoji": "👧"
+        },
+        {
+          "id": "wren",
+          "kind": "daughter",
+          "name": "Wren",
+          "weightKg": 40,
+          "canRow": true,
+          "tags": [
+            "person"
+          ],
+          "emoji": "👧"
+        },
+        {
+          "id": "grandpa",
+          "kind": "grandpa",
+          "name": "Grandpa Jo",
+          "weightKg": 70,
+          "canRow": true,
+          "tags": [
+            "person"
+          ],
+          "emoji": "👴"
+        },
+        {
+          "id": "dog",
+          "kind": "dog",
+          "name": "Biscuit",
+          "weightKg": 20,
+          "canRow": false,
+          "tags": [],
+          "emoji": "🐕"
+        },
+        {
+          "id": "cat",
+          "kind": "cat",
+          "name": "Pepper",
+          "weightKg": 10,
+          "canRow": false,
+          "tags": [],
+          "emoji": "🐈"
+        }
+      ],
+      "boats": [
+        {
+          "id": "boat",
+          "seats": 2,
+          "maxWeightKg": 100,
+          "requiresRower": true,
+          "location": "left"
+        }
+      ],
+      "constraints": [
+        {
+          "message": "Biscuit chases Pepper around the dock!",
+          "effect": "chase",
+          "type": "unattendedPair",
+          "a": {
+            "ids": [
+              "dog"
+            ]
+          },
+          "b": {
+            "ids": [
+              "cat"
+            ]
+          },
+          "guardian": {
+            "tags": [
+              "person"
+            ]
+          }
+        }
+      ],
+      "par": 11
+    },
+    {
+      "$schema": "../../schema/level.schema.json",
+      "id": "w2-10",
+      "world": 2,
+      "index": 10,
+      "title": "The Big Regatta",
+      "intro": "Everyone is going to the regatta. Mind the pets and mind the fish.",
+      "entities": [
+        {
+          "id": "father",
+          "kind": "father",
+          "name": "Captain Hugo",
+          "weightKg": 80,
+          "canRow": true,
+          "tags": [
+            "person"
+          ],
+          "emoji": "👨"
+        },
+        {
+          "id": "mother",
+          "kind": "mother",
+          "name": "Mara",
+          "weightKg": 60,
+          "canRow": true,
+          "tags": [
+            "person"
+          ],
+          "emoji": "👩"
+        },
+        {
+          "id": "pip",
+          "kind": "daughter",
+          "name": "Pip",
+          "weightKg": 40,
+          "canRow": true,
+          "tags": [
+            "person"
+          ],
+          "emoji": "👧"
+        },
+        {
+          "id": "wren",
+          "kind": "daughter",
+          "name": "Wren",
+          "weightKg": 40,
+          "canRow": true,
+          "tags": [
+            "person"
+          ],
+          "emoji": "👧"
+        },
+        {
+          "id": "grandpa",
+          "kind": "grandpa",
+          "name": "Grandpa Jo",
+          "weightKg": 70,
+          "canRow": true,
+          "tags": [
+            "person"
+          ],
+          "emoji": "👴"
+        },
+        {
+          "id": "dog",
+          "kind": "dog",
+          "name": "Biscuit",
+          "weightKg": 20,
+          "canRow": false,
+          "tags": [],
+          "emoji": "🐕"
+        },
+        {
+          "id": "cat",
+          "kind": "cat",
+          "name": "Pepper",
+          "weightKg": 10,
+          "canRow": false,
+          "tags": [],
+          "emoji": "🐈"
+        },
+        {
+          "id": "fish",
+          "kind": "fish",
+          "name": "Fish basket",
+          "weightKg": 15,
+          "canRow": false,
+          "tags": [],
+          "emoji": "🐟"
+        }
+      ],
+      "boats": [
+        {
+          "id": "boat",
+          "seats": 2,
+          "maxWeightKg": 100,
+          "requiresRower": true,
+          "location": "left",
+          "skin": "regatta"
+        }
+      ],
+      "constraints": [
+        {
+          "message": "Biscuit chases Pepper around the dock!",
+          "effect": "chase",
+          "type": "unattendedPair",
+          "a": {
+            "ids": [
+              "dog"
+            ]
+          },
+          "b": {
+            "ids": [
+              "cat"
+            ]
+          },
+          "guardian": {
+            "tags": [
+              "person"
+            ]
+          }
+        },
+        {
+          "message": "Pepper helps herself to the fish basket.",
+          "effect": "munch",
+          "type": "unattendedPair",
+          "a": {
+            "ids": [
+              "cat"
+            ]
+          },
+          "b": {
+            "ids": [
+              "fish"
+            ]
+          },
+          "guardian": {
+            "tags": [
+              "person"
+            ]
+          }
+        }
+      ],
+      "par": 13,
+      "flags": [
+        "boss"
+      ]
+    }
+  ]
+}

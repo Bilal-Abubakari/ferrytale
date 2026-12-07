@@ -1,0 +1,1699 @@
+{
+  "w1-01": {
+    "par": 3,
+    "solution": [
+      {
+        "boatId": "boat",
+        "passengers": [
+          "farmer",
+          "wolf"
+        ],
+        "from": "left",
+        "to": "right"
+      },
+      {
+        "boatId": "boat",
+        "passengers": [
+          "farmer"
+        ],
+        "from": "right",
+        "to": "left"
+      },
+      {
+        "boatId": "boat",
+        "passengers": [
+          "farmer",
+          "goat"
+        ],
+        "from": "left",
+        "to": "right"
+      }
+    ],
+    "stars": {
+      "three": 3,
+      "two": 4
+    },
+    "stats": {
+      "reachableStates": 6,
+      "deadEnds": 0,
+      "branching": 2,
+      "counterIntuitiveMoves": 0,
+      "difficulty": 4,
+      "truncated": false
+    }
+  },
+  "w1-02": {
+    "par": 5,
+    "solution": [
+      {
+        "boatId": "boat",
+        "passengers": [
+          "farmer",
+          "crow"
+        ],
+        "from": "left",
+        "to": "right"
+      },
+      {
+        "boatId": "boat",
+        "passengers": [
+          "farmer"
+        ],
+        "from": "right",
+        "to": "left"
+      },
+      {
+        "boatId": "boat",
+        "passengers": [
+          "farmer",
+          "scarecrow"
+        ],
+        "from": "left",
+        "to": "right"
+      },
+      {
+        "boatId": "boat",
+        "passengers": [
+          "farmer"
+        ],
+        "from": "right",
+        "to": "left"
+      },
+      {
+        "boatId": "boat",
+        "passengers": [
+          "farmer",
+          "corn"
+        ],
+        "from": "left",
+        "to": "right"
+      }
+    ],
+    "stars": {
+      "three": 5,
+      "two": 7
+    },
+    "stats": {
+      "reachableStates": 13,
+      "deadEnds": 0,
+      "branching": 2.33,
+      "counterIntuitiveMoves": 0,
+      "difficulty": 6.2,
+      "truncated": false
+    }
+  },
+  "w1-03": {
+    "par": 7,
+    "solution": [
+      {
+        "boatId": "boat",
+        "passengers": [
+          "kid",
+          "goat"
+        ],
+        "from": "left",
+        "to": "right"
+      },
+      {
+        "boatId": "boat",
+        "passengers": [
+          "kid"
+        ],
+        "from": "right",
+        "to": "left"
+      },
+      {
+        "boatId": "boat",
+        "passengers": [
+          "farmer",
+          "kid"
+        ],
+        "from": "left",
+        "to": "right"
+      },
+      {
+        "boatId": "boat",
+        "passengers": [
+          "farmer"
+        ],
+        "from": "right",
+        "to": "left"
+      },
+      {
+        "boatId": "boat",
+        "passengers": [
+          "farmer",
+          "wolf"
+        ],
+        "from": "left",
+        "to": "right"
+      },
+      {
+        "boatId": "boat",
+        "passengers": [
+          "kid"
+        ],
+        "from": "right",
+        "to": "left"
+      },
+      {
+        "boatId": "boat",
+        "passengers": [
+          "kid",
+          "cabbage"
+        ],
+        "from": "left",
+        "to": "right"
+      }
+    ],
+    "stars": {
+      "three": 7,
+      "two": 10
+    },
+    "stats": {
+      "reachableStates": 21,
+      "deadEnds": 0,
+      "branching": 2.2,
+      "counterIntuitiveMoves": 0,
+      "difficulty": 8.1,
+      "truncated": false
+    }
+  },
+  "w1-04": {
+    "par": 7,
+    "solution": [
+      {
+        "boatId": "boat",
+        "passengers": [
+          "farmer",
+          "goat"
+        ],
+        "from": "left",
+        "to": "right"
+      },
+      {
+        "boatId": "boat",
+        "passengers": [
+          "farmer"
+        ],
+        "from": "right",
+        "to": "left"
+      },
+      {
+        "boatId": "boat",
+        "passengers": [
+          "farmer",
+          "wolf"
+        ],
+        "from": "left",
+        "to": "right"
+      },
+      {
+        "boatId": "boat",
+        "passengers": [
+          "farmer",
+          "goat"
+        ],
+        "from": "right",
+        "to": "left"
+      },
+      {
+        "boatId": "boat",
+        "passengers": [
+          "farmer",
+          "cabbage"
+        ],
+        "from": "left",
+        "to": "right"
+      },
+      {
+        "boatId": "boat",
+        "passengers": [
+          "farmer"
+        ],
+        "from": "right",
+        "to": "left"
+      },
+      {
+        "boatId": "boat",
+        "passengers": [
+          "farmer",
+          "goat"
+        ],
+        "from": "left",
+        "to": "right"
+      }
+    ],
+    "stars": {
+      "three": 7,
+      "two": 10
+    },
+    "stats": {
+      "reachableStates": 10,
+      "deadEnds": 0,
+      "branching": 2.11,
+      "counterIntuitiveMoves": 1,
+      "difficulty": 10.6,
+      "truncated": false
+    }
+  },
+  "w1-05": {
+    "par": 9,
+    "solution": [
+      {
+        "boatId": "boat",
+        "passengers": [
+          "farmer",
+          "wolf"
+        ],
+        "from": "left",
+        "to": "right"
+      },
+      {
+        "boatId": "boat",
+        "passengers": [
+          "farmer"
+        ],
+        "from": "right",
+        "to": "left"
+      },
+      {
+        "boatId": "boat",
+        "passengers": [
+          "farmer",
+          "cabbage"
+        ],
+        "from": "left",
+        "to": "right"
+      },
+      {
+        "boatId": "boat",
+        "passengers": [
+          "farmer"
+        ],
+        "from": "right",
+        "to": "left"
+      },
+      {
+        "boatId": "boat",
+        "passengers": [
+          "farmer",
+          "kid"
+        ],
+        "from": "left",
+        "to": "right"
+      },
+      {
+        "boatId": "boat",
+        "passengers": [
+          "kid"
+        ],
+        "from": "right",
+        "to": "left"
+      },
+      {
+        "boatId": "boat",
+        "passengers": [
+          "kid",
+          "goat"
+        ],
+        "from": "left",
+        "to": "right"
+      },
+      {
+        "boatId": "boat",
+        "passengers": [
+          "kid"
+        ],
+        "from": "right",
+        "to": "left"
+      },
+      {
+        "boatId": "boat",
+        "passengers": [
+          "kid",
+          "dog"
+        ],
+        "from": "left",
+        "to": "right"
+      }
+    ],
+    "stars": {
+      "three": 9,
+      "two": 12
+    },
+    "stats": {
+      "reachableStates": 45,
+      "deadEnds": 0,
+      "branching": 2.68,
+      "counterIntuitiveMoves": 0,
+      "difficulty": 10.3,
+      "truncated": false
+    }
+  },
+  "w1-06": {
+    "par": 3,
+    "solution": [
+      {
+        "boatId": "boat",
+        "passengers": [
+          "farmer",
+          "dog",
+          "chicken"
+        ],
+        "from": "left",
+        "to": "right"
+      },
+      {
+        "boatId": "boat",
+        "passengers": [
+          "farmer"
+        ],
+        "from": "right",
+        "to": "left"
+      },
+      {
+        "boatId": "boat",
+        "passengers": [
+          "farmer",
+          "fox",
+          "corn"
+        ],
+        "from": "left",
+        "to": "right"
+      }
+    ],
+    "stars": {
+      "three": 3,
+      "two": 4
+    },
+    "stats": {
+      "reachableStates": 16,
+      "deadEnds": 0,
+      "branching": 4.07,
+      "counterIntuitiveMoves": 0,
+      "difficulty": 5,
+      "truncated": false
+    }
+  },
+  "w1-07": {
+    "par": 9,
+    "solution": [
+      {
+        "boatId": "boat",
+        "passengers": [
+          "farmer",
+          "goat"
+        ],
+        "from": "left",
+        "to": "right"
+      },
+      {
+        "boatId": "boat",
+        "passengers": [
+          "farmer"
+        ],
+        "from": "right",
+        "to": "left"
+      },
+      {
+        "boatId": "boat",
+        "passengers": [
+          "farmer",
+          "crow"
+        ],
+        "from": "left",
+        "to": "right"
+      },
+      {
+        "boatId": "boat",
+        "passengers": [
+          "farmer"
+        ],
+        "from": "right",
+        "to": "left"
+      },
+      {
+        "boatId": "boat",
+        "passengers": [
+          "farmer",
+          "scarecrow"
+        ],
+        "from": "left",
+        "to": "right"
+      },
+      {
+        "boatId": "boat",
+        "passengers": [
+          "farmer",
+          "goat"
+        ],
+        "from": "right",
+        "to": "left"
+      },
+      {
+        "boatId": "boat",
+        "passengers": [
+          "farmer",
+          "corn"
+        ],
+        "from": "left",
+        "to": "right"
+      },
+      {
+        "boatId": "boat",
+        "passengers": [
+          "farmer"
+        ],
+        "from": "right",
+        "to": "left"
+      },
+      {
+        "boatId": "boat",
+        "passengers": [
+          "farmer",
+          "goat"
+        ],
+        "from": "left",
+        "to": "right"
+      }
+    ],
+    "stars": {
+      "three": 9,
+      "two": 12
+    },
+    "stats": {
+      "reachableStates": 18,
+      "deadEnds": 0,
+      "branching": 2.06,
+      "counterIntuitiveMoves": 1,
+      "difficulty": 12.5,
+      "truncated": false
+    }
+  },
+  "w1-08": {
+    "par": 11,
+    "solution": [
+      {
+        "boatId": "boat",
+        "passengers": [
+          "farmer",
+          "wolf"
+        ],
+        "from": "left",
+        "to": "right"
+      },
+      {
+        "boatId": "boat",
+        "passengers": [
+          "farmer"
+        ],
+        "from": "right",
+        "to": "left"
+      },
+      {
+        "boatId": "boat",
+        "passengers": [
+          "farmer",
+          "cabbage"
+        ],
+        "from": "left",
+        "to": "right"
+      },
+      {
+        "boatId": "boat",
+        "passengers": [
+          "farmer"
+        ],
+        "from": "right",
+        "to": "left"
+      },
+      {
+        "boatId": "boat",
+        "passengers": [
+          "farmer",
+          "cat"
+        ],
+        "from": "left",
+        "to": "right"
+      },
+      {
+        "boatId": "boat",
+        "passengers": [
+          "farmer"
+        ],
+        "from": "right",
+        "to": "left"
+      },
+      {
+        "boatId": "boat",
+        "passengers": [
+          "farmer",
+          "kid"
+        ],
+        "from": "left",
+        "to": "right"
+      },
+      {
+        "boatId": "boat",
+        "passengers": [
+          "kid"
+        ],
+        "from": "right",
+        "to": "left"
+      },
+      {
+        "boatId": "boat",
+        "passengers": [
+          "kid",
+          "goat"
+        ],
+        "from": "left",
+        "to": "right"
+      },
+      {
+        "boatId": "boat",
+        "passengers": [
+          "kid"
+        ],
+        "from": "right",
+        "to": "left"
+      },
+      {
+        "boatId": "boat",
+        "passengers": [
+          "kid",
+          "dog"
+        ],
+        "from": "left",
+        "to": "right"
+      }
+    ],
+    "stars": {
+      "three": 11,
+      "two": 15
+    },
+    "stats": {
+      "reachableStates": 81,
+      "deadEnds": 0,
+      "branching": 2.86,
+      "counterIntuitiveMoves": 0,
+      "difficulty": 12.4,
+      "truncated": false
+    }
+  },
+  "w1-09": {
+    "par": 7,
+    "solution": [
+      {
+        "boatId": "boat",
+        "passengers": [
+          "farmer",
+          "goat",
+          "cat"
+        ],
+        "from": "left",
+        "to": "right"
+      },
+      {
+        "boatId": "boat",
+        "passengers": [
+          "farmer"
+        ],
+        "from": "right",
+        "to": "left"
+      },
+      {
+        "boatId": "boat",
+        "passengers": [
+          "farmer",
+          "wolf",
+          "cabbage"
+        ],
+        "from": "left",
+        "to": "right"
+      },
+      {
+        "boatId": "boat",
+        "passengers": [
+          "farmer",
+          "goat"
+        ],
+        "from": "right",
+        "to": "left"
+      },
+      {
+        "boatId": "boat",
+        "passengers": [
+          "farmer",
+          "mouse",
+          "dog"
+        ],
+        "from": "left",
+        "to": "right"
+      },
+      {
+        "boatId": "boat",
+        "passengers": [
+          "farmer",
+          "cat"
+        ],
+        "from": "right",
+        "to": "left"
+      },
+      {
+        "boatId": "boat",
+        "passengers": [
+          "farmer",
+          "goat",
+          "cat"
+        ],
+        "from": "left",
+        "to": "right"
+      }
+    ],
+    "stars": {
+      "three": 7,
+      "two": 10
+    },
+    "stats": {
+      "reachableStates": 46,
+      "deadEnds": 0,
+      "branching": 4.24,
+      "counterIntuitiveMoves": 2,
+      "difficulty": 14.1,
+      "truncated": false
+    }
+  },
+  "w1-10": {
+    "par": 13,
+    "solution": [
+      {
+        "boatId": "boat",
+        "passengers": [
+          "farmer",
+          "wolf"
+        ],
+        "from": "left",
+        "to": "right"
+      },
+      {
+        "boatId": "boat",
+        "passengers": [
+          "farmer"
+        ],
+        "from": "right",
+        "to": "left"
+      },
+      {
+        "boatId": "boat",
+        "passengers": [
+          "farmer",
+          "cabbage"
+        ],
+        "from": "left",
+        "to": "right"
+      },
+      {
+        "boatId": "boat",
+        "passengers": [
+          "farmer"
+        ],
+        "from": "right",
+        "to": "left"
+      },
+      {
+        "boatId": "boat",
+        "passengers": [
+          "farmer",
+          "cat"
+        ],
+        "from": "left",
+        "to": "right"
+      },
+      {
+        "boatId": "boat",
+        "passengers": [
+          "farmer"
+        ],
+        "from": "right",
+        "to": "left"
+      },
+      {
+        "boatId": "boat",
+        "passengers": [
+          "farmer",
+          "cheese"
+        ],
+        "from": "left",
+        "to": "right"
+      },
+      {
+        "boatId": "boat",
+        "passengers": [
+          "farmer"
+        ],
+        "from": "right",
+        "to": "left"
+      },
+      {
+        "boatId": "boat",
+        "passengers": [
+          "farmer",
+          "kid"
+        ],
+        "from": "left",
+        "to": "right"
+      },
+      {
+        "boatId": "boat",
+        "passengers": [
+          "kid"
+        ],
+        "from": "right",
+        "to": "left"
+      },
+      {
+        "boatId": "boat",
+        "passengers": [
+          "kid",
+          "goat"
+        ],
+        "from": "left",
+        "to": "right"
+      },
+      {
+        "boatId": "boat",
+        "passengers": [
+          "kid"
+        ],
+        "from": "right",
+        "to": "left"
+      },
+      {
+        "boatId": "boat",
+        "passengers": [
+          "kid",
+          "mouse"
+        ],
+        "from": "left",
+        "to": "right"
+      }
+    ],
+    "stars": {
+      "three": 13,
+      "two": 17
+    },
+    "stats": {
+      "reachableStates": 159,
+      "deadEnds": 0,
+      "branching": 3.16,
+      "counterIntuitiveMoves": 0,
+      "difficulty": 14.6,
+      "truncated": false
+    }
+  },
+  "w2-01": {
+    "par": 5,
+    "solution": [
+      {
+        "boatId": "boat",
+        "passengers": [
+          "pip",
+          "wren"
+        ],
+        "from": "left",
+        "to": "right"
+      },
+      {
+        "boatId": "boat",
+        "passengers": [
+          "pip"
+        ],
+        "from": "right",
+        "to": "left"
+      },
+      {
+        "boatId": "boat",
+        "passengers": [
+          "father"
+        ],
+        "from": "left",
+        "to": "right"
+      },
+      {
+        "boatId": "boat",
+        "passengers": [
+          "wren"
+        ],
+        "from": "right",
+        "to": "left"
+      },
+      {
+        "boatId": "boat",
+        "passengers": [
+          "pip",
+          "wren"
+        ],
+        "from": "left",
+        "to": "right"
+      }
+    ],
+    "stars": {
+      "three": 5,
+      "two": 7
+    },
+    "stats": {
+      "reachableStates": 11,
+      "deadEnds": 0,
+      "branching": 2.1,
+      "counterIntuitiveMoves": 0,
+      "difficulty": 6.1,
+      "truncated": false
+    }
+  },
+  "w2-02": {
+    "par": 5,
+    "solution": [
+      {
+        "boatId": "boat",
+        "passengers": [
+          "pip",
+          "wren"
+        ],
+        "from": "left",
+        "to": "right"
+      },
+      {
+        "boatId": "boat",
+        "passengers": [
+          "pip"
+        ],
+        "from": "right",
+        "to": "left"
+      },
+      {
+        "boatId": "boat",
+        "passengers": [
+          "father",
+          "dog"
+        ],
+        "from": "left",
+        "to": "right"
+      },
+      {
+        "boatId": "boat",
+        "passengers": [
+          "wren"
+        ],
+        "from": "right",
+        "to": "left"
+      },
+      {
+        "boatId": "boat",
+        "passengers": [
+          "pip",
+          "wren"
+        ],
+        "from": "left",
+        "to": "right"
+      }
+    ],
+    "stars": {
+      "three": 5,
+      "two": 7
+    },
+    "stats": {
+      "reachableStates": 25,
+      "deadEnds": 0,
+      "branching": 2.92,
+      "counterIntuitiveMoves": 0,
+      "difficulty": 6.5,
+      "truncated": false
+    }
+  },
+  "w2-03": {
+    "par": 7,
+    "solution": [
+      {
+        "boatId": "boat",
+        "passengers": [
+          "pip",
+          "wren"
+        ],
+        "from": "left",
+        "to": "right"
+      },
+      {
+        "boatId": "boat",
+        "passengers": [
+          "pip"
+        ],
+        "from": "right",
+        "to": "left"
+      },
+      {
+        "boatId": "boat",
+        "passengers": [
+          "father"
+        ],
+        "from": "left",
+        "to": "right"
+      },
+      {
+        "boatId": "boat",
+        "passengers": [
+          "wren"
+        ],
+        "from": "right",
+        "to": "left"
+      },
+      {
+        "boatId": "boat",
+        "passengers": [
+          "pip",
+          "wren"
+        ],
+        "from": "left",
+        "to": "right"
+      },
+      {
+        "boatId": "boat",
+        "passengers": [
+          "pip"
+        ],
+        "from": "right",
+        "to": "left"
+      },
+      {
+        "boatId": "boat",
+        "passengers": [
+          "pip",
+          "trunk"
+        ],
+        "from": "left",
+        "to": "right"
+      }
+    ],
+    "stars": {
+      "three": 7,
+      "two": 10
+    },
+    "stats": {
+      "reachableStates": 25,
+      "deadEnds": 0,
+      "branching": 2.63,
+      "counterIntuitiveMoves": 0,
+      "difficulty": 8.3,
+      "truncated": false
+    }
+  },
+  "w2-04": {
+    "par": 9,
+    "solution": [
+      {
+        "boatId": "boat",
+        "passengers": [
+          "pip",
+          "wren"
+        ],
+        "from": "left",
+        "to": "right"
+      },
+      {
+        "boatId": "boat",
+        "passengers": [
+          "pip"
+        ],
+        "from": "right",
+        "to": "left"
+      },
+      {
+        "boatId": "boat",
+        "passengers": [
+          "father"
+        ],
+        "from": "left",
+        "to": "right"
+      },
+      {
+        "boatId": "boat",
+        "passengers": [
+          "wren"
+        ],
+        "from": "right",
+        "to": "left"
+      },
+      {
+        "boatId": "boat",
+        "passengers": [
+          "pip",
+          "wren"
+        ],
+        "from": "left",
+        "to": "right"
+      },
+      {
+        "boatId": "boat",
+        "passengers": [
+          "pip"
+        ],
+        "from": "right",
+        "to": "left"
+      },
+      {
+        "boatId": "boat",
+        "passengers": [
+          "mother"
+        ],
+        "from": "left",
+        "to": "right"
+      },
+      {
+        "boatId": "boat",
+        "passengers": [
+          "wren"
+        ],
+        "from": "right",
+        "to": "left"
+      },
+      {
+        "boatId": "boat",
+        "passengers": [
+          "pip",
+          "wren"
+        ],
+        "from": "left",
+        "to": "right"
+      }
+    ],
+    "stars": {
+      "three": 9,
+      "two": 12
+    },
+    "stats": {
+      "reachableStates": 26,
+      "deadEnds": 0,
+      "branching": 2.52,
+      "counterIntuitiveMoves": 0,
+      "difficulty": 10.3,
+      "truncated": false
+    }
+  },
+  "w2-05": {
+    "par": 9,
+    "solution": [
+      {
+        "boatId": "boat",
+        "passengers": [
+          "mother",
+          "pip"
+        ],
+        "from": "left",
+        "to": "right"
+      },
+      {
+        "boatId": "boat",
+        "passengers": [
+          "mother"
+        ],
+        "from": "right",
+        "to": "left"
+      },
+      {
+        "boatId": "boat",
+        "passengers": [
+          "father"
+        ],
+        "from": "left",
+        "to": "right"
+      },
+      {
+        "boatId": "boat",
+        "passengers": [
+          "pip"
+        ],
+        "from": "right",
+        "to": "left"
+      },
+      {
+        "boatId": "boat",
+        "passengers": [
+          "mother",
+          "pip"
+        ],
+        "from": "left",
+        "to": "right"
+      },
+      {
+        "boatId": "boat",
+        "passengers": [
+          "mother"
+        ],
+        "from": "right",
+        "to": "left"
+      },
+      {
+        "boatId": "boat",
+        "passengers": [
+          "mother",
+          "wren"
+        ],
+        "from": "left",
+        "to": "right"
+      },
+      {
+        "boatId": "boat",
+        "passengers": [
+          "mother"
+        ],
+        "from": "right",
+        "to": "left"
+      },
+      {
+        "boatId": "boat",
+        "passengers": [
+          "mother",
+          "trunk"
+        ],
+        "from": "left",
+        "to": "right"
+      }
+    ],
+    "stars": {
+      "three": 9,
+      "two": 12
+    },
+    "stats": {
+      "reachableStates": 56,
+      "deadEnds": 0,
+      "branching": 3.82,
+      "counterIntuitiveMoves": 0,
+      "difficulty": 10.9,
+      "truncated": false
+    }
+  },
+  "w2-06": {
+    "par": 5,
+    "solution": [
+      {
+        "boatId": "boat",
+        "passengers": [
+          "father",
+          "pip"
+        ],
+        "from": "left",
+        "to": "right"
+      },
+      {
+        "boatId": "boat",
+        "passengers": [
+          "father"
+        ],
+        "from": "right",
+        "to": "left"
+      },
+      {
+        "boatId": "boat",
+        "passengers": [
+          "father",
+          "wren"
+        ],
+        "from": "left",
+        "to": "right"
+      },
+      {
+        "boatId": "boat",
+        "passengers": [
+          "pip"
+        ],
+        "from": "right",
+        "to": "left"
+      },
+      {
+        "boatId": "boat",
+        "passengers": [
+          "mother",
+          "pip",
+          "dog"
+        ],
+        "from": "left",
+        "to": "right"
+      }
+    ],
+    "stars": {
+      "three": 5,
+      "two": 7
+    },
+    "stats": {
+      "reachableStates": 56,
+      "deadEnds": 0,
+      "branching": 5.02,
+      "counterIntuitiveMoves": 0,
+      "difficulty": 7.5,
+      "truncated": false
+    }
+  },
+  "w2-07": {
+    "par": 9,
+    "solution": [
+      {
+        "boatId": "boat",
+        "passengers": [
+          "pip",
+          "wren"
+        ],
+        "from": "left",
+        "to": "right"
+      },
+      {
+        "boatId": "boat",
+        "passengers": [
+          "pip"
+        ],
+        "from": "right",
+        "to": "left"
+      },
+      {
+        "boatId": "boat",
+        "passengers": [
+          "father"
+        ],
+        "from": "left",
+        "to": "right"
+      },
+      {
+        "boatId": "boat",
+        "passengers": [
+          "wren"
+        ],
+        "from": "right",
+        "to": "left"
+      },
+      {
+        "boatId": "boat",
+        "passengers": [
+          "pip",
+          "gull"
+        ],
+        "from": "left",
+        "to": "right"
+      },
+      {
+        "boatId": "boat",
+        "passengers": [
+          "pip"
+        ],
+        "from": "right",
+        "to": "left"
+      },
+      {
+        "boatId": "boat",
+        "passengers": [
+          "pip",
+          "wren"
+        ],
+        "from": "left",
+        "to": "right"
+      },
+      {
+        "boatId": "boat",
+        "passengers": [
+          "pip"
+        ],
+        "from": "right",
+        "to": "left"
+      },
+      {
+        "boatId": "boat",
+        "passengers": [
+          "pip",
+          "fish"
+        ],
+        "from": "left",
+        "to": "right"
+      }
+    ],
+    "stars": {
+      "three": 9,
+      "two": 12
+    },
+    "stats": {
+      "reachableStates": 49,
+      "deadEnds": 0,
+      "branching": 3.1,
+      "counterIntuitiveMoves": 0,
+      "difficulty": 10.6,
+      "truncated": false
+    }
+  },
+  "w2-08": {
+    "par": 11,
+    "solution": [
+      {
+        "boatId": "boat",
+        "passengers": [
+          "mother",
+          "gull"
+        ],
+        "from": "left",
+        "to": "right"
+      },
+      {
+        "boatId": "boat",
+        "passengers": [
+          "mother"
+        ],
+        "from": "right",
+        "to": "left"
+      },
+      {
+        "boatId": "boat",
+        "passengers": [
+          "pip",
+          "wren"
+        ],
+        "from": "left",
+        "to": "right"
+      },
+      {
+        "boatId": "boat",
+        "passengers": [
+          "pip"
+        ],
+        "from": "right",
+        "to": "left"
+      },
+      {
+        "boatId": "boat",
+        "passengers": [
+          "father"
+        ],
+        "from": "left",
+        "to": "right"
+      },
+      {
+        "boatId": "boat",
+        "passengers": [
+          "wren"
+        ],
+        "from": "right",
+        "to": "left"
+      },
+      {
+        "boatId": "boat",
+        "passengers": [
+          "pip",
+          "wren"
+        ],
+        "from": "left",
+        "to": "right"
+      },
+      {
+        "boatId": "boat",
+        "passengers": [
+          "pip"
+        ],
+        "from": "right",
+        "to": "left"
+      },
+      {
+        "boatId": "boat",
+        "passengers": [
+          "mother",
+          "fish"
+        ],
+        "from": "left",
+        "to": "right"
+      },
+      {
+        "boatId": "boat",
+        "passengers": [
+          "wren"
+        ],
+        "from": "right",
+        "to": "left"
+      },
+      {
+        "boatId": "boat",
+        "passengers": [
+          "pip",
+          "wren"
+        ],
+        "from": "left",
+        "to": "right"
+      }
+    ],
+    "stars": {
+      "three": 11,
+      "two": 15
+    },
+    "stats": {
+      "reachableStates": 112,
+      "deadEnds": 0,
+      "branching": 4.01,
+      "counterIntuitiveMoves": 0,
+      "difficulty": 13,
+      "truncated": false
+    }
+  },
+  "w2-09": {
+    "par": 11,
+    "solution": [
+      {
+        "boatId": "boat",
+        "passengers": [
+          "mother",
+          "pip"
+        ],
+        "from": "left",
+        "to": "right"
+      },
+      {
+        "boatId": "boat",
+        "passengers": [
+          "mother"
+        ],
+        "from": "right",
+        "to": "left"
+      },
+      {
+        "boatId": "boat",
+        "passengers": [
+          "father",
+          "dog"
+        ],
+        "from": "left",
+        "to": "right"
+      },
+      {
+        "boatId": "boat",
+        "passengers": [
+          "pip"
+        ],
+        "from": "right",
+        "to": "left"
+      },
+      {
+        "boatId": "boat",
+        "passengers": [
+          "mother",
+          "pip"
+        ],
+        "from": "left",
+        "to": "right"
+      },
+      {
+        "boatId": "boat",
+        "passengers": [
+          "mother"
+        ],
+        "from": "right",
+        "to": "left"
+      },
+      {
+        "boatId": "boat",
+        "passengers": [
+          "mother",
+          "wren"
+        ],
+        "from": "left",
+        "to": "right"
+      },
+      {
+        "boatId": "boat",
+        "passengers": [
+          "mother"
+        ],
+        "from": "right",
+        "to": "left"
+      },
+      {
+        "boatId": "boat",
+        "passengers": [
+          "grandpa",
+          "cat"
+        ],
+        "from": "left",
+        "to": "right"
+      },
+      {
+        "boatId": "boat",
+        "passengers": [
+          "pip"
+        ],
+        "from": "right",
+        "to": "left"
+      },
+      {
+        "boatId": "boat",
+        "passengers": [
+          "mother",
+          "pip"
+        ],
+        "from": "left",
+        "to": "right"
+      }
+    ],
+    "stars": {
+      "three": 11,
+      "two": 15
+    },
+    "stats": {
+      "reachableStates": 241,
+      "deadEnds": 0,
+      "branching": 5.9,
+      "counterIntuitiveMoves": 0,
+      "difficulty": 14,
+      "truncated": false
+    }
+  },
+  "w2-10": {
+    "par": 13,
+    "solution": [
+      {
+        "boatId": "boat",
+        "passengers": [
+          "father",
+          "dog"
+        ],
+        "from": "left",
+        "to": "right"
+      },
+      {
+        "boatId": "boat",
+        "passengers": [
+          "father"
+        ],
+        "from": "right",
+        "to": "left"
+      },
+      {
+        "boatId": "boat",
+        "passengers": [
+          "mother",
+          "pip"
+        ],
+        "from": "left",
+        "to": "right"
+      },
+      {
+        "boatId": "boat",
+        "passengers": [
+          "mother"
+        ],
+        "from": "right",
+        "to": "left"
+      },
+      {
+        "boatId": "boat",
+        "passengers": [
+          "father",
+          "cat"
+        ],
+        "from": "left",
+        "to": "right"
+      },
+      {
+        "boatId": "boat",
+        "passengers": [
+          "pip"
+        ],
+        "from": "right",
+        "to": "left"
+      },
+      {
+        "boatId": "boat",
+        "passengers": [
+          "mother",
+          "pip"
+        ],
+        "from": "left",
+        "to": "right"
+      },
+      {
+        "boatId": "boat",
+        "passengers": [
+          "mother"
+        ],
+        "from": "right",
+        "to": "left"
+      },
+      {
+        "boatId": "boat",
+        "passengers": [
+          "mother",
+          "wren"
+        ],
+        "from": "left",
+        "to": "right"
+      },
+      {
+        "boatId": "boat",
+        "passengers": [
+          "mother"
+        ],
+        "from": "right",
+        "to": "left"
+      },
+      {
+        "boatId": "boat",
+        "passengers": [
+          "grandpa",
+          "fish"
+        ],
+        "from": "left",
+        "to": "right"
+      },
+      {
+        "boatId": "boat",
+        "passengers": [
+          "pip"
+        ],
+        "from": "right",
+        "to": "left"
+      },
+      {
+        "boatId": "boat",
+        "passengers": [
+          "mother",
+          "pip"
+        ],
+        "from": "left",
+        "to": "right"
+      }
+    ],
+    "stars": {
+      "three": 13,
+      "two": 17
+    },
+    "stats": {
+      "reachableStates": 485,
+      "deadEnds": 0,
+      "branching": 7.07,
+      "counterIntuitiveMoves": 0,
+      "difficulty": 16.5,
+      "truncated": false
+    }
+  }
+}

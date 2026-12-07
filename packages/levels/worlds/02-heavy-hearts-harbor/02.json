@@ -1,0 +1,63 @@
+{
+  "$schema": "../../schema/level.schema.json",
+  "id": "w2-02",
+  "world": 2,
+  "index": 2,
+  "title": "Biscuit Comes Too",
+  "intro": "A slightly bigger boat. Biscuit can't row, but he's not leaving without his family.",
+  "par": 5,
+  "entities": [
+    {
+      "id": "father",
+      "kind": "father",
+      "name": "Captain Hugo",
+      "tags": [
+        "person"
+      ],
+      "emoji": "👨",
+      "weightKg": 80,
+      "canRow": true
+    },
+    {
+      "id": "pip",
+      "kind": "daughter",
+      "name": "Pip",
+      "tags": [
+        "person"
+      ],
+      "emoji": "👧",
+      "weightKg": 40,
+      "canRow": true
+    },
+    {
+      "id": "wren",
+      "kind": "daughter",
+      "name": "Wren",
+      "tags": [
+        "person"
+      ],
+      "emoji": "👧",
+      "weightKg": 40,
+      "canRow": true
+    },
+    {
+      "id": "dog",
+      "kind": "dog",
+      "name": "Biscuit",
+      "emoji": "🐕",
+      "weightKg": 20,
+      "canRow": false,
+      "tags": []
+    }
+  ],
+  "boats": [
+    {
+      "id": "boat",
+      "seats": 2,
+      "requiresRower": true,
+      "location": "left",
+      "maxWeightKg": 100
+    }
+  ],
+  "constraints": []
+}

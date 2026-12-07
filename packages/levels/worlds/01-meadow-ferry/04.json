@@ -1,0 +1,96 @@
+{
+  "$schema": "../../schema/level.schema.json",
+  "id": "w1-04",
+  "world": 1,
+  "index": 4,
+  "title": "The Old Riddle",
+  "intro": "The riddle that started it all: a wolf, a goat and a cabbage.",
+  "par": 7,
+  "entities": [
+    {
+      "id": "farmer",
+      "kind": "farmer",
+      "name": "Farmer Fern",
+      "tags": [
+        "human"
+      ],
+      "emoji": "🧑‍🌾",
+      "weightKg": 75,
+      "canRow": true
+    },
+    {
+      "id": "wolf",
+      "kind": "wolf",
+      "emoji": "🐺",
+      "weightKg": 40,
+      "canRow": false,
+      "tags": []
+    },
+    {
+      "id": "goat",
+      "kind": "goat",
+      "emoji": "🐐",
+      "weightKg": 30,
+      "canRow": false,
+      "tags": []
+    },
+    {
+      "id": "cabbage",
+      "kind": "cabbage",
+      "emoji": "🥬",
+      "weightKg": 2,
+      "canRow": false,
+      "tags": []
+    }
+  ],
+  "boats": [
+    {
+      "id": "boat",
+      "seats": 2,
+      "requiresRower": true,
+      "location": "left"
+    }
+  ],
+  "constraints": [
+    {
+      "type": "unattendedPair",
+      "a": {
+        "ids": [
+          "wolf"
+        ]
+      },
+      "b": {
+        "ids": [
+          "goat"
+        ]
+      },
+      "guardian": {
+        "ids": [
+          "farmer"
+        ]
+      },
+      "message": "The wolf chases the goat when nobody is watching!",
+      "effect": "chase"
+    },
+    {
+      "type": "unattendedPair",
+      "a": {
+        "ids": [
+          "goat"
+        ]
+      },
+      "b": {
+        "ids": [
+          "cabbage"
+        ]
+      },
+      "guardian": {
+        "ids": [
+          "farmer"
+        ]
+      },
+      "message": "Left alone, the goat munches the cabbage.",
+      "effect": "munch"
+    }
+  ]
+}

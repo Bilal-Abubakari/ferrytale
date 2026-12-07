@@ -1,0 +1,92 @@
+{
+  "$schema": "../../schema/level.schema.json",
+  "id": "w2-07",
+  "world": 2,
+  "index": 7,
+  "title": "Gull Watch",
+  "intro": "A cheeky gull is eyeing the fish basket. Someone has to stay with it.",
+  "par": 9,
+  "entities": [
+    {
+      "id": "father",
+      "kind": "father",
+      "name": "Captain Hugo",
+      "tags": [
+        "person"
+      ],
+      "emoji": "👨",
+      "weightKg": 80,
+      "canRow": true
+    },
+    {
+      "id": "pip",
+      "kind": "daughter",
+      "name": "Pip",
+      "tags": [
+        "person"
+      ],
+      "emoji": "👧",
+      "weightKg": 40,
+      "canRow": true
+    },
+    {
+      "id": "wren",
+      "kind": "daughter",
+      "name": "Wren",
+      "tags": [
+        "person"
+      ],
+      "emoji": "👧",
+      "weightKg": 40,
+      "canRow": true
+    },
+    {
+      "id": "gull",
+      "kind": "gull",
+      "emoji": "🐦",
+      "weightKg": 5,
+      "canRow": false,
+      "tags": []
+    },
+    {
+      "id": "fish",
+      "kind": "fish",
+      "name": "Fish basket",
+      "emoji": "🐟",
+      "weightKg": 15,
+      "canRow": false,
+      "tags": []
+    }
+  ],
+  "boats": [
+    {
+      "id": "boat",
+      "seats": 2,
+      "requiresRower": true,
+      "location": "left",
+      "maxWeightKg": 80
+    }
+  ],
+  "constraints": [
+    {
+      "type": "unattendedPair",
+      "a": {
+        "ids": [
+          "gull"
+        ]
+      },
+      "b": {
+        "ids": [
+          "fish"
+        ]
+      },
+      "guardian": {
+        "tags": [
+          "person"
+        ]
+      },
+      "message": "The gull swoops in and steals a fish!",
+      "effect": "swoop"
+    }
+  ]
+}

@@ -1,0 +1,74 @@
+{
+  "$schema": "../../schema/level.schema.json",
+  "id": "w2-05",
+  "world": 2,
+  "index": 5,
+  "title": "Holiday Bags",
+  "intro": "Off on holiday! The boat holds 100 kg, and so does the pile of luggage.",
+  "par": 9,
+  "entities": [
+    {
+      "id": "father",
+      "kind": "father",
+      "name": "Captain Hugo",
+      "tags": [
+        "person"
+      ],
+      "emoji": "👨",
+      "weightKg": 80,
+      "canRow": true
+    },
+    {
+      "id": "mother",
+      "kind": "mother",
+      "name": "Mara",
+      "tags": [
+        "person"
+      ],
+      "emoji": "👩",
+      "weightKg": 60,
+      "canRow": true
+    },
+    {
+      "id": "pip",
+      "kind": "daughter",
+      "name": "Pip",
+      "tags": [
+        "person"
+      ],
+      "emoji": "👧",
+      "weightKg": 40,
+      "canRow": true
+    },
+    {
+      "id": "wren",
+      "kind": "daughter",
+      "name": "Wren",
+      "tags": [
+        "person"
+      ],
+      "emoji": "👧",
+      "weightKg": 40,
+      "canRow": true
+    },
+    {
+      "id": "trunk",
+      "kind": "luggage",
+      "name": "Old Trunk",
+      "emoji": "🧳",
+      "weightKg": 40,
+      "canRow": false,
+      "tags": []
+    }
+  ],
+  "boats": [
+    {
+      "id": "boat",
+      "seats": 2,
+      "requiresRower": true,
+      "location": "left",
+      "maxWeightKg": 100
+    }
+  ],
+  "constraints": []
+}

@@ -1,0 +1,126 @@
+{
+  "$schema": "../../schema/level.schema.json",
+  "id": "w1-07",
+  "world": 1,
+  "index": 7,
+  "title": "Crows and Corn",
+  "intro": "Mister Straw guards the corn, but the goat thinks he looks tasty.",
+  "par": 9,
+  "entities": [
+    {
+      "id": "farmer",
+      "kind": "farmer",
+      "name": "Farmer Fern",
+      "tags": [
+        "human"
+      ],
+      "emoji": "🧑‍🌾",
+      "weightKg": 75,
+      "canRow": true
+    },
+    {
+      "id": "scarecrow",
+      "kind": "scarecrow",
+      "name": "Mister Straw",
+      "emoji": "🎃",
+      "weightKg": 8,
+      "canRow": false,
+      "tags": []
+    },
+    {
+      "id": "crow",
+      "kind": "crow",
+      "emoji": "🐦‍⬛",
+      "weightKg": 1,
+      "canRow": false,
+      "tags": []
+    },
+    {
+      "id": "corn",
+      "kind": "corn",
+      "emoji": "🌽",
+      "weightKg": 3,
+      "canRow": false,
+      "tags": []
+    },
+    {
+      "id": "goat",
+      "kind": "goat",
+      "emoji": "🐐",
+      "weightKg": 30,
+      "canRow": false,
+      "tags": []
+    }
+  ],
+  "boats": [
+    {
+      "id": "boat",
+      "seats": 2,
+      "requiresRower": true,
+      "location": "left"
+    }
+  ],
+  "constraints": [
+    {
+      "type": "unattendedPair",
+      "a": {
+        "ids": [
+          "crow"
+        ]
+      },
+      "b": {
+        "ids": [
+          "corn"
+        ]
+      },
+      "guardian": {
+        "ids": [
+          "farmer",
+          "scarecrow"
+        ]
+      },
+      "message": "The crow pecks the corn when no one is on guard.",
+      "effect": "peck"
+    },
+    {
+      "type": "unattendedPair",
+      "a": {
+        "ids": [
+          "goat"
+        ]
+      },
+      "b": {
+        "ids": [
+          "corn"
+        ]
+      },
+      "guardian": {
+        "ids": [
+          "farmer"
+        ]
+      },
+      "message": "The goat gobbles up the corn.",
+      "effect": "munch"
+    },
+    {
+      "type": "unattendedPair",
+      "a": {
+        "ids": [
+          "goat"
+        ]
+      },
+      "b": {
+        "ids": [
+          "scarecrow"
+        ]
+      },
+      "guardian": {
+        "ids": [
+          "farmer"
+        ]
+      },
+      "message": "The goat nibbles the straw right out of Mister Straw!",
+      "effect": "munch"
+    }
+  ]
+}

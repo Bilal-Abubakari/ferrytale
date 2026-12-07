@@ -1,0 +1,129 @@
+{
+  "$schema": "../../schema/level.schema.json",
+  "id": "w1-06",
+  "world": 1,
+  "index": 6,
+  "title": "Wide Load",
+  "intro": "A roomy new boat! The fox, chicken, corn and dog still need minding.",
+  "par": 3,
+  "entities": [
+    {
+      "id": "farmer",
+      "kind": "farmer",
+      "name": "Farmer Fern",
+      "tags": [
+        "human"
+      ],
+      "emoji": "🧑‍🌾",
+      "weightKg": 75,
+      "canRow": true
+    },
+    {
+      "id": "dog",
+      "kind": "dog",
+      "name": "Biscuit",
+      "emoji": "🐕",
+      "weightKg": 20,
+      "canRow": false,
+      "tags": []
+    },
+    {
+      "id": "fox",
+      "kind": "fox",
+      "emoji": "🦊",
+      "weightKg": 8,
+      "canRow": false,
+      "tags": []
+    },
+    {
+      "id": "chicken",
+      "kind": "chicken",
+      "emoji": "🐔",
+      "weightKg": 3,
+      "canRow": false,
+      "tags": []
+    },
+    {
+      "id": "corn",
+      "kind": "corn",
+      "emoji": "🌽",
+      "weightKg": 3,
+      "canRow": false,
+      "tags": []
+    }
+  ],
+  "boats": [
+    {
+      "id": "boat",
+      "seats": 3,
+      "requiresRower": true,
+      "location": "left",
+      "skin": "wide"
+    }
+  ],
+  "flags": [
+    "breather"
+  ],
+  "constraints": [
+    {
+      "type": "unattendedPair",
+      "a": {
+        "ids": [
+          "fox"
+        ]
+      },
+      "b": {
+        "ids": [
+          "chicken"
+        ]
+      },
+      "guardian": {
+        "ids": [
+          "farmer"
+        ]
+      },
+      "message": "The fox chases the chicken in circles!",
+      "effect": "chase"
+    },
+    {
+      "type": "unattendedPair",
+      "a": {
+        "ids": [
+          "chicken"
+        ]
+      },
+      "b": {
+        "ids": [
+          "corn"
+        ]
+      },
+      "guardian": {
+        "ids": [
+          "farmer"
+        ]
+      },
+      "message": "The chicken pecks up all the corn.",
+      "effect": "peck"
+    },
+    {
+      "type": "unattendedPair",
+      "a": {
+        "ids": [
+          "dog"
+        ]
+      },
+      "b": {
+        "ids": [
+          "fox"
+        ]
+      },
+      "guardian": {
+        "ids": [
+          "farmer"
+        ]
+      },
+      "message": "Biscuit chases the fox around the barn!",
+      "effect": "chase"
+    }
+  ]
+}

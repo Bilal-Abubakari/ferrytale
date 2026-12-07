@@ -1,0 +1,78 @@
+{
+  "$schema": "../../schema/level.schema.json",
+  "id": "w2-06",
+  "world": 2,
+  "index": 6,
+  "title": "The Holiday Barge",
+  "intro": "A barge with three seats and room for 120 kg. Enjoy the view!",
+  "par": 5,
+  "entities": [
+    {
+      "id": "father",
+      "kind": "father",
+      "name": "Captain Hugo",
+      "tags": [
+        "person"
+      ],
+      "emoji": "👨",
+      "weightKg": 80,
+      "canRow": true
+    },
+    {
+      "id": "mother",
+      "kind": "mother",
+      "name": "Mara",
+      "tags": [
+        "person"
+      ],
+      "emoji": "👩",
+      "weightKg": 60,
+      "canRow": true
+    },
+    {
+      "id": "pip",
+      "kind": "daughter",
+      "name": "Pip",
+      "tags": [
+        "person"
+      ],
+      "emoji": "👧",
+      "weightKg": 40,
+      "canRow": true
+    },
+    {
+      "id": "wren",
+      "kind": "daughter",
+      "name": "Wren",
+      "tags": [
+        "person"
+      ],
+      "emoji": "👧",
+      "weightKg": 40,
+      "canRow": true
+    },
+    {
+      "id": "dog",
+      "kind": "dog",
+      "name": "Biscuit",
+      "emoji": "🐕",
+      "weightKg": 20,
+      "canRow": false,
+      "tags": []
+    }
+  ],
+  "boats": [
+    {
+      "id": "boat",
+      "seats": 3,
+      "requiresRower": true,
+      "location": "left",
+      "maxWeightKg": 120,
+      "skin": "barge"
+    }
+  ],
+  "constraints": [],
+  "flags": [
+    "breather"
+  ]
+}

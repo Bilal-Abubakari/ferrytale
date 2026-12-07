@@ -1,0 +1,78 @@
+{
+  "$schema": "../../schema/level.schema.json",
+  "id": "w1-01",
+  "world": 1,
+  "index": 1,
+  "title": "First Crossing",
+  "intro": "Get everyone across. The wolf and the goat must never be left alone together.",
+  "par": 3,
+  "entities": [
+    {
+      "id": "farmer",
+      "kind": "farmer",
+      "name": "Farmer Fern",
+      "tags": [
+        "human"
+      ],
+      "emoji": "🧑‍🌾",
+      "weightKg": 75,
+      "canRow": true
+    },
+    {
+      "id": "wolf",
+      "kind": "wolf",
+      "emoji": "🐺",
+      "weightKg": 40,
+      "canRow": false,
+      "tags": []
+    },
+    {
+      "id": "goat",
+      "kind": "goat",
+      "emoji": "🐐",
+      "weightKg": 30,
+      "canRow": false,
+      "tags": []
+    }
+  ],
+  "boats": [
+    {
+      "id": "boat",
+      "seats": 2,
+      "requiresRower": true,
+      "location": "left"
+    }
+  ],
+  "constraints": [
+    {
+      "type": "unattendedPair",
+      "a": {
+        "ids": [
+          "wolf"
+        ]
+      },
+      "b": {
+        "ids": [
+          "goat"
+        ]
+      },
+      "guardian": {
+        "ids": [
+          "farmer"
+        ]
+      },
+      "message": "The wolf chases the goat when nobody is watching!",
+      "effect": "chase"
+    }
+  ],
+  "flags": [
+    "tutorial",
+    "new-mechanic"
+  ],
+  "ruleCard": "pairs",
+  "coach": [
+    "Tap the goat to put it in the boat.",
+    "Tap Row to cross the river.",
+    "Come back for the wolf. Only the farmer can row."
+  ]
+}

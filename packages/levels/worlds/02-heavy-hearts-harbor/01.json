@@ -1,0 +1,63 @@
+{
+  "$schema": "../../schema/level.schema.json",
+  "id": "w2-01",
+  "world": 2,
+  "index": 1,
+  "title": "Two Daughters",
+  "intro": "The little boat holds 80 kg. Captain Hugo weighs 80 kg, and Pip and Wren weigh 40 kg each.",
+  "par": 5,
+  "entities": [
+    {
+      "id": "father",
+      "kind": "father",
+      "name": "Captain Hugo",
+      "tags": [
+        "person"
+      ],
+      "emoji": "👨",
+      "weightKg": 80,
+      "canRow": true
+    },
+    {
+      "id": "pip",
+      "kind": "daughter",
+      "name": "Pip",
+      "tags": [
+        "person"
+      ],
+      "emoji": "👧",
+      "weightKg": 40,
+      "canRow": true
+    },
+    {
+      "id": "wren",
+      "kind": "daughter",
+      "name": "Wren",
+      "tags": [
+        "person"
+      ],
+      "emoji": "👧",
+      "weightKg": 40,
+      "canRow": true
+    }
+  ],
+  "boats": [
+    {
+      "id": "boat",
+      "seats": 2,
+      "requiresRower": true,
+      "location": "left",
+      "maxWeightKg": 80
+    }
+  ],
+  "constraints": [],
+  "flags": [
+    "tutorial",
+    "new-mechanic"
+  ],
+  "ruleCard": "weight",
+  "coach": [
+    "Watch the weight gauge on the boat.",
+    "Pip and Wren can row together."
+  ]
+}
