@@ -3,6 +3,7 @@ import { motion } from 'framer-motion';
 import { useCloud } from '../meta/cloud';
 import { useRemoteConfig } from '../meta/remoteConfig';
 import { useProgress } from '../state/progress';
+import { InstallButton } from './PwaBanners';
 
 const LETTERS = 'Ferrytale'.split('');
 
@@ -76,6 +77,7 @@ export function TitleScreen({ onPlay, onDaily, onBoards, onProfile, onPrivacy }:
           </button>
         </div>
         {banner && <p className="chip">{banner}</p>}
+        <InstallButton />
         <button className="text-sm font-semibold text-ink/70 underline" onClick={onPrivacy}>
           Privacy{sync === 'online' ? ' · ☁️ synced' : ''}
         </button>

@@ -7,6 +7,8 @@ import { useProgress, type Mode } from '../state/progress';
 import { useSession } from '../state/session';
 import { useSettings } from '../state/settings';
 import { Announcer } from './Announcer';
+import { UpdateToast } from './PwaBanners';
+import { usePwa } from '../pwa';
 import { HUD } from './HUD';
 import { LevelSelect } from './LevelSelect';
 import { startTimeAttack } from './TimeAttack';
@@ -52,6 +54,19 @@ export default function App() {
       useSession.getState().start(next.id, { mode: useSettings.getState().defaultMode });
     }
   }, []);
+
+  // shortcuts and notification clicks: /?open=daily|boards|profile
+  const openRequest = usePwa((s) => s.openRequest);
+  useEffect(() => {
+    if (!openRequest) return;
+    usePwa.setState({ openRequest: null });
+    const map: Record<string, Screen> = { daily: 'daily', boards: 'boards', profile: 'profile', levels: 'levels' };
+    const target = map[openRequest];
+    if (!target) return;
+    const s = useSession.getState();
+    if (s.daily || s.run) s.exit();
+    setScreen(target);
+  }, [openRequest]);
 
   // progress from before achievements existed (or synced from another device) unlocks silently
   useEffect(() => {
@@ -134,6 +149,7 @@ export default function App() {
             onPlay={play}
           />}
       </AnimatePresence>
+      <UpdateToast />
       <Announcer />
     </div>
   );

@@ -25,7 +25,7 @@ jobs:
       # The Edge Functions' copy of the engine and levels must match the sources.
       - run: node scripts/build-functions.mjs --check
       - run: pnpm --filter @ferrytale/web build
-      - run: pnpm --filter @ferrytale/web exec playwright install --with-deps chromium
+      - run: pnpm --filter @ferrytale/web exec playwright install --with-deps chromium webkit
       - run: pnpm --filter @ferrytale/web e2e
       - uses: actions/upload-artifact@v4
         if: failure()

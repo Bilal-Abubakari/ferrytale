@@ -2,7 +2,16 @@
 
 *Every crossing tells a story.* A cozy 3D river-crossing puzzle PWA.
 
-**Status: Phase 4 (meta).** On top of the Phase 3 content (seven worlds, 70 levels, the world map, Chill / Classic / Expert modes, Time Attack), Phase 4 adds:
+**Status: Phase 5 (PWA).**
+
+Phase 5 makes the game an installable app:
+- **Install:** a web manifest with icons (including maskable and Apple touch icons) and Home Screen shortcuts. There's an install button on the title screen; on iPhone and iPad it shows the "Add to Home Screen" steps instead.
+- **Offline:** a service worker precaches every build asset, so after the first visit the whole game plays offline, including the Daily Puzzle, which is generated on the device.
+- **Updates:** a polite "A new version is ready" toast. It never interrupts a level.
+- **Reminders:** opt-in Daily Puzzle reminders over Web Push, at the local hour the player picks. They work on Android and desktop, and on iOS 16.4+ once the game is installed. Reminders stop for the day once the puzzle is solved.
+- **Tests:** end-to-end tests run on real WebKit (Safari's engine) and against the production build (manifest, offline play).
+
+**Phase 4 (meta).** On top of the Phase 3 content (seven worlds, 70 levels, the world map, Chill / Classic / Expert modes, Time Attack), Phase 4 adds:
 
 - **Accounts and cloud save.** Players start as anonymous guests and can link an email magic link (Google sign-in is built but switched off for now). Progress and settings sync and merge, so no progress is ever lost.
 - **Leaderboards.** Global, friends (via a 6-letter share code) and per level (fewest moves, fastest time). Every submitted run is re-simulated on the server with the game's own engine.
@@ -31,7 +40,7 @@ pnpm dev                 # the game at http://localhost:5173
 | `pnpm typecheck` | Strict TypeScript across the monorepo |
 | `pnpm validate:levels` | Schema, solvability, par and difficulty checks; regenerates `packages/levels/generated/*` |
 | `pnpm --filter @ferrytale/levels validate --check` | The CI version: fails if the generated files are stale |
-| `pnpm --filter @ferrytale/web e2e` | Playwright on Pixel 7, iPhone 14 and desktop viewports |
+| `pnpm --filter @ferrytale/web e2e` | Playwright on Pixel 7, iPhone 14 and desktop viewports, real WebKit, and the production build (PWA, offline) |
 | `pnpm build` | Validate the levels, bundle the engine for the Edge Functions, then build the web app |
 | `pnpm build:functions` | Re-bundle `packages/engine` and `packages/levels` into `supabase/functions/_shared/game.js` (CI checks it is fresh) |
 | `pnpm test:backend` | RLS, score validation, rate limits, daily/streak and delete-my-data tests against local Supabase |
@@ -46,6 +55,8 @@ npx supabase functions serve       # submit-score, submit-daily
 cp apps/web/.env.example apps/web/.env.local   # then paste the anon key from `npx supabase status`
 pnpm dev
 ```
+
+For Daily Puzzle reminders, also put the VAPID keys and a cron secret in the git-ignored `supabase/functions/.env`, and the public key in `apps/web/.env.local` as `VITE_VAPID_PUBLIC_KEY`. See `supabase/README.md` for how to generate and rotate them.
 
 Magic-link emails go to the local inbox at http://127.0.0.1:54324. Add `?offline` to the URL to try the game with online features switched off.
 

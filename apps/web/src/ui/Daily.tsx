@@ -9,6 +9,7 @@ import { audio } from '../audio/audio';
 import { cloudEnabled, dailyBoard, useCloud, type DailyRow } from '../meta/cloud';
 import { useProgress, type DailyRecord } from '../state/progress';
 import { useSession, type Level } from '../state/session';
+import { ReminderControl } from './ReminderControl';
 import { fmtTime, OfflineNote, Sheet, Tabs } from './Sheet';
 
 const ARCHETYPE_LABEL: Record<GeneratedLevel['archetype'], string> = {
@@ -115,6 +116,9 @@ export function DailyScreen({ onPlay, onBack }: { onPlay(): void; onBack(): void
         <button className={`btn mt-3 w-full text-xl ${done ? 'btn-cream' : 'btn-leaf'}`} style={{ minHeight: 60 }} onClick={onPlay} autoFocus>
           {done ? '⟲ Play again (just for fun)' : '⛵ Play today’s puzzle'}
         </button>
+        <div className="mt-3">
+          <ReminderControl compact />
+        </div>
       </div>
       <DailyBoard day={day} />
     </Sheet>

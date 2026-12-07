@@ -1,6 +1,9 @@
 import { StrictMode, lazy, Suspense } from 'react';
 import { createRoot } from 'react-dom/client';
+import { initPwa } from './pwa';
 import { ErrorBoundary } from './ui/ErrorBoundary';
+
+initPwa();
 
 const params = new URLSearchParams(location.search);
 const Board = lazy(async () => {

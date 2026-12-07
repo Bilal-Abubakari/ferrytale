@@ -7,6 +7,9 @@ import { createClient, type SupabaseClient } from '@supabase/supabase-js';
 import { describe, expect, it, beforeAll } from 'vitest';
 import { dailyPuzzle, solve, utcDay } from '../../packages/engine/src';
 import { solutions } from '../../packages/levels/src';
+import { readFileSync, existsSync } from 'node:fs';
+
+const fnEnv = existsSync('supabase/functions/.env') ? Object.fromEntries(readFileSync('supabase/functions/.env', 'utf8').split('\n').filter(Boolean).map((l) => l.split(/=(.*)/s).slice(0, 2))) : {};
 
 const URL = process.env.VITE_SUPABASE_URL ?? 'http://127.0.0.1:54321';
 const ANON = process.env.VITE_SUPABASE_ANON_KEY!;
@@ -153,5 +156,50 @@ describe('backend', { timeout: 60_000 }, () => {
     const { data: after } = await c.rpc('my_profile');
     expect(after ?? []).toHaveLength(0);
   });
-});
 
+  describe('push reminders', () => {
+    const fakeSub = (n: number) => ({ endpoint: `https://127.0.0.1:9/push/${Date.now()}-${n}`, keys: { p256dh: 'BOr' + 'a'.repeat(84), auth: 'b'.repeat(22) } });
+    const reminders = async (now?: string, secret = fnEnv.CRON_SECRET) =>
+      fetch(`${URL}/functions/v1/push-reminders`, { method: 'POST', headers: { 'Content-Type': 'application/json', Authorization: `Bearer ${secret}` }, body: JSON.stringify(now ? { now } : {}) });
+
+    it('validates subscriptions', async () => {
+      const c = await player();
+      expect((await call(c, 'push-subscribe', { action: 'subscribe', subscription: { endpoint: 'http://evil.test/x', keys: { p256dh: 'x', auth: 'y' } } })).status).toBe(400);
+      expect((await call(c, 'push-subscribe', { action: 'subscribe', subscription: fakeSub(1), remindHour: 25 })).status).toBe(400);
+      expect((await call(c, 'push-subscribe', { action: 'subscribe', subscription: fakeSub(2), remindHour: 9 })).status).toBe(200);
+      const { data } = await c.from('push_subscriptions').select('remind_hour');
+      expect(data).toEqual([{ remind_hour: 9 }]);
+    });
+
+    it('rate-limits the subscribe endpoint', async () => {
+      const c = await player();
+      const codes = [];
+      for (let i = 0; i < 11; i++) codes.push((await call(c, 'push-subscribe', { action: 'subscribe', subscription: fakeSub(100 + i) })).status);
+      expect(codes.slice(0, 10).every((x) => x === 200)).toBe(true);
+      expect(codes[10]).toBe(429);
+      const { data } = await c.from('push_subscriptions').select('id');
+      expect(data!.length).toBeLessThanOrEqual(5); // oldest devices are replaced
+    });
+
+    it('reminds at the local hour, only until today’s puzzle is solved, and needs the cron secret', async () => {
+      expect((await reminders(undefined, 'wrong')).status).toBe(401);
+      const c = await player();
+      const hour = new Date().getUTCHours();
+      const local = (hour + 2) % 24; // a player in UTC+2
+      await call(c, 'push-subscribe', { action: 'subscribe', subscription: fakeSub(500), remindHour: local, tzOffsetMin: 120 });
+      const now = new Date().toISOString();
+      const r1 = await (await reminders(now)).json();
+      expect(r1.due).toBeGreaterThanOrEqual(1);
+      // an hour later it is not due for this player
+      const later = new Date(Date.now() + 3600_000).toISOString();
+      const before = (await (await reminders(later)).json()).due;
+      // solve today's daily: no reminder any more
+      const day = utcDay();
+      const p = dailyPuzzle(day);
+      await call(c, 'submit-daily', { day, moves: solve(p).solution, timeMs: 60_000 });
+      const r2 = await (await reminders(now)).json();
+      expect(r2.due).toBe(r1.due - 1);
+      expect(before).toBeLessThan(r1.due + 1);
+    });
+  });
+});

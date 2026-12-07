@@ -16,6 +16,19 @@ The online layer for Ferrytale: accounts, cloud save, leaderboards, the Daily Pu
   - friend list: capped at 200.
 - **`delete_my_data()`** deletes the auth user. Every table cascades from it.
 
+## Push reminders
+
+- `push-subscribe` saves or removes a device's push subscription, with the player's local reminder hour. It's limited to 10 calls an hour and 5 devices per player.
+- `push-reminders` runs hourly. It messages players whose local hour has come and who haven't solved today's puzzle, and deletes expired subscriptions (404/410). It only accepts `Authorization: Bearer $CRON_SECRET`.
+- Schedule it once per environment: `select public.schedule_push_reminders('<functions url>/push-reminders', '<CRON_SECRET>');` (uses pg_cron and pg_net).
+- Function secrets go in `supabase/functions/.env` locally (git-ignored), and `supabase secrets set` when hosted:
+  - `VAPID_PUBLIC_KEY`, `VAPID_PRIVATE_KEY`, `VAPID_SUBJECT` (a `mailto:` contact);
+  - `CRON_SECRET`.
+- The web app needs only the public key: `VITE_VAPID_PUBLIC_KEY`.
+- **Generate or rotate keys:** `npx web-push generate-vapid-keys --json`.
+  - Set the new pair on both sides.
+  - Existing subscriptions were made with the old public key, so they stop working. The cleanup removes them as they fail, and players re-enable reminders with one tap.
+
 ## Layout
 
 - `migrations/`: schema, RLS policies and RPCs.

@@ -185,6 +185,12 @@ export async function deleteMyData(): Promise<void> {
     if (error) throw new Error(error.message);
     await supabase.auth.signOut({ scope: 'local' });
   }
+  try {
+    const reg = await navigator.serviceWorker?.getRegistration();
+    await (await reg?.pushManager.getSubscription())?.unsubscribe();
+  } catch {
+    /* no push on this device */
+  }
   for (const k of Object.keys(localStorage)) if (k.startsWith('ferrytale')) localStorage.removeItem(k);
   for (const k of Object.keys(sessionStorage)) if (k.startsWith('ferrytale')) sessionStorage.removeItem(k);
   location.reload();

@@ -1,0 +1,27 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
+  <defs>
+    <linearGradient id="sky" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#bfe9fb"/><stop offset="1" stop-color="#8fd3f4"/>
+    </linearGradient>
+    <linearGradient id="water" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#4fb8d6"/><stop offset="1" stop-color="#2f8fb0"/>
+    </linearGradient>
+  </defs>
+  <rect width="512" height="512" fill="url(#sky)"/>
+  <circle cx="380" cy="132" r="54" fill="#ffd166"/>
+  <path d="M0 300 Q64 284 128 300 T256 300 T384 300 T512 300 V512 H0Z" fill="url(#water)"/>
+  <path d="M40 360 q24 -10 48 0 M300 420 q24 -10 48 0 M180 470 q24 -10 48 0" stroke="#bfe9fb" stroke-width="10" stroke-linecap="round" fill="none" opacity=".8"/>
+  <!-- mast and pennant -->
+  <rect x="250" y="150" width="12" height="150" rx="6" fill="#8a5a3b"/>
+  <path d="M262 156 L346 184 L262 212Z" fill="#ff7a59"/>
+  <!-- hull -->
+  <path d="M120 290 H392 Q380 360 320 372 H192 Q132 360 120 290Z" fill="#b8744a" stroke="#24323b" stroke-width="12" stroke-linejoin="round"/>
+  <path d="M132 304 H380" stroke="#e0634d" stroke-width="12" stroke-linecap="round"/>
+  <!-- passengers: goat, farmer hat -->
+  <circle cx="196" cy="262" r="30" fill="#f6f1e7" stroke="#24323b" stroke-width="10"/>
+  <path d="M178 238 l-10 -22 M214 238 l10 -22" stroke="#24323b" stroke-width="9" stroke-linecap="round"/>
+  <circle cx="186" cy="262" r="5" fill="#24323b"/><circle cx="206" cy="262" r="5" fill="#24323b"/>
+  <circle cx="316" cy="258" r="32" fill="#f5c9a6" stroke="#24323b" stroke-width="10"/>
+  <path d="M276 236 H356 L340 222 Q316 196 292 222Z" fill="#e7c55a" stroke="#24323b" stroke-width="9" stroke-linejoin="round"/>
+  <circle cx="306" cy="260" r="5" fill="#24323b"/><circle cx="326" cy="260" r="5" fill="#24323b"/>
+</svg>

@@ -11,6 +11,7 @@ import { useSettings, type QualitySetting } from '../state/settings';
 import { emojiLookup, ruleCardFor } from './RuleCards';
 import { ACHIEVEMENTS } from '../meta/achievements';
 import { share, shareText } from './Daily';
+import { ReminderControl } from './ReminderControl';
 
 function Backdrop({ children, label }: { children: ReactNode; label: string }) {
   return (
@@ -341,6 +342,7 @@ export function PauseMenu({ level, onExit }: { level: Level; onExit(): void }) {
             <Toggle label="📋 Rule reminders" value={st.showRuleReminders} onChange={(v) => st.set({ showRuleReminders: v })} />
             <Toggle label="🤚 Left-handed layout" value={st.leftHanded} onChange={(v) => st.set({ leftHanded: v })} />
             <Toggle label="🪶 Lite mode" value={st.liteMode} onChange={(v) => st.set({ liteMode: v })} />
+            <ReminderControl compact />
             <label className="flex min-h-11 items-center justify-between gap-3 text-left">
               <span>🎚 Default mode</span>
               <select className="rounded-xl bg-white px-2 py-1" value={st.defaultMode} onChange={(e) => st.set({ defaultMode: e.target.value as Mode })} aria-label="Default difficulty mode">
