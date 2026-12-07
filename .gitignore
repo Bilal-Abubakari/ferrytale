@@ -10,3 +10,6 @@ playwright-report
 test-results
 .vercel
 apps/web/test-results
+supabase/.branches
+supabase/.temp
+supabase/.env

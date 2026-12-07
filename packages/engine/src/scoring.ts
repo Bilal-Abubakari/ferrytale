@@ -59,3 +59,44 @@ export function scoreFor(run: RunSummary, t: StarThresholds, w: ScoreWeights = D
   const hints = -run.hintsUsed * w.perHint;
   return { base: w.base, efficiency, time, hints, total: Math.max(0, w.base + efficiency + time + hints) };
 }
+
+export type PlayMode = 'chill' | 'classic' | 'expert';
+
+/** Seconds of par time per optimal move (includes the crossing animation). */
+export const PAR_SECONDS_PER_MOVE = 9;
+
+/** The soft (Classic) par time and the base of the Expert countdown. */
+export function parTimeFor(level: Pick<LevelDef, 'timer'>, par: number): number {
+  return level.timer?.parTimeSec ?? Math.max(20, par * PAR_SECONDS_PER_MOVE);
+}
+
+export interface PlayRun {
+  moves: number;
+  hintsUsed: number;
+  /** Undos made during the run (only Classic outside Time Attack penalises them). */
+  undos: number;
+  timeSec: number;
+  mode: PlayMode;
+  /** Inside a Time Attack run (no undo penalty). */
+  timeAttack?: boolean;
+}
+
+/**
+ * Final stars and score for a winning run: the one scoring rule shared by the
+ * game and the server's score validation.
+ *   Classic: each undo costs a star (never below 1). Chill: no time bonus.
+ */
+export function scoreRun(
+  level: Pick<LevelDef, 'stars' | 'timer'>,
+  par: number,
+  run: PlayRun,
+  w: ScoreWeights = DEFAULT_SCORE_WEIGHTS,
+): { stars: 1 | 2 | 3; score: ScoreBreakdown } {
+  const t = starThresholds(level, par);
+  const summary: RunSummary = { moves: run.moves, par, hintsUsed: run.hintsUsed, timeSec: run.timeSec, parTimeSec: parTimeFor(level, par) };
+  let stars = starsFor(summary, t);
+  if (run.mode === 'classic' && !run.timeAttack) stars = Math.max(1, stars - run.undos) as 1 | 2 | 3;
+  const raw = scoreFor(summary, t, w);
+  const score = run.mode === 'chill' ? { ...raw, time: 0, total: raw.total - raw.time } : raw;
+  return { stars, score };
+}

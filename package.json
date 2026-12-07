@@ -7,15 +7,20 @@
   },
   "scripts": {
     "dev": "pnpm --filter @ferrytale/web dev",
-    "build": "pnpm validate:levels && pnpm --filter @ferrytale/web build",
+    "build": "pnpm validate:levels && pnpm build:functions && pnpm --filter @ferrytale/web build",
     "test": "pnpm -r test",
     "typecheck": "pnpm -r typecheck",
-    "validate:levels": "pnpm --filter @ferrytale/levels validate"
+    "validate:levels": "pnpm --filter @ferrytale/levels validate",
+    "build:functions": "node scripts/build-functions.mjs",
+    "test:backend": "node --env-file=apps/web/.env.local node_modules/vitest/vitest.mjs run supabase/tests"
   },
   "devDependencies": {
     "@playwright/test": "^1.65.2",
+    "@supabase/supabase-js": "2.120.0",
     "@types/node": "^26.6.11",
     "@vitest/coverage-v8": "^5.1.2",
+    "esbuild": "^0.28.2",
+    "supabase": "^3.5.0",
     "tsx": "^4.23.15",
     "typescript": "^7.0.2",
     "vitest": "^5.1.2"

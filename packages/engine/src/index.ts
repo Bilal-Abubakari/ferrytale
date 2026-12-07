@@ -18,3 +18,4 @@ export {
 export { analyze, hint, solve, type DifficultyStats, type SolveOptions, type SolveResult } from './solver';
 export * from './scoring';
 export * from './rng';
+export * from './generator';

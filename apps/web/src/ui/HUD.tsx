@@ -1,12 +1,13 @@
-import { solutions, levels } from '@ferrytale/levels';
+import { levels } from '@ferrytale/levels';
 import { starThresholds, type Constraint, type GameState } from '@ferrytale/engine';
 import { AnimatePresence, motion } from 'framer-motion';
 import { useEffect, useMemo, useRef, type ReactNode } from 'react';
 import { audio } from '../audio/audio';
 import { gameConfig } from '../game.config';
 import { useProgress } from '../state/progress';
-import { boatDestinations as boatDestinationsFor, currentState, elapsedSec, placeName, remainingSec, useBoatInfo, useSession, type Level } from '../state/session';
+import { boatDestinations as boatDestinationsFor, currentState, parOf, elapsedSec, placeName, remainingSec, useBoatInfo, useSession, type Level } from '../state/session';
 import { useSettings } from '../state/settings';
+import { useRemoteConfig } from '../meta/remoteConfig';
 import { FailOverlay, MODE_ICON, MODE_LABEL, PauseMenu, RuleCard, WinOverlay } from './Overlays';
 import { RunOverlay } from './TimeAttack';
 
@@ -148,7 +149,7 @@ export function HUD({ onExit, onPlay }: { onExit(): void; onPlay(id: string): vo
   const session = useSession.getState();
   const info = useBoatInfo();
   const state = currentState({ history });
-  const par = solutions[level.id]!.par;
+  const par = parOf(level);
   const t = starThresholds(level, par);
   const tutorial = level.flags?.includes('tutorial') ?? false;
   const chips = useMemo(() => ruleChips(level, state, activeBoat), [level, state, activeBoat]);
@@ -218,7 +219,7 @@ export function HUD({ onExit, onPlay }: { onExit(): void; onPlay(id: string): vo
   const showDests = dests.length > 1 && phase === 'planning';
 
   const idx = levels.findIndex((l) => l.id === level.id);
-  const next = levels[idx + 1];
+  const next = idx >= 0 ? levels[idx + 1] : undefined;
 
   const controls = (
     <div className={`flex gap-2 ${leftHanded ? 'flex-row-reverse' : ''}`}>
@@ -241,10 +242,7 @@ export function HUD({ onExit, onPlay }: { onExit(): void; onPlay(id: string): vo
       <button className="btn-icon btn" onClick={session.restart} aria-label="Restart level">
         ⟲
       </button>
-      <button className="btn-icon btn relative" onClick={session.askHint} disabled={phase !== 'planning'} aria-label={`Hint. ${hintsUsed} used`}>
-        💡
-        {hintsUsed > 0 && <span className="absolute -top-1 -right-1 grid h-5 w-5 place-items-center rounded-full bg-coral text-[11px] text-white">{hintsUsed}</span>}
-      </button>
+      <HintButton disabled={phase !== 'planning'} onClick={session.askHint} />
     </div>
   );
 
@@ -419,4 +417,16 @@ function warnLine(level: Level, f: { code: string; involved: string[]; location:
   const victim = names[names.length - 1];
   const who = victim?.name ?? (victim ? `The ${victim.kind}` : 'Someone');
   return `${who} looks nervous…`;
+}
+
+/** The hint button shows how many free hints are left today. */
+function HintButton({ disabled, onClick }: { disabled: boolean; onClick: () => void }) {
+  const perDay = useRemoteConfig((c) => c.hints_per_day);
+  const left = useProgress((p) => (p.hints.day === new Date().toISOString().slice(0, 10) ? p.hints.left : perDay));
+  return (
+    <button className="btn-icon btn relative" onClick={onClick} disabled={disabled} aria-label={`Hint. ${left} left today`}>
+      💡
+      <span className={`absolute -top-1 -right-1 grid h-5 w-5 place-items-center rounded-full text-[11px] font-bold ${left > 0 ? 'bg-sun text-ink' : 'bg-ink/40 text-white'}`}>{left}</span>
+    </button>
+  );
 }

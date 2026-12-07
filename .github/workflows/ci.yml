@@ -22,9 +22,32 @@ jobs:
       - run: pnpm --filter @ferrytale/levels test
       # Fails if any level is unsolvable, its par is wrong, or generated files are stale.
       - run: pnpm --filter @ferrytale/levels validate --check
+      # The Edge Functions' copy of the engine and levels must match the sources.
+      - run: node scripts/build-functions.mjs --check
       - run: pnpm --filter @ferrytale/web build
       - run: pnpm --filter @ferrytale/web exec playwright install --with-deps chromium
       - run: pnpm --filter @ferrytale/web e2e
       - uses: actions/upload-artifact@v4
         if: failure()
         with: { name: playwright-report, path: apps/web/test-results, retention-days: 7 }
+
+  backend:
+    # RLS, server-side score validation, rate limits and "Delete my data",
+    # against a throwaway local Supabase stack (no secrets involved).
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: pnpm/action-setup@v4
+      - uses: actions/setup-node@v4
+        with: { node-version-file: .nvmrc, cache: pnpm }
+      - run: pnpm install --frozen-lockfile
+      - run: npx supabase start -x studio,imgproxy,vector,logflare,supavisor
+      - run: |
+          eval "$(npx supabase status -o env)"
+          printf 'VITE_SUPABASE_URL=%s\nVITE_SUPABASE_ANON_KEY=%s\n' "$API_URL" "$ANON_KEY" > apps/web/.env.local
+      - run: |
+          npx supabase functions serve > functions.log 2>&1 &
+          for i in $(seq 1 60); do grep -q "Serving functions" functions.log && break; sleep 2; done
+      - run: pnpm test:backend
+      - if: failure()
+        run: cat functions.log

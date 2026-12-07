@@ -9,6 +9,8 @@ export const MODE_ICON: Record<Mode, string> = { chill: '🌿', classic: '⭐', 
 import { useSession, type Level, type WinInfo } from '../state/session';
 import { useSettings, type QualitySetting } from '../state/settings';
 import { emojiLookup, ruleCardFor } from './RuleCards';
+import { ACHIEVEMENTS } from '../meta/achievements';
+import { share, shareText } from './Daily';
 
 function Backdrop({ children, label }: { children: ReactNode; label: string }) {
   return (
@@ -104,6 +106,9 @@ export function WinOverlay({
   undos: number;
 }) {
   const [shown, setShown] = useState(0);
+  const [shared, setShared] = useState('');
+  const streak = useProgress((s) => s.streak.current);
+  const unlocked = useSession((s) => s.unlocked);
   useEffect(() => {
     const timers: number[] = [];
     for (let i = 0; i < win.stars; i++) {
@@ -161,6 +166,42 @@ export function WinOverlay({
           </tr>
         </tbody>
       </table>
+      {unlocked.length > 0 && (
+        <div className="mt-2 flex flex-wrap justify-center gap-1" aria-label="Achievements unlocked">
+          {unlocked.map((id) => {
+            const a = ACHIEVEMENTS.find((x) => x.id === id)!;
+            return (
+              <span key={id} className="chip bg-sun/40">
+                {a.icon} {a.title}
+              </span>
+            );
+          })}
+        </div>
+      )}
+      {win.daily && (
+        <div className="mt-3 rounded-2xl bg-ink/5 p-3">
+          <p className="font-bold">
+            Daily #{win.daily.number}
+            {win.daily.server?.counted === false ? ' · practice run' : ''}
+          </p>
+          <pre className="mt-1 font-sans text-lg leading-tight whitespace-pre-wrap" aria-label="Your result grid">
+            {win.daily.grid}
+          </pre>
+          <p className="mt-1 text-sm">
+            🔥 {win.daily.server?.streak ?? streak} day streak{win.daily.server?.usedFreeze ? ' · 🧊 a freeze saved it!' : ''}
+          </p>
+          <button
+            className="btn btn-sun mt-2 w-full"
+            onClick={async () => {
+              const r = await share(shareText(win.daily!.day, { moves: win.moves, par: win.par, timeMs: win.timeSec * 1000, grid: win.daily!.grid }, win.daily!.server?.streak ?? streak));
+              setShared(r === 'copied' ? 'Copied!' : r === 'shared' ? 'Shared!' : 'Could not share.');
+            }}
+          >
+            📣 Share
+          </button>
+          {shared && <p className="text-sm text-ink-soft" role="status">{shared}</p>}
+        </div>
+      )}
       {win.improved && (
         <motion.div className="mt-2 inline-block rounded-full bg-leaf px-3 py-1 text-sm font-bold text-white" initial={{ scale: 0 }} animate={{ scale: 1 }} transition={{ delay: 1.8 }}>
           New best!
@@ -177,7 +218,7 @@ export function WinOverlay({
             ⟲ Replay
           </button>
           <button className="btn btn-cream" onClick={onLevels}>
-            🗺 Levels
+            {win.daily ? '📅 Daily' : '🗺 Levels'}
           </button>
         </div>
       </div>

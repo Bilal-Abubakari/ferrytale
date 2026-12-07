@@ -2,7 +2,17 @@
 
 *Every crossing tells a story.* A cozy 3D river-crossing puzzle PWA.
 
-**Status: Phase 3 (all content).** All seven worlds and 70 levels are playable in 3D, each with its own biome, palette, water, weather and music: Meadow Ferry, Heavy Hearts Harbor, Witchwood Bayou (outnumbering), Castle Couples (jealous couples), Family Rapids (guardian rules), Lantern Night (time budget) and Storm Delta (islands, currents, two boats, fuel). The release also adds the world map with fogged locked worlds, per-level Chill / Classic / Expert modes, timers, rule cards and Time Attack. Screenshots are in `docs/phase-3/` (Phase 2's are in `docs/phase-2/`).
+**Status: Phase 4 (meta).** On top of the Phase 3 content (seven worlds, 70 levels, the world map, Chill / Classic / Expert modes, Time Attack), Phase 4 adds:
+
+- **Accounts and cloud save.** Players start as anonymous guests and can link an email magic link (Google sign-in is built but switched off for now). Progress and settings sync and merge, so no progress is ever lost.
+- **Leaderboards.** Global, friends (via a 6-letter share code) and per level (fewest moves, fastest time). Every submitted run is re-simulated on the server with the game's own engine.
+- **Daily Puzzle.** A seeded, solver-verified puzzle that changes at 00:00 UTC. It has its own leaderboard, a streak with one free freeze a week, and a spoiler-free emoji share grid.
+- **33 achievements**, plus **cosmetics** earned with stars: boat paint, flags and captain hats. No purchases, no ads.
+- **Three free hints a day**, refilled at 00:00 UTC.
+- **Analytics and config.** An analytics events table, and remote config (feature flags) with built-in defaults for offline play.
+- **Privacy.** A privacy page and a *Delete my data* button.
+
+Screenshots: `docs/phase-3/` (and `docs/phase-2/`).
 
 ## Quick start
 
@@ -22,7 +32,22 @@ pnpm dev                 # the game at http://localhost:5173
 | `pnpm validate:levels` | Schema, solvability, par and difficulty checks; regenerates `packages/levels/generated/*` |
 | `pnpm --filter @ferrytale/levels validate --check` | The CI version: fails if the generated files are stale |
 | `pnpm --filter @ferrytale/web e2e` | Playwright on Pixel 7, iPhone 14 and desktop viewports |
-| `pnpm build` | Validate the levels, then build the web app |
+| `pnpm build` | Validate the levels, bundle the engine for the Edge Functions, then build the web app |
+| `pnpm build:functions` | Re-bundle `packages/engine` and `packages/levels` into `supabase/functions/_shared/game.js` (CI checks it is fresh) |
+| `pnpm test:backend` | RLS, score validation, rate limits, daily/streak and delete-my-data tests against local Supabase |
+
+### Online features (optional)
+
+The game is fully playable offline; with no Supabase settings it simply hides online features. To run the backend locally (Docker needed):
+
+```bash
+npx supabase start                 # Postgres, Auth, REST, Edge Runtime, Studio (http://127.0.0.1:54323)
+npx supabase functions serve       # submit-score, submit-daily
+cp apps/web/.env.example apps/web/.env.local   # then paste the anon key from `npx supabase status`
+pnpm dev
+```
+
+Magic-link emails go to the local inbox at http://127.0.0.1:54324. Add `?offline` to the URL to try the game with online features switched off.
 
 ## Layout
 
@@ -34,10 +59,11 @@ apps/web            React app
   src/ui              Title, world map + level card, HUD, overlays, rule cards, Time Attack, DOM labels, announcer
   src/audio           Procedural WebAudio SFX and per-world music (no audio files)
   src/game.config.ts  Timings and scoring weights, all in one place
+  src/meta            Online layer (cloud.ts), remote config, achievements, cosmetics
   src/debug           Phase 1 debug board (?board)
-packages/engine     Pure TS rules engine and BFS solver. No React, no three.js, no Node APIs
+packages/engine     Pure TS rules engine, BFS solver, scoring and the seeded puzzle generator (daily puzzles). No React, no three.js, no Node APIs
 packages/levels     Level JSON, Zod schema, validator, generated bundle and solutions
-supabase            Phase 4
+supabase            Migrations (tables, RLS, leaderboard RPCs), seed (remote config), Edge Functions, backend tests
 ```
 
 ## The engine in one minute

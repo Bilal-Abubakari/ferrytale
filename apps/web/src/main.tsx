@@ -12,6 +12,15 @@ const App = lazy(async () => {
   return import('./ui/App');
 });
 
+// The online layer (anonymous account, cloud save, remote config) loads after the game, off the critical path.
+if (!params.has('board')) {
+  setTimeout(async () => {
+    const [{ initCloud, flushScores }, { loadRemoteConfig }] = await Promise.all([import('./meta/cloud'), import('./meta/remoteConfig')]);
+    await Promise.all([initCloud(), loadRemoteConfig()]);
+    flushScores();
+  }, 1200);
+}
+
 createRoot(document.getElementById('root')!).render(
   <StrictMode>
     <ErrorBoundary>

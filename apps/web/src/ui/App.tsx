@@ -2,6 +2,7 @@ import { levels } from '@ferrytale/levels';
 import { AnimatePresence } from 'framer-motion';
 import { lazy, Suspense, useEffect, useState } from 'react';
 import { audio } from '../audio/audio';
+import { checkAchievements } from '../meta/achievements';
 import { useProgress, type Mode } from '../state/progress';
 import { useSession } from '../state/session';
 import { useSettings } from '../state/settings';
@@ -11,13 +12,22 @@ import { LevelSelect } from './LevelSelect';
 import { startTimeAttack } from './TimeAttack';
 import { TitleScreen } from './TitleScreen';
 import { WorldLabels } from './WorldLabels';
+import { DailyScreen, startDaily } from './Daily';
+import { Leaderboards } from './Leaderboards';
+import { Profile, type ProfileTab } from './Profile';
 
 const GameScene = lazy(() => import('../scene/GameScene'));
 
-export type Screen = 'title' | 'levels' | 'play';
+export type Screen = 'title' | 'levels' | 'play' | 'daily' | 'boards' | 'profile';
 
 export default function App() {
   const [screen, setScreen] = useState<Screen>('title');
+  const [profileTab, setProfileTab] = useState<ProfileTab>('achievements');
+  const go = (s: Screen) => {
+    audio.unlock();
+    audio.play('tap');
+    setScreen(s);
+  };
   const reduced = useSettings((s) => s.reducedMotion);
   const level = useSession((s) => s.level);
 
@@ -26,6 +36,11 @@ export default function App() {
     // dev deep link: /?dev=1&play=w3-01[&mode=classic]
     const q = new URLSearchParams(location.search);
     const direct = q.has('dev') ? q.get('play') : null;
+    if (q.has('dev') && q.get('play') === 'daily') {
+      startDaily();
+      setScreen('play');
+      return;
+    }
     if (direct && levels.some((l) => l.id === direct)) {
       useSession.getState().start(direct, { mode: (q.get('mode') as 'chill' | 'classic' | 'expert' | null) ?? undefined });
       setScreen('play');
@@ -36,6 +51,14 @@ export default function App() {
       const next = levels.find((l) => !done[l.id]) ?? levels[0]!;
       useSession.getState().start(next.id, { mode: useSettings.getState().defaultMode });
     }
+  }, []);
+
+  // progress from before achievements existed (or synced from another device) unlocks silently
+  useEffect(() => {
+    checkAchievements();
+    return useProgress.subscribe((p, prev) => {
+      if (p.rev !== prev.rev && Object.keys(p.levels).length !== Object.keys(prev.levels).length) checkAchievements();
+    });
   }, []);
 
   useEffect(() => {
@@ -72,16 +95,41 @@ export default function App() {
               audio.play('tap');
               setScreen('levels');
             }}
+            onDaily={() => go('daily')}
+            onBoards={() => go('boards')}
+            onProfile={() => {
+              setProfileTab('achievements');
+              go('profile');
+            }}
+            onPrivacy={() => {
+              setProfileTab('privacy');
+              go('profile');
+            }}
           />
         )}
+        {screen === 'daily' && (
+          <DailyScreen
+            key="daily"
+            onBack={() => setScreen('title')}
+            onPlay={() => {
+              audio.unlock();
+              audio.startMusic();
+              startDaily();
+              setScreen('play');
+            }}
+          />
+        )}
+        {screen === 'boards' && <Leaderboards key="boards" onBack={() => setScreen('title')} />}
+        {screen === 'profile' && <Profile key="profile" tab={profileTab} onBack={() => setScreen('title')} />}
         {screen === 'levels' && <LevelSelect key="levels" onPick={play} onRun={run} onBack={() => setScreen('title')} />}
         {screen === 'play' && <HUD
             key="hud"
             onExit={() => {
               // leaving a run or a timed level: keep the level as a calm backdrop
               const s = useSession.getState();
-              if (s.level && (s.run || s.limitSec !== null)) s.start(s.level.id, { mode: 'chill', run: null });
-              setScreen('levels');
+              const wasDaily = !!s.daily;
+              if (s.level && (s.run || s.limitSec !== null || s.daily)) s.start(s.level, { mode: 'chill', run: null, daily: null });
+              setScreen(wasDaily ? 'daily' : 'levels');
             }}
             onPlay={play}
           />}

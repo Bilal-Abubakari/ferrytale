@@ -1,10 +1,10 @@
-import { DEFAULT_SCORE_WEIGHTS } from '@ferrytale/engine';
+import { DEFAULT_SCORE_WEIGHTS, PAR_SECONDS_PER_MOVE } from '@ferrytale/engine';
 
 /** Designer-facing tuning. Change numbers here, not in components. */
 export const gameConfig = {
   score: DEFAULT_SCORE_WEIGHTS,
   /** Seconds of par time per optimal move (levels can override with timer.parTimeSec). Includes the crossing animation. */
-  parSecondsPerMove: 9,
+  parSecondsPerMove: PAR_SECONDS_PER_MOVE,
   /** Expert countdown = par time × this (levels can override with timer.expertMultiplier). */
   expertMultiplier: 1.5,
   /** Classic: each undo costs a star (never below 1). Chill: no time bonus. */

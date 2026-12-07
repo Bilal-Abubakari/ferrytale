@@ -2,6 +2,8 @@ import type { EntityDef } from '@ferrytale/engine';
 import { useFrame, type ThreeEvent } from '@react-three/fiber';
 import { useMemo, useRef, useState } from 'react';
 import * as THREE from 'three';
+import { HATS } from '../../meta/cosmetics';
+import { useProgress } from '../../state/progress';
 import { useSession } from '../../state/session';
 import { useSettings } from '../../state/settings';
 import { getOrder } from '../director';
@@ -20,7 +22,12 @@ const tmp = new THREE.Vector3();
 const plane = new THREE.Plane(new THREE.Vector3(0, 1, 0), -0.45);
 
 export function Character({ entity, index, hinted }: Props) {
-  const model = useMemo(() => modelFor(entity.kind, entity.id), [entity.kind, entity.id]);
+  const captain = useSession((st) => captainOf(st.level?.entities ?? []) === entity.id);
+  const hatId = useProgress((p) => p.equipped.hat);
+  const model = useMemo(() => {
+    const hat = captain ? HATS.find((h) => h.id === hatId) : undefined;
+    return modelFor(entity.kind, entity.id, hat?.hat ? { hat: hat.hat, color: hat.color } : undefined);
+  }, [entity.kind, entity.id, captain, hatId]);
   const rig: Rig = {
     head: useRef(null),
     eyes: useRef(null),
@@ -391,4 +398,9 @@ export function Character({ entity, index, hinted }: Props) {
       </mesh>
     </group>
   );
+}
+
+/** The ferry's captain wears the equipped cosmetic hat: the first human who can row. */
+export function captainOf(entities: EntityDef[]): string | undefined {
+  return entities.find((e) => e.canRow && (e.tags.includes('human') || e.tags.includes('person') || e.tags.includes('royal')))?.id;
 }

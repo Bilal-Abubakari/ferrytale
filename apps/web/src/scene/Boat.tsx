@@ -1,6 +1,8 @@
 import { useFrame, type ThreeEvent } from '@react-three/fiber';
 import { useMemo, useRef } from 'react';
 import * as THREE from 'three';
+import { BOATS, FLAGS } from '../meta/cosmetics';
+import { useProgress } from '../state/progress';
 import { audio } from '../audio/audio';
 import { currentDocks, currentState, useSession } from '../state/session';
 import { BOAT_Y, dockFor, pathCurve, river, seatOffset } from './layout';
@@ -19,6 +21,8 @@ interface Skin {
   seat: string;
   blade: string;
   flag: string;
+  /** Second flag colour (cosmetic flags). */
+  flag2?: string;
   kind: 'row' | 'raft' | 'motor';
   lantern?: boolean;
   crown?: boolean;
@@ -44,7 +48,16 @@ export function Boat({ boatId }: { boatId: string }) {
   const crewCount = useSession((s) => (s.activeBoat === boatId ? s.crew.length : 0));
   const active = useSession((s) => s.activeBoat === boatId);
   const boatDef = level.boats.find((b) => b.id === boatId)!;
-  const skin: Skin = { ...BASE, ...(SKINS[boatDef.skin ?? ''] ?? {}) };
+  const paintId = useProgress((p) => p.equipped.boat);
+  const flagId = useProgress((p) => p.equipped.flag);
+  const paint = BOATS.find((b) => b.id === paintId);
+  const flag = FLAGS.find((f) => f.id === flagId);
+  const skin: Skin = {
+    ...BASE,
+    ...(SKINS[boatDef.skin ?? ''] ?? {}),
+    ...(paint?.hull ? { hull: paint.hull, inner: paint.inner, rim: paint.trim, stripe: paint.trim } : {}),
+    ...(flag && flag.id !== 'none' ? { flag: flag.colors[0], flag2: flag.colors[1] } : {}),
+  };
   const seats = boatDef.seats;
   const multi = level.boats.length > 1;
   const wide = seats >= 3 || ['wide', 'market', 'royal', 'witch'].includes(boatDef.skin ?? '');
@@ -301,6 +314,11 @@ export function Boat({ boatId }: { boatId: string }) {
           <mesh position={[-0.13, 0.6, 0]} rotation-y={Math.PI / 2} material={m(skin.flag)}>
             <coneGeometry args={[0.08, 0.26, 3]} />
           </mesh>
+          {skin.flag2 && (
+            <mesh position={[-0.17, 0.6, 0.002]} rotation-y={Math.PI / 2} scale={[1, 0.45, 1.05]} material={m(skin.flag2)}>
+              <coneGeometry args={[0.08, 0.26, 3]} />
+            </mesh>
+          )}
           {skin.crown && (
             <mesh position={[0, 0.74, 0]} material={m('#ffd166', { emissive: '#5a4300' })}>
               <cylinderGeometry args={[0.06, 0.05, 0.06, 5]} />

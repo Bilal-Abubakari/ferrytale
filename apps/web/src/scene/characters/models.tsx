@@ -25,6 +25,8 @@ export interface ModelInfo {
   /** Visual scale multiplier. */
   scale: number;
   render(rig: Rig): ReactNode;
+  /** People keep their look so a cosmetic hat can be swapped in. */
+  look?: PersonLook;
 }
 
 function Eyes({ rig, y, z, gap, size = 0.06, lid }: { rig: Rig; y: number; z: number; gap: number; size?: number; lid?: string }) {
@@ -81,7 +83,7 @@ const Capsule = ({ p = [0, 0, 0], r = [0, 0, 0], a, c }: { p?: [number, number, 
 
 // ---------- people ----------
 
-type Hat =
+export type Hat =
   | 'straw' | 'cap' | 'none' | 'captain' | 'bun' | 'witch' | 'crown' | 'tiara' | 'helmet' | 'jester' | 'police'
   | 'beanie' | 'safari' | 'top' | 'sunhat' | 'hennin' | 'feather' | 'bonnet' | 'flower' | 'sou';
 
@@ -107,6 +109,7 @@ interface PersonLook {
 
 function person(look: PersonLook, scale = 1): ModelInfo {
   return {
+    look,
     height: 1.35,
     radius: 0.32,
     scale,
@@ -444,6 +447,35 @@ const cheese: ModelInfo = {
   ),
 };
 
+/** The old steamer trunk (Heavy Hearts Harbor): a heavy box with straps and a sleepy face. */
+const luggage: ModelInfo = {
+  height: 0.75,
+  radius: 0.34,
+  scale: 1,
+  render: (rig) => (
+    <group ref={rig.head}>
+      <mesh position={[0, 0.25, 0]} material={toon('#9c5b34')} castShadow>
+        <boxGeometry args={[0.62, 0.46, 0.4]} />
+      </mesh>
+      <mesh position={[0, 0.5, 0]} material={toon('#b8744a')} castShadow>
+        <boxGeometry args={[0.64, 0.08, 0.42]} />
+      </mesh>
+      {[-0.19, 0.19].map((x) => (
+        <mesh key={x} position={[x, 0.27, 0]} material={toon('#5a3a22')}>
+          <boxGeometry args={[0.06, 0.54, 0.42]} />
+        </mesh>
+      ))}
+      <mesh position={[0, 0.42, 0.21]} material={toon('#ffd166')}>
+        <boxGeometry args={[0.09, 0.08, 0.02]} />
+      </mesh>
+      <mesh position={[0, 0.58, 0]} rotation={[Math.PI / 2, 0, 0]} material={toon('#5a3a22')}>
+        <torusGeometry args={[0.07, 0.018, 6, 12, Math.PI]} />
+      </mesh>
+      <Eyes rig={rig} y={0.28} z={0.205} gap={0.08} size={0.045} />
+    </group>
+  ),
+};
+
 const scarecrow: ModelInfo = {
   ...person({ skin: '#d9b47a', shirt: '#b5523b', pants: '#5d7fa3', hair: '#e7c55a', hat: 'straw', hatColor: '#c99a3e', burlap: true }),
   render: (rig) => (
@@ -535,6 +567,7 @@ const VARIANTS: Record<string, ModelInfo> = {
 };
 
 const MODELS: Record<string, ModelInfo> = {
+  luggage,
   villager: villager('#7fb7a6', '#4a3020'),
   witch: witch('#5b3f7a', '#3d2a5c'),
   friend: friend('#ffb347', '#4a3020'),
@@ -583,8 +616,10 @@ const MODELS: Record<string, ModelInfo> = {
 
 const FALLBACK = person({ skin: '#f5c9a6', shirt: '#8fd3f4', pants: '#5b6d78', hair: '#555555', hat: 'none' });
 
-export function modelFor(kind: string, id?: string): ModelInfo {
-  return (id && VARIANTS[id]) || MODELS[kind] || FALLBACK;
+export function modelFor(kind: string, id?: string, hat?: { hat: string; color?: string }): ModelInfo {
+  const base = (id && VARIANTS[id]) || MODELS[kind] || FALLBACK;
+  if (!hat?.hat || !base.look) return base;
+  return person({ ...base.look, hat: hat.hat as Hat, hatColor: hat.color ?? base.look.hatColor }, base.scale);
 }
 
 /** Kinds whose arms are wings (flap instead of swing). */
