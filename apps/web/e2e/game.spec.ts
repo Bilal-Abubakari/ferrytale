@@ -9,6 +9,9 @@ const snap = async (page: Page, name: string) => {
   if (shots) await page.screenshot({ path: `${shots}/${test.info().project.name}-${name}.png` });
 };
 
+// Crossings animate in WebGL; CI renders on a software GPU, so give each test room.
+test.describe.configure({ timeout: 90_000 });
+
 test.beforeEach(async ({ page }) => {
   // Rule cards already seen, reduced motion for quicker crossings.
   await page.addInitScript(() => {
