@@ -110,6 +110,8 @@ export const LevelSchema = z
     ruleCard: z.string().optional(),
     /** Coach text for the onboarding hand in tutorial levels. */
     coach: z.array(z.string()).optional(),
+    /** Display-only names for locations ("Gull Rock"). */
+    places: z.record(location, z.object({ name: z.string().min(1), emoji: z.string().optional() }).strict()).optional(),
   })
   .strict();
 

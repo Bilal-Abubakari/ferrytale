@@ -8,7 +8,10 @@ import { lookFor } from '../theme/tokens';
 import { Boat } from './Boat';
 import { CameraRig } from './CameraRig';
 import { Characters } from './Characters';
-import { Butterflies, Clouds, Scenery, Sky, Terrain } from './Meadow';
+import { Biome } from './biomes';
+import { Butterflies, Clouds, Sky, Terrain } from './Environment';
+import { river } from './layout';
+import { Weather } from './Weather';
 import { Particles } from './Particles';
 import { runtime } from './runtime';
 import { Water } from './Water';
@@ -52,36 +55,42 @@ function World({ mode }: { mode: 'menu' | 'play' }) {
   const level = useSession((s) => s.level);
   const tier = useTier();
   const spec = tierSpec(tier);
-  const look = lookFor(level?.world ?? 1);
+  const world = level?.world ?? 1;
+  const look = lookFor(world);
+  // layout is configured in session.start(); key layout-dependent meshes on it
+  const lk = `${world}|${river.key}`;
   return (
     <>
       <color attach="background" args={[look.skyBottom]} />
-      <fog attach="fog" args={[look.fog, 28, 80]} />
-      <hemisphereLight args={[look.ambient, '#7aa35a', 1.0]} />
+      <fog attach="fog" args={[look.fog, look.fogNear, look.fogFar]} />
+      <hemisphereLight args={[look.ambient, look.ambientGround, look.ambientIntensity]} />
       <directionalLight
-        position={[7, 13, 8]}
-        intensity={2.4}
+        position={look.night ? [-8, 14, -6] : [7, 13, 8]}
+        intensity={look.sunIntensity}
         color={look.sun}
         castShadow={spec.shadows}
         shadow-mapSize={[spec.shadowMapSize, spec.shadowMapSize]}
-        shadow-camera-left={-12}
-        shadow-camera-right={12}
-        shadow-camera-top={12}
-        shadow-camera-bottom={-12}
+        shadow-camera-left={-14}
+        shadow-camera-right={14}
+        shadow-camera-top={14}
+        shadow-camera-bottom={-14}
         shadow-camera-near={1}
         shadow-camera-far={40}
         shadow-bias={-0.0005}
         shadow-normalBias={0.03}
       />
       <Sky look={look} />
-      <Terrain look={look} />
-      <Water look={look} detail={spec.water} />
-      <Scenery look={look} density={spec.density} />
-      <Clouds />
-      {spec.density >= 0.8 && <Butterflies />}
+      <Terrain key={`t:${lk}`} look={look} />
+      <Water key={`w:${lk}`} look={look} detail={spec.water} />
+      <Biome world={world} look={look} density={spec.density} />
+      <Clouds key={`c:${world}`} look={look} />
+      <Weather world={world} density={spec.density} />
+      {spec.density >= 0.8 && (world === 1 || world === 4 || world === 5) && <Butterflies key={`b:${lk}`} />}
       {level && (
         <>
-          <Boat key={`boat:${level.id}`} />
+          {level.boats.map((b) => (
+            <Boat key={`boat:${level.id}:${b.id}`} boatId={b.id} />
+          ))}
           <Characters />
         </>
       )}

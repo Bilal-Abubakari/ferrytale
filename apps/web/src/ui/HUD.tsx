@@ -1,36 +1,130 @@
 import { solutions, levels } from '@ferrytale/levels';
-import { starThresholds, type Constraint } from '@ferrytale/engine';
+import { starThresholds, type Constraint, type GameState } from '@ferrytale/engine';
 import { AnimatePresence, motion } from 'framer-motion';
-import { useEffect, useMemo } from 'react';
+import { useEffect, useMemo, useRef, type ReactNode } from 'react';
 import { audio } from '../audio/audio';
+import { gameConfig } from '../game.config';
 import { useProgress } from '../state/progress';
-import { currentState, useBoatInfo, useSession, type Level } from '../state/session';
+import { boatDestinations as boatDestinationsFor, currentState, elapsedSec, placeName, remainingSec, useBoatInfo, useSession, type Level } from '../state/session';
 import { useSettings } from '../state/settings';
-import { FailOverlay, PauseMenu, RuleCard, WinOverlay } from './Overlays';
+import { FailOverlay, MODE_ICON, MODE_LABEL, PauseMenu, RuleCard, WinOverlay } from './Overlays';
+import { RunOverlay } from './TimeAttack';
 
-const emojiOf = (level: Level, ids?: string[], kinds?: string[], tags?: string[]) =>
+const emojiOf = (level: Level, sel?: { ids?: string[]; kinds?: string[]; tags?: string[] }) =>
   level.entities
-    .filter((e) => ids?.includes(e.id) || kinds?.includes(e.kind) || tags?.some((t) => e.tags.includes(t)))
+    .filter((e) => sel?.ids?.includes(e.id) || sel?.kinds?.includes(e.kind) || sel?.tags?.some((t) => e.tags.includes(t)))
     .map((e) => (e as { emoji?: string }).emoji ?? '🙂')
     .filter((v, i, a) => a.indexOf(v) === i)
+    .slice(0, 3)
     .join('');
 
-function ruleChips(level: Level): { icon: string; label: string }[] {
-  const boat = level.boats[0]!;
-  const out: { icon: string; label: string }[] = [];
+const mins = (sec: number) => `${Math.round(sec / 60)}`;
+
+export const placeEmoji = (level: Level, loc: string) => level.places?.[loc]?.emoji ?? (loc === 'left' ? '🏡' : loc === 'right' ? '🏁' : '🏝️');
+
+function ruleChips(level: Level, state: GameState, boatId: string): { icon: string; label: string; tone?: 'warn' }[] {
+  const boat = level.boats.find((b) => b.id === boatId) ?? level.boats[0]!;
+  const bs = state.boats[boat.id]!;
+  const out: { icon: string; label: string; tone?: 'warn' }[] = [];
   out.push({ icon: `🪑${boat.seats}`, label: `${boat.seats} seats` });
   if (boat.maxWeightKg) out.push({ icon: `⚖️${boat.maxWeightKg}kg`, label: `Boat holds ${boat.maxWeightKg} kilograms` });
-  const rowers = level.entities.filter((e) => e.canRow).map((e) => (e as { emoji?: string }).emoji).join('');
+  if (boat.fuel !== undefined) {
+    const left = boat.fuel - bs.fuelUsed;
+    out.push({ icon: `⛽${left}`, label: `${left} fuel left`, tone: left <= 1 ? 'warn' : undefined });
+  }
+  if (boat.maxTrips !== undefined) {
+    const left = boat.maxTrips - bs.trips;
+    out.push({ icon: `🔁${left}`, label: `${left} trips left for this boat`, tone: left <= 1 ? 'warn' : undefined });
+  }
+  const rowers = level.entities.filter((e) => e.canRow).map((e) => (e as { emoji?: string }).emoji).filter((v, i, a) => a.indexOf(v) === i).slice(0, 4).join('');
   out.push({ icon: `🚣${rowers}`, label: 'Who can row' });
   level.constraints.forEach((c: Constraint) => {
-    if (c.type === 'unattendedPair') {
-      out.push({
-        icon: `${emojiOf(level, c.a.ids, c.a.kinds, c.a.tags)}✕${emojiOf(level, c.b.ids, c.b.kinds, c.b.tags)}`,
-        label: c.message ?? 'These two cannot be left alone',
-      });
+    switch (c.type) {
+      case 'unattendedPair':
+        out.push({ icon: `${emojiOf(level, c.a)}✕${emojiOf(level, c.b)}`, label: c.message ?? 'These two cannot be left alone' });
+        break;
+      case 'outnumber':
+        out.push({ icon: `${emojiOf(level, c.aggressors)}≯${emojiOf(level, c.victims)}`, label: 'Witches may never outnumber villagers' });
+        break;
+      case 'jealousCouples':
+        out.push({ icon: '💑 stay close', label: 'Nobody may be with another’s partner unless their own is there' });
+        break;
+      case 'guardianRequired':
+        out.push({ icon: `${emojiOf(level, c.subject)}👀${emojiOf(level, c.guardian)}`, label: c.message ?? 'Needs a guardian nearby' });
+        break;
+      case 'timeBudget': {
+        const left = c.budgetSec - state.elapsedSec;
+        out.push({ icon: `🏮${mins(left)}m`, label: `${mins(left)} minutes of lantern left`, tone: left < c.budgetSec * 0.25 ? 'warn' : undefined });
+        break;
+      }
+      case 'tripLimit': {
+        const left = c.maxTrips - state.trips;
+        out.push({ icon: `🔁${left}`, label: `${left} crossings left`, tone: left <= 1 ? 'warn' : undefined });
+        break;
+      }
     }
   });
   return out;
+}
+
+const fmt = (sec: number) => {
+  const s = Math.max(0, Math.ceil(sec));
+  return `${Math.floor(s / 60)}:${String(s % 60).padStart(2, '0')}`;
+};
+
+/** Timer ring around the pause button: cool → warm as time runs down; pulses in the last seconds. */
+function TimerRing({ children }: { children: ReactNode }) {
+  const mode = useSession((s) => s.mode);
+  const run = useSession((s) => s.run);
+  const ring = useRef<SVGCircleElement>(null);
+  const label = useRef<HTMLSpanElement>(null);
+  const wrap = useRef<HTMLDivElement>(null);
+  const timed = mode !== 'chill' || !!run;
+  useEffect(() => {
+    if (!timed) return;
+    let raf = 0;
+    const C = 2 * Math.PI * 30;
+    const loop = () => {
+      raf = requestAnimationFrame(loop);
+      const s = useSession.getState();
+      if (!s.level) return;
+      const left = remainingSec(s);
+      let frac: number;
+      let text: string;
+      if (left !== null) {
+        const total = s.run ? s.run.limitSec : s.limitSec!;
+        frac = Math.max(0, left / total);
+        text = fmt(left);
+      } else {
+        // Classic soft timer: counts the par time down, then sits at zero (only the time bonus is lost)
+        const e = elapsedSec(s);
+        frac = Math.max(0, 1 - e / s.parTimeSec);
+        text = fmt(s.parTimeSec - e);
+      }
+      if (s.win || s.phase === 'won') return;
+      const hue = 140 * frac; // green → amber → red
+      if (ring.current) {
+        ring.current.style.strokeDashoffset = String(C * (1 - frac));
+        ring.current.style.stroke = `hsl(${hue}, 78%, ${48 + (1 - frac) * 6}%)`;
+      }
+      if (label.current) label.current.textContent = text;
+      const urgent = left !== null && left <= gameConfig.heartbeatSec;
+      wrap.current?.classList.toggle('timer-urgent', urgent && !s.paused);
+    };
+    loop();
+    return () => cancelAnimationFrame(raf);
+  }, [timed]);
+  if (!timed) return <>{children}</>;
+  return (
+    <div ref={wrap} className="relative">
+      <svg className="pointer-events-none absolute -inset-[6px] h-[calc(100%+12px)] w-[calc(100%+12px)] -rotate-90" viewBox="0 0 68 68" aria-hidden>
+        <circle cx="34" cy="34" r="30" fill="none" stroke="rgba(36,50,59,.15)" strokeWidth="5" />
+        <circle ref={ring} cx="34" cy="34" r="30" fill="none" strokeWidth="5" strokeLinecap="round" strokeDasharray={2 * Math.PI * 30} />
+      </svg>
+      {children}
+      <span ref={label} className="absolute -top-6 left-1/2 -translate-x-1/2 rounded-full bg-ink/80 px-1.5 text-[11px] font-bold text-white tabular-nums" aria-live="off" />
+    </div>
+  );
 }
 
 export function HUD({ onExit, onPlay }: { onExit(): void; onPlay(id: string): void }) {
@@ -45,6 +139,9 @@ export function HUD({ onExit, onPlay }: { onExit(): void; onPlay(id: string): vo
   const failures = useSession((s) => s.failures);
   const crew = useSession((s) => s.crew);
   const hint = useSession((s) => s.hint);
+  const mode = useSession((s) => s.mode);
+  const run = useSession((s) => s.run);
+  const activeBoat = useSession((s) => s.activeBoat);
   const leftHanded = useSettings((s) => s.leftHanded);
   const showRules = useSettings((s) => s.showRuleReminders);
   const seen = useProgress((s) => s.seenRuleCards);
@@ -54,11 +151,14 @@ export function HUD({ onExit, onPlay }: { onExit(): void; onPlay(id: string): vo
   const par = solutions[level.id]!.par;
   const t = starThresholds(level, par);
   const tutorial = level.flags?.includes('tutorial') ?? false;
-  const chips = useMemo(() => ruleChips(level), [level]);
+  const chips = useMemo(() => ruleChips(level, state, activeBoat), [level, state, activeBoat]);
   const showRuleCard = !!level.ruleCard && !seen.includes(level.ruleCard) && !paused;
+  const noUndo = mode === 'expert' || !!run;
+  const multiBoat = level.boats.length > 1;
 
-  // stars the player is still on track for
-  const starsNow = state.moves <= t.three && hintsUsed === 0 ? 3 : state.moves <= t.two ? 2 : 1;
+  // stars the player is still on track for (Classic: each undo costs a star)
+  let starsNow = state.moves <= t.three && hintsUsed === 0 ? 3 : state.moves <= t.two ? 2 : 1;
+  if (mode === 'classic' && !run) starsNow = Math.max(1, starsNow - undos);
 
   // tutorial: the next move is always shown
   useEffect(() => {
@@ -77,13 +177,26 @@ export function HUD({ onExit, onPlay }: { onExit(): void; onPlay(id: string): vo
         return;
       }
       const st = currentState(s);
-      const bank = s.level.entities.filter((e) => st.positions[e.id] === st.boats[s.level!.boats[0]!.id]!.location);
+      const boatLoc = st.boats[s.activeBoat]!.location;
+      const bank = s.level.entities.filter((e) => st.positions[e.id] === boatLoc);
       if (/^[1-9]$/.test(ev.key)) {
         const e = bank[Number(ev.key) - 1];
         if (e) s.toggle(e.id);
       } else if (ev.key === 'Enter' || ev.key === ' ') {
         ev.preventDefault();
         s.row();
+      } else if (ev.key === 'ArrowLeft' || ev.key === 'ArrowRight' || ev.key === 'ArrowUp' || ev.key === 'ArrowDown') {
+        const b = s.level.boats.find((x) => x.id === s.activeBoat)!;
+        const info = { dests: boatDestinationsFor(s.level, st, b.id) };
+        if (info.dests.length < 2) return;
+        ev.preventDefault();
+        const cur = Math.max(0, info.dests.indexOf(s.dest ?? info.dests[0]!));
+        const step = ev.key === 'ArrowLeft' || ev.key === 'ArrowUp' ? -1 : 1;
+        s.setDest(info.dests[(cur + step + info.dests.length) % info.dests.length]!);
+        audio.play('tap');
+      } else if (ev.key === 'b' && s.level.boats.length > 1) {
+        const ids = s.level.boats.map((x) => x.id);
+        s.selectBoat(ids[(ids.indexOf(s.activeBoat) + 1) % ids.length]!);
       } else if (ev.key === 'u') s.undo();
       else if (ev.key === 'r') s.restart();
       else if (ev.key === 'h') s.askHint();
@@ -94,23 +207,37 @@ export function HUD({ onExit, onPlay }: { onExit(): void; onPlay(id: string): vo
 
   const preview = info?.preview;
   const invalid = preview?.kind === 'invalid';
-  const warn = preview?.kind === 'failed';
+  // Chill warns before a bad crossing; Classic and Expert let you find out.
+  const warn = preview?.kind === 'failed' && mode === 'chill' && !run;
   const canRow = phase === 'planning' && crew.length > 0 && !invalid;
   const rowMatchesHint = !!hint && hint.passengers.length === crew.length && hint.passengers.every((p) => crew.includes(p));
   const coachStep = !tutorial || !level.coach ? null : crew.length === 0 && state.moves === 0 ? 0 : state.moves === 0 ? 1 : 2;
   const coachText = coachStep !== null ? level.coach![Math.min(coachStep, level.coach!.length - 1)] : null;
+  const dests = info?.dests ?? [];
+  const to = info?.to;
+  const showDests = dests.length > 1 && phase === 'planning';
 
   const idx = levels.findIndex((l) => l.id === level.id);
   const next = levels[idx + 1];
 
   const controls = (
     <div className={`flex gap-2 ${leftHanded ? 'flex-row-reverse' : ''}`}>
-      <button className="btn-icon btn" onClick={() => session.setPaused(true)} aria-label="Pause">
-        ⏸
-      </button>
-      <button className="btn-icon btn" onClick={session.undo} disabled={history.length <= 1 || phase === 'crossing' || phase === 'arriving'} aria-label="Undo last move">
-        ↶
-      </button>
+      <TimerRing>
+        <button className="btn-icon btn" onClick={() => session.setPaused(true)} aria-label="Pause">
+          ⏸
+        </button>
+      </TimerRing>
+      {!noUndo && (
+        <button
+          className="btn-icon btn relative"
+          onClick={session.undo}
+          disabled={history.length <= 1 || phase === 'crossing' || phase === 'arriving'}
+          aria-label={mode === 'classic' ? 'Undo last move. Costs a star in Classic' : 'Undo last move'}
+        >
+          ↶
+          {mode === 'classic' && history.length > 1 && <span className="absolute -top-1 -right-1 rounded-full bg-sun px-1 text-[10px] leading-4 font-bold text-ink">−★</span>}
+        </button>
+      )}
       <button className="btn-icon btn" onClick={session.restart} aria-label="Restart level">
         ⟲
       </button>
@@ -122,22 +249,32 @@ export function HUD({ onExit, onPlay }: { onExit(): void; onPlay(id: string): vo
   );
 
   return (
-    <motion.div className="pointer-events-none absolute inset-0" data-phase={phase} data-testid="hud" initial={{ opacity: 0 }} animate={{ opacity: 1 }} exit={{ opacity: 0 }}>
+    <motion.div className="pointer-events-none absolute inset-0" data-phase={phase} data-mode={mode} data-testid="hud" initial={{ opacity: 0 }} animate={{ opacity: 1 }} exit={{ opacity: 0 }}>
       {/* top: level + moves + stars */}
       <div className="safe-top pointer-events-auto absolute inset-x-0 top-0 flex flex-col items-center gap-2 px-3">
         <div className="chip gap-3 text-base">
-          <span className="max-w-[46vw] truncate">{level.title}</span>
+          <span title={run ? 'Time Attack' : MODE_LABEL[mode]} aria-label={run ? 'Time Attack' : `${MODE_LABEL[mode]} mode`}>
+            {run ? '⏱' : MODE_ICON[mode]}
+          </span>
+          <span className="max-w-[40vw] truncate">{level.title}</span>
           <span className="text-ink-soft" aria-label={`${state.moves} moves, par ${par}`}>
             {state.moves}/{par}
           </span>
-          <span className="tracking-tight text-star" aria-label={`On track for ${starsNow} stars`}>
-            {[1, 2, 3].map((n) => (n <= starsNow ? '★' : '☆')).join('')}
-          </span>
+          {!run && (
+            <span className="tracking-tight text-star" aria-label={`On track for ${starsNow} stars`}>
+              {[1, 2, 3].map((n) => (n <= starsNow ? '★' : '☆')).join('')}
+            </span>
+          )}
+          {run && (
+            <span className="text-ink-soft" aria-label={`Level ${run.index + 1} of ${run.ids.length}`}>
+              {run.index + 1}/{run.ids.length}
+            </span>
+          )}
         </div>
         {showRules && (
           <div className="flex flex-wrap justify-center gap-1.5" aria-label="Rules">
             {chips.map((c, i) => (
-              <span key={i} className="chip px-2 py-1 text-[13px]" title={c.label} aria-label={c.label}>
+              <span key={i} className={`chip px-2 py-1 text-[13px] ${c.tone === 'warn' ? 'bg-sun!' : ''}`} title={c.label} aria-label={c.label}>
                 {c.icon}
               </span>
             ))}
@@ -176,7 +313,51 @@ export function HUD({ onExit, onPlay }: { onExit(): void; onPlay(id: string): vo
       {/* bottom: thumb bar */}
       <div className={`safe-bottom pointer-events-auto absolute inset-x-0 bottom-0 flex items-end justify-between gap-2 px-3 ${leftHanded ? 'flex-row-reverse' : ''}`}>
         {controls}
-        <div className="flex flex-col items-end gap-1">
+        <div className={`flex flex-col gap-1.5 ${leftHanded ? 'items-start' : 'items-end'}`}>
+          {multiBoat && phase === 'planning' && (
+            <div className="flex gap-1 rounded-2xl bg-white/85 p-1 shadow" role="radiogroup" aria-label="Choose a boat">
+              {level.boats.map((b) => {
+                const on = b.id === activeBoat;
+                const loc = state.boats[b.id]!.location;
+                return (
+                  <button
+                    key={b.id}
+                    role="radio"
+                    aria-checked={on}
+                    className={`rounded-xl px-2.5 py-1 text-[13px] font-bold ${on ? 'bg-water text-white' : 'text-ink'}`}
+                    onClick={() => {
+                      audio.play('tap');
+                      session.selectBoat(b.id);
+                    }}
+                    aria-label={`${b.id === 'boat' ? 'Main boat' : 'Raft'} at the ${placeName(level, loc)}`}
+                  >
+                    {(b as { skin?: string }).skin === 'raft' ? '🪵' : (b as { skin?: string }).skin === 'motor' ? '🚤' : '⛵'} {placeEmoji(level, loc)}
+                  </button>
+                );
+              })}
+            </div>
+          )}
+          {showDests && (
+            <div className="flex max-w-[64vw] flex-wrap justify-end gap-1 rounded-2xl bg-white/85 p-1 shadow" role="radiogroup" aria-label="Where to row">
+              {dests.map((d) => {
+                const on = d === to;
+                return (
+                  <button
+                    key={d}
+                    role="radio"
+                    aria-checked={on}
+                    className={`rounded-xl px-2.5 py-1 text-[13px] font-bold ${on ? 'bg-leaf text-white' : 'text-ink'}`}
+                    onClick={() => {
+                      audio.play('tap');
+                      session.setDest(d);
+                    }}
+                  >
+                    {placeEmoji(level, d)} {placeName(level, d)}
+                  </button>
+                );
+              })}
+            </div>
+          )}
           <AnimatePresence>
             {warn && phase === 'planning' && (
               <motion.div
@@ -185,7 +366,7 @@ export function HUD({ onExit, onPlay }: { onExit(): void; onPlay(id: string): vo
                 animate={{ opacity: 1, y: 0 }}
                 exit={{ opacity: 0 }}
               >
-                ⚠️ {preview.failures[0]!.code === 'overweight' ? 'The boat looks awfully low in the water…' : nervousLine(level, preview.failures[0]!.involved)}
+                ⚠️ {warnLine(level, preview.failures[0]!)}
               </motion.div>
             )}
           </AnimatePresence>
@@ -202,7 +383,7 @@ export function HUD({ onExit, onPlay }: { onExit(): void; onPlay(id: string): vo
               }
               session.row();
             }}
-            aria-label={warn ? 'Row anyway. Something looks risky' : 'Row across'}
+            aria-label={`${warn ? 'Row anyway. Something looks risky' : 'Row'}${to ? ` to the ${placeName(level, to)}` : ''}`}
           >
             {warn ? 'Row ⚠️' : 'Row ⛵'}
           </motion.button>
@@ -211,26 +392,30 @@ export function HUD({ onExit, onPlay }: { onExit(): void; onPlay(id: string): vo
 
       <AnimatePresence>
         {phase === 'failed' && failures && <FailOverlay key="fail" failures={failures} level={level} canUndo={history.length > 1} />}
-        {win && (
+        {win && !run && (
           <WinOverlay
             key="win"
             win={win}
-            hasNext={!!next}
+            hasNext={!!next && next.world === level.world}
             onNext={() => next && onPlay(next.id)}
             onReplay={session.restart}
             onLevels={onExit}
             undos={undos}
           />
         )}
+        {run?.over && <RunOverlay key="run" run={run} onExit={onExit} />}
         {paused && <PauseMenu key="pause" level={level} onExit={onExit} />}
-        {showRuleCard && <RuleCard key="rule" card={level.ruleCard!} level={level} />}
+        {showRuleCard && !run && <RuleCard key="rule" card={level.ruleCard!} level={level} />}
       </AnimatePresence>
     </motion.div>
   );
 }
 
-function nervousLine(level: Level, involved: string[]): string {
-  const names = involved.map((id) => level.entities.find((e) => e.id === id)).filter(Boolean);
+
+function warnLine(level: Level, f: { code: string; involved: string[]; location: string }): string {
+  if (f.code === 'overweight') return 'The boat looks awfully low in the water…';
+  if (f.code === 'timeBudget') return 'The lantern won’t last that long…';
+  const names = f.involved.map((id) => level.entities.find((e) => e.id === id)).filter(Boolean);
   const victim = names[names.length - 1];
   const who = victim?.name ?? (victim ? `The ${victim.kind}` : 'Someone');
   return `${who} looks nervous…`;

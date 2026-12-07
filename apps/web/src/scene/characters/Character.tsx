@@ -7,8 +7,8 @@ import { useSettings } from '../../state/settings';
 import { getOrder } from '../director';
 import { toon } from '../materials';
 import { emit } from '../Particles';
-import { addRipple, runtime } from '../runtime';
-import { HOPPERS, modelFor, WINGED, type Rig } from './models';
+import { addRipple, boatRuntime, runtime } from '../runtime';
+import { FROG, HOPPERS, modelFor, WINGED, type Rig } from './models';
 
 interface Props {
   entity: EntityDef & { emoji?: string };
@@ -20,7 +20,7 @@ const tmp = new THREE.Vector3();
 const plane = new THREE.Plane(new THREE.Vector3(0, 1, 0), -0.45);
 
 export function Character({ entity, index, hinted }: Props) {
-  const model = useMemo(() => modelFor(entity.kind), [entity.kind]);
+  const model = useMemo(() => modelFor(entity.kind, entity.id), [entity.kind, entity.id]);
   const rig: Rig = {
     head: useRef(null),
     eyes: useRef(null),
@@ -32,6 +32,16 @@ export function Character({ entity, index, hinted }: Props) {
   };
   const root = useRef<THREE.Group>(null);
   const body = useRef<THREE.Group>(null);
+  const frogBody = useRef<THREE.Group>(null);
+  const frogRig: Rig = {
+    head: useRef(null),
+    eyes: useRef(null),
+    pupils: useRef(null),
+    armL: useRef(null),
+    armR: useRef(null),
+    legs: useRef(null),
+    tail: useRef(null),
+  };
   const ring = useRef<THREE.Mesh>(null);
   const hintRing = useRef<THREE.Mesh>(null);
   const [hover, setHover] = useState(false);
@@ -124,7 +134,10 @@ export function Character({ entity, index, hinted }: Props) {
     else if (o.lookAt && (o.mood === 'munch' || o.mood === 'bark' || o.mood === 'smug')) {
       const d = o.lookAt.clone().sub(sim.pos);
       wantYaw = Math.atan2(d.x, d.z);
-    } else if (o.mood === 'rowing' || o.mood === 'riding' || o.mood === 'boarded') wantYaw = 0;
+    } else if (o.lookAt && (o.mood === 'sulk' || o.mood === 'cackle')) {
+      const d = o.lookAt.clone().sub(sim.pos);
+      wantYaw = Math.atan2(d.x, d.z);
+    } else if (o.faceYaw !== null) wantYaw = o.faceYaw;
     let dy = wantYaw - sim.yaw;
     dy = Math.atan2(Math.sin(dy), Math.cos(dy));
     sim.yaw += dy * Math.min(1, dt * 8);
@@ -160,10 +173,33 @@ export function Character({ entity, index, hinted }: Props) {
       case 'riding':
         wobble = Math.sin(t * 2 + p) * 0.05;
         break;
-      case 'rowing':
-        armL = 1.1 + Math.sin(runtime.stroke) * 0.6;
+      case 'rowing': {
+        const st = boatRuntime(useSession.getState().crossing?.boatId ?? 'boat').stroke;
+        armL = 1.1 + Math.sin(st) * 0.6;
         armR = -armL;
-        tilt = Math.sin(runtime.stroke) * 0.12;
+        tilt = Math.sin(st) * 0.12;
+        break;
+      }
+      case 'cackle':
+        bodyY = reduced ? 0 : Math.abs(Math.sin(t * 9 + p)) * 0.16;
+        armL = 2.2 + Math.sin(t * 14 + p) * 0.4;
+        armR = -1.6 - Math.sin(t * 11) * 0.5;
+        tilt = -0.15;
+        eyeOpen = 0.55;
+        break;
+      case 'sulk':
+        armL = 0.9;
+        armR = -0.9;
+        tilt = 0.12;
+        bodyY = Math.abs(Math.sin(t * 5 + p)) * 0.05;
+        eyeOpen = 0.5;
+        tailWag = 0;
+        break;
+      case 'shiver':
+        wobble = Math.sin(t * 46 + p) * 0.03;
+        armL = 0.7;
+        armR = -0.7;
+        eyeOpen = 1.2;
         break;
       case 'worried':
         wobble = Math.sin(t * 40) * 0.04;
@@ -218,7 +254,7 @@ export function Character({ entity, index, hinted }: Props) {
         armR = -2.2 + Math.sin(t * 10) * 0.3;
         break;
       case 'frog':
-        targetScale = 0.6;
+        bodyY = reduced ? 0 : Math.max(0, Math.sin(t * 3.2 + p)) * 0.22;
         break;
     }
     if (m !== sim.lastMood) {
@@ -230,6 +266,13 @@ export function Character({ entity, index, hinted }: Props) {
     sim.scale += (targetScale - sim.scale) * Math.min(1, dt * (m === 'eaten' ? 2.2 : 10));
 
     const s = model.scale * sim.scale;
+    const isFrog = m === 'frog';
+    b.visible = !isFrog;
+    if (frogBody.current) {
+      frogBody.current.visible = isFrog;
+      frogBody.current.position.y = bodyY;
+      frogBody.current.scale.set(1 + sq * 0.6, 1 - sq, 1 + sq * 0.6);
+    }
     b.position.y = bodyY;
     b.rotation.x = tilt;
     b.rotation.z = wobble;
@@ -305,15 +348,22 @@ export function Character({ entity, index, hinted }: Props) {
     if (!d) return;
     const s = useSession.getState();
     if (!d.active) return s.toggle(entity.id);
-    const nearBoat = d.pos.distanceTo(runtime.boatPos) < 1.5;
+    const st = s.history[s.history.length - 1]!;
+    const here = s.level?.boats.filter((b) => st.boats[b.id]!.location === st.positions[entity.id]) ?? [];
+    const near = here.find((b) => d.pos.distanceTo(boatRuntime(b.id).pos) < 1.5);
     const inCrew = s.crew.includes(entity.id);
-    if (nearBoat && !inCrew) s.board(entity.id);
-    else if (!nearBoat && inCrew) s.unboard(entity.id);
+    if (near && !inCrew) {
+      if (near.id !== s.activeBoat && s.crew.length === 0) s.selectBoat(near.id);
+      useSession.getState().board(entity.id);
+    } else if (!near && inCrew) s.unboard(entity.id);
   };
 
   return (
     <group ref={root}>
       <group ref={body}>{model.render(rig)}</group>
+      <group ref={frogBody} visible={false}>
+        {FROG.render(frogRig)}
+      </group>
       {/* generous invisible hit target for thumbs */}
       <mesh
         position={[0, 0.5, 0]}

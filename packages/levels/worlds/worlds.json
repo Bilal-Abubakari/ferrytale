@@ -11,6 +11,6 @@
     "palette": { "water": "#2aa38b", "sky": "#d6f2c4", "land": "#3f8f3a", "accent": "#ffb627" } },
   { "world": 6, "slug": "lantern-night", "name": "Lantern Night", "biome": "Moonlit river", "mechanic": "Time budget", "ruleCard": "time",
     "palette": { "water": "#1d3557", "sky": "#2b2d5c", "land": "#3d4f6b", "accent": "#ffd166" } },
-  { "world": 7, "slug": "storm-delta", "name": "Storm Delta", "biome": "Stormy archipelago", "mechanic": "Islands, currents and two boats", "ruleCard": "currents",
+  { "world": 7, "slug": "storm-delta", "name": "Storm Delta", "biome": "Stormy archipelago", "mechanic": "Islands, currents and two boats", "ruleCard": "islands",
     "palette": { "water": "#4a6670", "sky": "#8d99a6", "land": "#6b705c", "accent": "#5ec8f2" } }
 ]

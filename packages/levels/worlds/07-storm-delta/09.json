@@ -1,0 +1,131 @@
+{
+  "$schema": "../../schema/level.schema.json",
+  "id": "w7-09",
+  "world": 7,
+  "index": 9,
+  "title": "Coven on the Rocks",
+  "intro": "The witches are out in the storm. A raft is waiting on Gull Rock.",
+  "par": 15,
+  "locations": [
+    "left",
+    "isle1",
+    "right"
+  ],
+  "routes": [
+    {
+      "from": "left",
+      "to": "isle1"
+    },
+    {
+      "from": "isle1",
+      "to": "right"
+    }
+  ],
+  "places": {
+    "isle1": {
+      "name": "Gull Rock",
+      "emoji": "🪨"
+    }
+  },
+  "entities": [
+    {
+      "id": "ada",
+      "kind": "villager",
+      "name": "Ada",
+      "tags": [
+        "human"
+      ],
+      "emoji": "👩‍🦰",
+      "weightKg": 60,
+      "canRow": true
+    },
+    {
+      "id": "bram",
+      "kind": "villager",
+      "name": "Bram",
+      "tags": [
+        "human"
+      ],
+      "emoji": "🧔",
+      "weightKg": 60,
+      "canRow": true
+    },
+    {
+      "id": "cleo",
+      "kind": "villager",
+      "name": "Cleo",
+      "tags": [
+        "human"
+      ],
+      "emoji": "👩",
+      "weightKg": 60,
+      "canRow": true
+    },
+    {
+      "id": "hazel",
+      "kind": "witch",
+      "name": "Hazel",
+      "tags": [
+        "witch"
+      ],
+      "emoji": "🧙‍♀️",
+      "weightKg": 55,
+      "canRow": true
+    },
+    {
+      "id": "morwen",
+      "kind": "witch",
+      "name": "Morwen",
+      "tags": [
+        "witch"
+      ],
+      "emoji": "🧙‍♀️",
+      "weightKg": 55,
+      "canRow": true
+    },
+    {
+      "id": "nettle",
+      "kind": "witch",
+      "name": "Nettle",
+      "tags": [
+        "witch"
+      ],
+      "emoji": "🧙‍♀️",
+      "weightKg": 55,
+      "canRow": true
+    }
+  ],
+  "boats": [
+    {
+      "id": "boat",
+      "seats": 2,
+      "requiresRower": true,
+      "location": "left",
+      "skin": "storm"
+    },
+    {
+      "id": "raft",
+      "seats": 2,
+      "requiresRower": true,
+      "location": "isle1",
+      "skin": "raft"
+    }
+  ],
+  "constraints": [
+    {
+      "type": "outnumber",
+      "victims": {
+        "tags": [
+          "human"
+        ]
+      },
+      "aggressors": {
+        "tags": [
+          "witch"
+        ]
+      },
+      "message": "When witches outnumber the villagers, poof: frogs!",
+      "effect": "frog"
+    }
+  ]
+}

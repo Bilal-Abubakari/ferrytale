@@ -1,0 +1,108 @@
+{
+  "$schema": "../../schema/level.schema.json",
+  "id": "w5-02",
+  "world": 5,
+  "index": 2,
+  "title": "Mind the Kids",
+  "intro": "Papa needs Mama around the girls, and Mama needs Papa around the boys.",
+  "par": 5,
+  "entities": [
+    {
+      "id": "papa",
+      "kind": "dad",
+      "name": "Papa Rui",
+      "tags": [
+        "adult"
+      ],
+      "emoji": "👨",
+      "weightKg": 80,
+      "canRow": true
+    },
+    {
+      "id": "mama",
+      "kind": "mum",
+      "name": "Mama Lua",
+      "tags": [
+        "adult"
+      ],
+      "emoji": "👩",
+      "weightKg": 60,
+      "canRow": true
+    },
+    {
+      "id": "kofi",
+      "kind": "son",
+      "name": "Kofi",
+      "tags": [
+        "kid",
+        "son"
+      ],
+      "emoji": "👦",
+      "weightKg": 30,
+      "canRow": false
+    },
+    {
+      "id": "ama",
+      "kind": "girl",
+      "name": "Ama",
+      "tags": [
+        "kid",
+        "daughter"
+      ],
+      "emoji": "👧",
+      "weightKg": 30,
+      "canRow": false
+    }
+  ],
+  "boats": [
+    {
+      "id": "boat",
+      "seats": 2,
+      "requiresRower": true,
+      "location": "left",
+      "skin": "raft"
+    }
+  ],
+  "constraints": [
+    {
+      "type": "guardianRequired",
+      "subject": {
+        "ids": [
+          "papa"
+        ]
+      },
+      "others": {
+        "tags": [
+          "daughter"
+        ]
+      },
+      "guardian": {
+        "ids": [
+          "mama"
+        ]
+      },
+      "message": "Papa Rui can't stay with the girls unless Mama Lua is there.",
+      "effect": "scold"
+    },
+    {
+      "type": "guardianRequired",
+      "subject": {
+        "ids": [
+          "mama"
+        ]
+      },
+      "others": {
+        "tags": [
+          "son"
+        ]
+      },
+      "guardian": {
+        "ids": [
+          "papa"
+        ]
+      },
+      "message": "Mama Lua can't stay with the boys unless Papa Rui is there.",
+      "effect": "scold"
+    }
+  ]
+}

@@ -3,8 +3,14 @@ import { DEFAULT_SCORE_WEIGHTS } from '@ferrytale/engine';
 /** Designer-facing tuning. Change numbers here, not in components. */
 export const gameConfig = {
   score: DEFAULT_SCORE_WEIGHTS,
-  /** Seconds of par time per optimal move (for the time bonus until levels declare parTimeSec). */
-  parSecondsPerMove: 6,
+  /** Seconds of par time per optimal move (levels can override with timer.parTimeSec). Includes the crossing animation. */
+  parSecondsPerMove: 9,
+  /** Expert countdown = par time × this (levels can override with timer.expertMultiplier). */
+  expertMultiplier: 1.5,
+  /** Classic: each undo costs a star (never below 1). Chill: no time bonus. */
+  timeAttack: { levels: 5, clockMultiplier: 1.25, pointsPerSecondLeft: 20, minSolved: 5 },
+  /** The final seconds of a hard clock get a heartbeat and the percussion layer. */
+  heartbeatSec: 10,
   hints: { freePerDay: 3 },
   timing: {
     /** ms for one crossing. */

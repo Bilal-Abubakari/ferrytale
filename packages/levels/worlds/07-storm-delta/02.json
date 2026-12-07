@@ -1,0 +1,118 @@
+{
+  "$schema": "../../schema/level.schema.json",
+  "id": "w7-02",
+  "world": 7,
+  "index": 2,
+  "title": "Stepping Stones",
+  "intro": "The old riddle, one rock at a time.",
+  "par": 10,
+  "locations": [
+    "left",
+    "isle1",
+    "right"
+  ],
+  "routes": [
+    {
+      "from": "left",
+      "to": "isle1"
+    },
+    {
+      "from": "isle1",
+      "to": "right"
+    }
+  ],
+  "places": {
+    "isle1": {
+      "name": "Gull Rock",
+      "emoji": "🪨"
+    }
+  },
+  "entities": [
+    {
+      "id": "farmer",
+      "kind": "farmer",
+      "name": "Farmer Fern",
+      "tags": [
+        "human"
+      ],
+      "emoji": "🧑‍🌾",
+      "weightKg": 75,
+      "canRow": true
+    },
+    {
+      "id": "wolf",
+      "kind": "wolf",
+      "emoji": "🐺",
+      "weightKg": 40,
+      "canRow": false,
+      "tags": []
+    },
+    {
+      "id": "goat",
+      "kind": "goat",
+      "emoji": "🐐",
+      "weightKg": 30,
+      "canRow": false,
+      "tags": []
+    },
+    {
+      "id": "cabbage",
+      "kind": "cabbage",
+      "emoji": "🥬",
+      "weightKg": 2,
+      "canRow": false,
+      "tags": []
+    }
+  ],
+  "boats": [
+    {
+      "id": "boat",
+      "seats": 2,
+      "requiresRower": true,
+      "location": "left",
+      "skin": "storm"
+    }
+  ],
+  "constraints": [
+    {
+      "type": "unattendedPair",
+      "a": {
+        "ids": [
+          "wolf"
+        ]
+      },
+      "b": {
+        "ids": [
+          "goat"
+        ]
+      },
+      "guardian": {
+        "ids": [
+          "farmer"
+        ]
+      },
+      "message": "The wolf chases the goat when nobody is watching!",
+      "effect": "chase"
+    },
+    {
+      "type": "unattendedPair",
+      "a": {
+        "ids": [
+          "goat"
+        ]
+      },
+      "b": {
+        "ids": [
+          "cabbage"
+        ]
+      },
+      "guardian": {
+        "ids": [
+          "farmer"
+        ]
+      },
+      "message": "Left alone, the goat munches the cabbage.",
+      "effect": "munch"
+    }
+  ]
+}

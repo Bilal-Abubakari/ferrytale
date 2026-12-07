@@ -6,7 +6,7 @@ import type { Failure } from '@ferrytale/engine';
 import * as THREE from 'three';
 import { currentState, useSession, type Level } from '../state/session';
 import { seatOffset, slotPosition } from './layout';
-import { runtime } from './runtime';
+import { boatRuntime, runtime } from './runtime';
 
 export type Mood =
   | 'idle'
@@ -24,7 +24,10 @@ export type Mood =
   | 'scold'
   | 'bob'
   | 'smug'
-  | 'frog';
+  | 'frog'
+  | 'cackle'
+  | 'sulk'
+  | 'shiver';
 
 export interface Order {
   /** Changes when the character must hop (bank ↔ boat). */
@@ -34,6 +37,8 @@ export interface Order {
   lookAt: THREE.Vector3 | null;
   /** Follow the target tightly (riding, chasing) instead of hopping. */
   follow: boolean;
+  /** Facing override (riders face along their boat). */
+  faceYaw: number | null;
 }
 
 const orders = new Map<string, Order>();
@@ -72,10 +77,13 @@ export function direct(time: number, worried: Set<string>): void {
   if (threatCache.level !== level) threatCache = { level, map: threatsOf(level) };
   const state = currentState(s);
   const n = level.entities.length;
-  const seats = level.boats[0]!.seats;
   const c = s.crossing;
+  const ridingBoat = s.phase === 'crossing' && c ? c.boatId : s.activeBoat;
+  const seats = (level.boats.find((b) => b.id === ridingBoat) ?? level.boats[0]!).seats;
   const ridingCrew = s.phase === 'crossing' && c ? c.crew : s.phase === 'planning' ? s.crew : [];
-  const sunk = c?.sinks && (s.phase === 'failed' || (s.phase === 'crossing' && runtime.boatSink > 0.25));
+  const brt = boatRuntime(ridingBoat);
+  const sunkBoat = c ? boatRuntime(c.boatId) : null;
+  const sunk = c?.sinks && (s.phase === 'failed' || (s.phase === 'crossing' && (sunkBoat?.sink ?? 0) > 0.25));
   const rowerId = ridingCrew.find((id) => level.entities.find((e) => e.id === id)?.canRow);
 
   const slots = new Map<string, THREE.Vector3>();
@@ -117,7 +125,17 @@ export function direct(time: number, worried: Set<string>): void {
         vIds.forEach((id) => fx.set(id, { mood: 'worried' }));
       } else if (f.effect === 'frog') {
         vIds.forEach((id) => fx.set(id, { mood: 'frog' }));
-        aIds.forEach((id) => fx.set(id, { mood: 'cheer' }));
+        aIds.forEach((id) => fx.set(id, { mood: 'cackle', lookAt: v0 }));
+      } else if (f.effect === 'sulk') {
+        // everyone involved turns their back on the others and stomps
+        f.involved.forEach((id) => {
+          const me = slots.get(id)!;
+          const away = me.clone().sub(center).setY(0);
+          if (away.lengthSq() < 1e-4) away.set(1, 0, 0);
+          fx.set(id, { mood: 'sulk', lookAt: me.clone().add(away.normalize().multiplyScalar(3)) });
+        });
+      } else if (f.effect === 'lanternOut' || f.effect === 'timeout') {
+        level.entities.forEach((e) => fx.set(e.id, { mood: 'shiver' }));
       } else {
         f.involved.forEach((id) => fx.set(id, { mood: 'worried' }));
       }
@@ -128,27 +146,29 @@ export function direct(time: number, worried: Set<string>): void {
     const id = e.id;
     let order = orders.get(id);
     if (!order) {
-      order = { anchor: '', target: new THREE.Vector3(), mood: 'idle', lookAt: null, follow: false };
+      order = { anchor: '', target: new THREE.Vector3(), mood: 'idle', lookAt: null, follow: false, faceYaw: null };
       orders.set(id, order);
     }
     const loc = state.positions[id]!;
     const seat = ridingCrew.indexOf(id);
     order.lookAt = null;
     order.follow = false;
+    order.faceYaw = null;
 
     if (sunk && c!.crew.includes(id)) {
       const k = c!.crew.indexOf(id);
       order.anchor = 'water';
-      order.target.copy(runtime.boatPos).add(new THREE.Vector3(seatOffset(k, c!.crew.length) * 1.6, 0, (k % 2 ? 0.55 : -0.55)));
+      order.target.copy(sunkBoat!.pos).add(new THREE.Vector3(seatOffset(k, c!.crew.length) * 1.6, 0, (k % 2 ? 0.55 : -0.55)));
       order.target.y = -0.32;
       order.mood = 'bob';
       order.follow = true;
       return;
     }
     if (seat >= 0) {
-      order.anchor = 'boat';
-      order.target.set(seatOffset(seat, seats), 0.3, -0.05).applyMatrix4(runtime.boatMatrix);
+      order.anchor = `boat:${ridingBoat}`;
+      order.target.set(seatOffset(seat, seats), 0.3, -0.05).applyMatrix4(brt.matrix);
       order.follow = true;
+      order.faceYaw = brt.yaw;
       order.mood = s.phase === 'crossing' ? (id === rowerId ? 'rowing' : 'riding') : 'boarded';
       order.lookAt = null;
       return;

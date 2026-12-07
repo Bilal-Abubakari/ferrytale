@@ -11,7 +11,7 @@ export function Effects({ spec, look, menu }: { spec: TierSpec; look: WorldLook;
   const effects = [
     full ? <N8AO key="ao" aoRadius={1.2} intensity={1.6} distanceFalloff={0.6} halfRes /> : null,
     full && menu ? <DepthOfField key="dof" focusDistance={0.02} focalLength={0.05} bokehScale={3} /> : null,
-    <Bloom key="bloom" intensity={0.35} luminanceThreshold={0.82} luminanceSmoothing={0.2} mipmapBlur />,
+    <Bloom key="bloom" intensity={look.bloom} luminanceThreshold={look.night ? 0.55 : 0.82} luminanceSmoothing={0.2} mipmapBlur />,
     <HueSaturation key="hs" saturation={look.saturation} />,
     <BrightnessContrast key="bc" contrast={0.06} brightness={0.01} />,
     <ToneMapping key="tm" mode={ToneMappingMode.ACES_FILMIC} />,

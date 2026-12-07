@@ -1,0 +1,88 @@
+{
+  "$schema": "../../schema/level.schema.json",
+  "id": "w6-09",
+  "world": 6,
+  "index": 9,
+  "title": "Five by Moonlight",
+  "intro": "Five friends and 29 minutes of lantern oil.",
+  "par": 7,
+  "entities": [
+    {
+      "id": "lumi",
+      "kind": "friend",
+      "name": "Lumi",
+      "tags": [
+        "person"
+      ],
+      "crossTimeSec": 60,
+      "emoji": "🧒",
+      "weightKg": 55,
+      "canRow": true
+    },
+    {
+      "id": "rowan",
+      "kind": "friend",
+      "name": "Rowan",
+      "tags": [
+        "person"
+      ],
+      "crossTimeSec": 180,
+      "emoji": "🧑",
+      "weightKg": 55,
+      "canRow": true
+    },
+    {
+      "id": "clover",
+      "kind": "friend",
+      "name": "Clover",
+      "tags": [
+        "person"
+      ],
+      "crossTimeSec": 360,
+      "emoji": "👩",
+      "weightKg": 55,
+      "canRow": true
+    },
+    {
+      "id": "sage",
+      "kind": "friend",
+      "name": "Sage",
+      "tags": [
+        "person"
+      ],
+      "crossTimeSec": 480,
+      "emoji": "🧑‍🦱",
+      "weightKg": 55,
+      "canRow": true
+    },
+    {
+      "id": "elm",
+      "kind": "friend",
+      "name": "Grandpa Elm",
+      "tags": [
+        "person"
+      ],
+      "crossTimeSec": 720,
+      "emoji": "👴",
+      "weightKg": 55,
+      "canRow": true
+    }
+  ],
+  "boats": [
+    {
+      "id": "boat",
+      "seats": 2,
+      "requiresRower": true,
+      "location": "left",
+      "skin": "lantern"
+    }
+  ],
+  "constraints": [
+    {
+      "type": "timeBudget",
+      "budgetSec": 1740,
+      "message": "The lantern only lasts 29 minutes. It burned out mid-river!",
+      "effect": "lanternOut"
+    }
+  ]
+}

@@ -1,0 +1,116 @@
+{
+  "$schema": "../../schema/level.schema.json",
+  "id": "w6-08",
+  "world": 6,
+  "index": 8,
+  "title": "Lantern Pets",
+  "intro": "Biscuit and Pepper come along. Never leave them together without a person.",
+  "par": 5,
+  "entities": [
+    {
+      "id": "lumi",
+      "kind": "friend",
+      "name": "Lumi",
+      "tags": [
+        "person"
+      ],
+      "crossTimeSec": 60,
+      "emoji": "🧒",
+      "weightKg": 55,
+      "canRow": true
+    },
+    {
+      "id": "ollie",
+      "kind": "friend",
+      "name": "Ollie",
+      "tags": [
+        "person"
+      ],
+      "crossTimeSec": 120,
+      "emoji": "👦",
+      "weightKg": 55,
+      "canRow": true
+    },
+    {
+      "id": "basil",
+      "kind": "friend",
+      "name": "Basil",
+      "tags": [
+        "person"
+      ],
+      "crossTimeSec": 300,
+      "emoji": "🧔",
+      "weightKg": 55,
+      "canRow": true
+    },
+    {
+      "id": "moss",
+      "kind": "friend",
+      "name": "Moss",
+      "tags": [
+        "person"
+      ],
+      "crossTimeSec": 600,
+      "emoji": "👴",
+      "weightKg": 55,
+      "canRow": true
+    },
+    {
+      "id": "dog",
+      "kind": "dog",
+      "name": "Biscuit",
+      "crossTimeSec": 60,
+      "emoji": "🐕",
+      "weightKg": 20,
+      "canRow": false,
+      "tags": []
+    },
+    {
+      "id": "cat",
+      "kind": "cat",
+      "name": "Pepper",
+      "crossTimeSec": 60,
+      "emoji": "🐈",
+      "weightKg": 10,
+      "canRow": false,
+      "tags": []
+    }
+  ],
+  "boats": [
+    {
+      "id": "boat",
+      "seats": 3,
+      "requiresRower": true,
+      "location": "left",
+      "skin": "lantern"
+    }
+  ],
+  "constraints": [
+    {
+      "type": "timeBudget",
+      "budgetSec": 900,
+      "message": "The lantern only lasts 15 minutes. It burned out mid-river!",
+      "effect": "lanternOut"
+    },
+    {
+      "type": "unattendedPair",
+      "a": {
+        "ids": [
+          "dog"
+        ]
+      },
+      "b": {
+        "ids": [
+          "cat"
+        ]
+      },
+      "guardian": {
+        "tags": [
+          "person"
+        ]
+      },
+      "message": "Biscuit chases Pepper around the willow tree!",
+      "effect": "chase"
+    }
+  ]
+}

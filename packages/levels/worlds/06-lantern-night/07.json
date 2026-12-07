@@ -1,0 +1,77 @@
+{
+  "$schema": "../../schema/level.schema.json",
+  "id": "w6-07",
+  "world": 6,
+  "index": 7,
+  "title": "Light Boat",
+  "intro": "The little boat holds just 100 kg, and the lantern lasts 23 minutes.",
+  "par": 7,
+  "entities": [
+    {
+      "id": "lumi",
+      "kind": "friend",
+      "name": "Lumi",
+      "tags": [
+        "person"
+      ],
+      "crossTimeSec": 60,
+      "emoji": "🧒",
+      "weightKg": 40,
+      "canRow": true
+    },
+    {
+      "id": "ollie",
+      "kind": "friend",
+      "name": "Ollie",
+      "tags": [
+        "person"
+      ],
+      "crossTimeSec": 120,
+      "emoji": "👦",
+      "weightKg": 50,
+      "canRow": true
+    },
+    {
+      "id": "basil",
+      "kind": "friend",
+      "name": "Basil",
+      "tags": [
+        "person"
+      ],
+      "crossTimeSec": 300,
+      "emoji": "🧔",
+      "weightKg": 60,
+      "canRow": true
+    },
+    {
+      "id": "moss",
+      "kind": "friend",
+      "name": "Moss",
+      "tags": [
+        "person"
+      ],
+      "crossTimeSec": 600,
+      "emoji": "👴",
+      "weightKg": 70,
+      "canRow": true
+    }
+  ],
+  "boats": [
+    {
+      "id": "boat",
+      "seats": 2,
+      "requiresRower": true,
+      "location": "left",
+      "skin": "lantern",
+      "maxWeightKg": 100
+    }
+  ],
+  "constraints": [
+    {
+      "type": "timeBudget",
+      "budgetSec": 1380,
+      "message": "The lantern only lasts 23 minutes. It burned out mid-river!",
+      "effect": "lanternOut"
+    }
+  ]
+}

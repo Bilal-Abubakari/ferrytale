@@ -20,10 +20,14 @@ test.beforeEach(async ({ page }) => {
   });
 });
 
-async function open(page: Page, label: RegExp) {
+async function open(page: Page, label: RegExp, mode: 'Chill' | 'Classic' | 'Expert' = 'Chill') {
   await page.goto('/?dev=1');
   await page.getByRole('button', { name: /Play/ }).click();
   await page.getByRole('button', { name: label }).first().click();
+  // the level card: pick a mode, then play
+  const card = page.getByRole('dialog');
+  await card.getByRole('radio', { name: new RegExp(`^${mode}`) }).click();
+  await card.getByRole('button', { name: /^Play/ }).click();
   await ready(page);
 }
 
@@ -85,4 +89,44 @@ test('pause menu opens settings', async ({ page }) => {
   await expect(pause).toBeVisible();
   await page.keyboard.press('Escape');
   await expect(pause).toBeHidden();
+});
+
+test('Expert mode has a countdown and no undo; Classic undo costs a star', async ({ page }) => {
+  await open(page, /^Level 1: Two Daughters/, 'Expert');
+  await expect(page.getByTestId('hud')).toHaveAttribute('data-mode', 'expert');
+  await expect(page.getByRole('button', { name: /Undo/ })).toHaveCount(0);
+  await expect(page.getByLabel('Expert mode')).toBeVisible();
+
+  await open(page, /^Level 1: Two Daughters/, 'Classic');
+  await expect(page.getByRole('button', { name: 'Undo last move. Costs a star in Classic' })).toBeVisible();
+});
+
+test('world map: later worlds are fogged, Time Attack waits for 5 solved levels', async ({ page }) => {
+  await page.goto('/');
+  await page.getByRole('button', { name: /Play/ }).click();
+  await expect(page.getByLabel('World 3: Witchwood Bayou. Locked')).toBeVisible();
+  await expect(page.getByRole('button', { name: /Time Attack unlocks after solving 5 levels/ })).toBeVisible();
+  await page.getByRole('button', { name: /^Level 1: / }).first().click();
+  // Expert stays locked until the world is cleared in Classic
+  await expect(page.getByRole('radio', { name: /^Expert\. Locked/ })).toBeVisible();
+});
+
+test('island level: choose a destination and land on the island', async ({ page }) => {
+  await page.addInitScript(() => {
+    localStorage.setItem('ferrytale.progress', JSON.stringify({ state: { levels: {}, seenRuleCards: ['pairs', 'weight', 'islands'], bestRun: 0 }, version: 2 }));
+  });
+  await page.goto('/?dev=1&play=w7-06');
+  await ready(page);
+  await snap(page, 'island');
+  // board the farmer and the goat (digits count everyone at the boat's location)
+  await page.keyboard.press('1');
+  await page.keyboard.press('3');
+  const where = page.getByRole('radiogroup', { name: 'Where to row' });
+  await expect(where.getByRole('radio')).toHaveCount(2);
+  await where.getByRole('radio', { name: /Gull Rock/ }).click();
+  await expect(where.getByRole('radio', { name: /Gull Rock/ })).toHaveAttribute('aria-checked', 'true');
+  await page.keyboard.press('Enter');
+  await expect(page.getByLabel(/^1 moves, par/)).toBeVisible();
+  await ready(page);
+  await snap(page, 'island-landed');
 });

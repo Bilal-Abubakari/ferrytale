@@ -1,0 +1,103 @@
+{
+  "$schema": "../../schema/level.schema.json",
+  "id": "w6-10",
+  "world": 6,
+  "index": 10,
+  "title": "Festival of Lanterns",
+  "intro": "Six friends are heading to the lantern festival. 30 minutes. Not a second more.",
+  "par": 9,
+  "flags": [
+    "boss"
+  ],
+  "entities": [
+    {
+      "id": "lumi",
+      "kind": "friend",
+      "name": "Lumi",
+      "tags": [
+        "person"
+      ],
+      "crossTimeSec": 60,
+      "emoji": "🧒",
+      "weightKg": 55,
+      "canRow": true
+    },
+    {
+      "id": "ollie",
+      "kind": "friend",
+      "name": "Ollie",
+      "tags": [
+        "person"
+      ],
+      "crossTimeSec": 120,
+      "emoji": "👦",
+      "weightKg": 55,
+      "canRow": true
+    },
+    {
+      "id": "juniper",
+      "kind": "friend",
+      "name": "Juniper",
+      "tags": [
+        "person"
+      ],
+      "crossTimeSec": 240,
+      "emoji": "👧",
+      "weightKg": 55,
+      "canRow": true
+    },
+    {
+      "id": "clover",
+      "kind": "friend",
+      "name": "Clover",
+      "tags": [
+        "person"
+      ],
+      "crossTimeSec": 360,
+      "emoji": "👩",
+      "weightKg": 55,
+      "canRow": true
+    },
+    {
+      "id": "ivy",
+      "kind": "friend",
+      "name": "Ivy",
+      "tags": [
+        "person"
+      ],
+      "crossTimeSec": 540,
+      "emoji": "👩‍🦰",
+      "weightKg": 55,
+      "canRow": true
+    },
+    {
+      "id": "elm",
+      "kind": "friend",
+      "name": "Grandpa Elm",
+      "tags": [
+        "person"
+      ],
+      "crossTimeSec": 720,
+      "emoji": "👴",
+      "weightKg": 55,
+      "canRow": true
+    }
+  ],
+  "boats": [
+    {
+      "id": "boat",
+      "seats": 2,
+      "requiresRower": true,
+      "location": "left",
+      "skin": "lantern"
+    }
+  ],
+  "constraints": [
+    {
+      "type": "timeBudget",
+      "budgetSec": 1800,
+      "message": "The lantern only lasts 30 minutes. It burned out mid-river!",
+      "effect": "lanternOut"
+    }
+  ]
+}

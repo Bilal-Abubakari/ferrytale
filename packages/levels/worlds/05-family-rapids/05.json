@@ -1,0 +1,189 @@
+{
+  "$schema": "../../schema/level.schema.json",
+  "id": "w5-05",
+  "world": 5,
+  "index": 5,
+  "title": "Monkey Business",
+  "intro": "Mango the monkey loves bananas. A grown-up has to keep an eye on him.",
+  "par": 13,
+  "entities": [
+    {
+      "id": "papa",
+      "kind": "dad",
+      "name": "Papa Rui",
+      "tags": [
+        "adult"
+      ],
+      "emoji": "👨",
+      "weightKg": 80,
+      "canRow": true
+    },
+    {
+      "id": "mama",
+      "kind": "mum",
+      "name": "Mama Lua",
+      "tags": [
+        "adult"
+      ],
+      "emoji": "👩",
+      "weightKg": 60,
+      "canRow": true
+    },
+    {
+      "id": "kofi",
+      "kind": "son",
+      "name": "Kofi",
+      "tags": [
+        "kid",
+        "son"
+      ],
+      "emoji": "👦",
+      "weightKg": 30,
+      "canRow": false
+    },
+    {
+      "id": "ama",
+      "kind": "girl",
+      "name": "Ama",
+      "tags": [
+        "kid",
+        "daughter"
+      ],
+      "emoji": "👧",
+      "weightKg": 30,
+      "canRow": false
+    },
+    {
+      "id": "police",
+      "kind": "police",
+      "name": "Officer Bly",
+      "tags": [
+        "adult"
+      ],
+      "emoji": "👮",
+      "weightKg": 80,
+      "canRow": true
+    },
+    {
+      "id": "thief",
+      "kind": "thief",
+      "name": "Sly",
+      "emoji": "🦹",
+      "weightKg": 70,
+      "canRow": false,
+      "tags": []
+    },
+    {
+      "id": "monkey",
+      "kind": "monkey",
+      "name": "Mango",
+      "emoji": "🐒",
+      "weightKg": 15,
+      "canRow": false,
+      "tags": []
+    },
+    {
+      "id": "banana",
+      "kind": "banana",
+      "emoji": "🍌",
+      "weightKg": 3,
+      "canRow": false,
+      "tags": []
+    }
+  ],
+  "boats": [
+    {
+      "id": "boat",
+      "seats": 2,
+      "requiresRower": true,
+      "location": "left",
+      "skin": "raft"
+    }
+  ],
+  "constraints": [
+    {
+      "type": "guardianRequired",
+      "subject": {
+        "ids": [
+          "papa"
+        ]
+      },
+      "others": {
+        "tags": [
+          "daughter"
+        ]
+      },
+      "guardian": {
+        "ids": [
+          "mama"
+        ]
+      },
+      "message": "Papa Rui can't stay with the girls unless Mama Lua is there.",
+      "effect": "scold"
+    },
+    {
+      "type": "guardianRequired",
+      "subject": {
+        "ids": [
+          "mama"
+        ]
+      },
+      "others": {
+        "tags": [
+          "son"
+        ]
+      },
+      "guardian": {
+        "ids": [
+          "papa"
+        ]
+      },
+      "message": "Mama Lua can't stay with the boys unless Papa Rui is there.",
+      "effect": "scold"
+    },
+    {
+      "type": "guardianRequired",
+      "subject": {
+        "ids": [
+          "thief"
+        ]
+      },
+      "others": {
+        "ids": [
+          "papa",
+          "mama"
+        ],
+        "tags": [
+          "kid"
+        ]
+      },
+      "guardian": {
+        "ids": [
+          "police"
+        ]
+      },
+      "message": "Sly the thief makes mischief unless Officer Bly keeps watch!",
+      "effect": "chase"
+    },
+    {
+      "type": "unattendedPair",
+      "a": {
+        "ids": [
+          "monkey"
+        ]
+      },
+      "b": {
+        "ids": [
+          "banana"
+        ]
+      },
+      "guardian": {
+        "tags": [
+          "adult"
+        ]
+      },
+      "message": "Mango gobbles up all the bananas.",
+      "effect": "munch"
+    }
+  ]
+}

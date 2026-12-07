@@ -1,0 +1,76 @@
+{
+  "$schema": "../../schema/level.schema.json",
+  "id": "w6-05",
+  "world": 6,
+  "index": 5,
+  "title": "Moonlit Four",
+  "intro": "Four friends, 19 minutes.",
+  "par": 5,
+  "entities": [
+    {
+      "id": "ollie",
+      "kind": "friend",
+      "name": "Ollie",
+      "tags": [
+        "person"
+      ],
+      "crossTimeSec": 120,
+      "emoji": "👦",
+      "weightKg": 55,
+      "canRow": true
+    },
+    {
+      "id": "rowan",
+      "kind": "friend",
+      "name": "Rowan",
+      "tags": [
+        "person"
+      ],
+      "crossTimeSec": 180,
+      "emoji": "🧑",
+      "weightKg": 55,
+      "canRow": true
+    },
+    {
+      "id": "basil",
+      "kind": "friend",
+      "name": "Basil",
+      "tags": [
+        "person"
+      ],
+      "crossTimeSec": 300,
+      "emoji": "🧔",
+      "weightKg": 55,
+      "canRow": true
+    },
+    {
+      "id": "sage",
+      "kind": "friend",
+      "name": "Sage",
+      "tags": [
+        "person"
+      ],
+      "crossTimeSec": 480,
+      "emoji": "🧑‍🦱",
+      "weightKg": 55,
+      "canRow": true
+    }
+  ],
+  "boats": [
+    {
+      "id": "boat",
+      "seats": 2,
+      "requiresRower": true,
+      "location": "left",
+      "skin": "lantern"
+    }
+  ],
+  "constraints": [
+    {
+      "type": "timeBudget",
+      "budgetSec": 1140,
+      "message": "The lantern only lasts 19 minutes. It burned out mid-river!",
+      "effect": "lanternOut"
+    }
+  ]
+}

@@ -1,0 +1,133 @@
+{
+  "$schema": "../../schema/level.schema.json",
+  "id": "w4-05",
+  "world": 4,
+  "index": 5,
+  "title": "Four Couples, Three Seats",
+  "intro": "Four couples cross the moat in a boat for three.",
+  "par": 9,
+  "entities": [
+    {
+      "id": "king",
+      "kind": "king",
+      "name": "King Aldric",
+      "tags": [
+        "royal"
+      ],
+      "emoji": "🤴",
+      "weightKg": 85,
+      "canRow": true
+    },
+    {
+      "id": "queen",
+      "kind": "queen",
+      "name": "Queen Bea",
+      "tags": [
+        "royal"
+      ],
+      "emoji": "👸",
+      "weightKg": 60,
+      "canRow": true
+    },
+    {
+      "id": "prince",
+      "kind": "prince",
+      "name": "Prince Cai",
+      "tags": [
+        "royal"
+      ],
+      "emoji": "🤴",
+      "weightKg": 70,
+      "canRow": true
+    },
+    {
+      "id": "princess",
+      "kind": "princess",
+      "name": "Princess Dara",
+      "tags": [
+        "royal"
+      ],
+      "emoji": "👸",
+      "weightKg": 50,
+      "canRow": true
+    },
+    {
+      "id": "knight",
+      "kind": "knight",
+      "name": "Sir Edwin",
+      "tags": [
+        "royal"
+      ],
+      "emoji": "🛡️",
+      "weightKg": 90,
+      "canRow": true
+    },
+    {
+      "id": "lady",
+      "kind": "lady",
+      "name": "Lady Fae",
+      "tags": [
+        "royal"
+      ],
+      "emoji": "💃",
+      "weightKg": 55,
+      "canRow": true
+    },
+    {
+      "id": "duke",
+      "kind": "duke",
+      "name": "Duke Gil",
+      "tags": [
+        "royal"
+      ],
+      "emoji": "🎩",
+      "weightKg": 80,
+      "canRow": true
+    },
+    {
+      "id": "duchess",
+      "kind": "duchess",
+      "name": "Duchess Hana",
+      "tags": [
+        "royal"
+      ],
+      "emoji": "👒",
+      "weightKg": 60,
+      "canRow": true
+    }
+  ],
+  "boats": [
+    {
+      "id": "boat",
+      "seats": 3,
+      "requiresRower": true,
+      "location": "left",
+      "skin": "royal"
+    }
+  ],
+  "constraints": [
+    {
+      "type": "jealousCouples",
+      "couples": [
+        {
+          "a": "king",
+          "b": "queen"
+        },
+        {
+          "a": "prince",
+          "b": "princess"
+        },
+        {
+          "a": "knight",
+          "b": "lady"
+        },
+        {
+          "a": "duke",
+          "b": "duchess"
+        }
+      ],
+      "message": "No lady stays with another lord unless her own partner is there. Cue the royal sulk!",
+      "effect": "sulk"
+    }
+  ]
+}

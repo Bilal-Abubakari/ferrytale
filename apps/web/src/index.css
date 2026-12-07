@@ -75,3 +75,12 @@ canvas { touch-action: none; }
 .sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
 .safe-top { padding-top: max(12px, env(safe-area-inset-top)); }
 .safe-bottom { padding-bottom: max(14px, env(safe-area-inset-bottom)); }
+
+/* last seconds on the clock: the timer ring throbs with the heartbeat */
+@keyframes heartbeat {
+  0%, 40%, 100% { transform: scale(1); }
+  12% { transform: scale(1.12); }
+  26% { transform: scale(1.05); }
+}
+.timer-urgent { animation: heartbeat 1s ease-in-out infinite; }
+.reduce-motion .timer-urgent { animation: none; outline: 3px solid var(--color-coral, #ff7a59); border-radius: 9999px; }

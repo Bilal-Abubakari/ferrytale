@@ -90,7 +90,7 @@
       "name": "Storm Delta",
       "biome": "Stormy archipelago",
       "mechanic": "Islands, currents and two boats",
-      "ruleCard": "currents",
+      "ruleCard": "islands",
       "palette": {
         "water": "#4a6670",
         "sky": "#8d99a6",
@@ -173,9 +173,9 @@
       ],
       "ruleCard": "pairs",
       "coach": [
-        "Tap the goat to put it in the boat.",
+        "Tap the wolf to put it in the boat.",
         "Tap Row to cross the river.",
-        "Come back for the wolf. Only the farmer can row."
+        "Come back for the goat. Only the farmer can row."
       ]
     },
     {
@@ -2317,6 +2317,5863 @@
       "flags": [
         "boss"
       ]
+    },
+    {
+      "$schema": "../../schema/level.schema.json",
+      "id": "w3-01",
+      "world": 3,
+      "index": 1,
+      "title": "Mist on the Water",
+      "intro": "Two villagers and two witches. Never let the witches outnumber the villagers on either bank.",
+      "entities": [
+        {
+          "id": "ada",
+          "kind": "villager",
+          "name": "Ada",
+          "weightKg": 60,
+          "canRow": true,
+          "tags": [
+            "human"
+          ],
+          "emoji": "👩‍🦰"
+        },
+        {
+          "id": "bram",
+          "kind": "villager",
+          "name": "Bram",
+          "weightKg": 60,
+          "canRow": true,
+          "tags": [
+            "human"
+          ],
+          "emoji": "🧔"
+        },
+        {
+          "id": "hazel",
+          "kind": "witch",
+          "name": "Hazel",
+          "weightKg": 55,
+          "canRow": true,
+          "tags": [
+            "witch"
+          ],
+          "emoji": "🧙‍♀️"
+        },
+        {
+          "id": "morwen",
+          "kind": "witch",
+          "name": "Morwen",
+          "weightKg": 55,
+          "canRow": true,
+          "tags": [
+            "witch"
+          ],
+          "emoji": "🧙‍♀️"
+        }
+      ],
+      "boats": [
+        {
+          "id": "boat",
+          "seats": 2,
+          "requiresRower": true,
+          "location": "left"
+        }
+      ],
+      "constraints": [
+        {
+          "message": "When witches outnumber the villagers, poof: frogs!",
+          "effect": "frog",
+          "type": "outnumber",
+          "victims": {
+            "tags": [
+              "human"
+            ]
+          },
+          "aggressors": {
+            "tags": [
+              "witch"
+            ]
+          }
+        }
+      ],
+      "par": 5,
+      "flags": [
+        "tutorial",
+        "new-mechanic"
+      ],
+      "ruleCard": "outnumber",
+      "coach": [
+        "Keep the witches from outnumbering the villagers.",
+        "Count both banks after every trip.",
+        "Nearly there. Count again before you row!"
+      ]
+    },
+    {
+      "$schema": "../../schema/level.schema.json",
+      "id": "w3-02",
+      "world": 3,
+      "index": 2,
+      "title": "Sleepy Villagers",
+      "intro": "Only Ada is awake enough to row. The witches are happy to help… a little too happy.",
+      "entities": [
+        {
+          "id": "ada",
+          "kind": "villager",
+          "name": "Ada",
+          "weightKg": 60,
+          "canRow": true,
+          "tags": [
+            "human"
+          ],
+          "emoji": "👩‍🦰"
+        },
+        {
+          "id": "bram",
+          "kind": "villager",
+          "name": "Bram",
+          "weightKg": 60,
+          "canRow": false,
+          "tags": [
+            "human"
+          ],
+          "emoji": "🧔"
+        },
+        {
+          "id": "cleo",
+          "kind": "villager",
+          "name": "Cleo",
+          "weightKg": 60,
+          "canRow": false,
+          "tags": [
+            "human"
+          ],
+          "emoji": "👩"
+        },
+        {
+          "id": "hazel",
+          "kind": "witch",
+          "name": "Hazel",
+          "weightKg": 55,
+          "canRow": true,
+          "tags": [
+            "witch"
+          ],
+          "emoji": "🧙‍♀️"
+        },
+        {
+          "id": "morwen",
+          "kind": "witch",
+          "name": "Morwen",
+          "weightKg": 55,
+          "canRow": true,
+          "tags": [
+            "witch"
+          ],
+          "emoji": "🧙‍♀️"
+        }
+      ],
+      "boats": [
+        {
+          "id": "boat",
+          "seats": 2,
+          "requiresRower": true,
+          "location": "left"
+        }
+      ],
+      "constraints": [
+        {
+          "message": "When witches outnumber the villagers, poof: frogs!",
+          "effect": "frog",
+          "type": "outnumber",
+          "victims": {
+            "tags": [
+              "human"
+            ]
+          },
+          "aggressors": {
+            "tags": [
+              "witch"
+            ]
+          }
+        }
+      ],
+      "par": 7
+    },
+    {
+      "$schema": "../../schema/level.schema.json",
+      "id": "w3-03",
+      "world": 3,
+      "index": 3,
+      "title": "Three's a Crowd",
+      "intro": "Three villagers and two witches. More rowers, more choices.",
+      "entities": [
+        {
+          "id": "ada",
+          "kind": "villager",
+          "name": "Ada",
+          "weightKg": 60,
+          "canRow": true,
+          "tags": [
+            "human"
+          ],
+          "emoji": "👩‍🦰"
+        },
+        {
+          "id": "bram",
+          "kind": "villager",
+          "name": "Bram",
+          "weightKg": 60,
+          "canRow": true,
+          "tags": [
+            "human"
+          ],
+          "emoji": "🧔"
+        },
+        {
+          "id": "cleo",
+          "kind": "villager",
+          "name": "Cleo",
+          "weightKg": 60,
+          "canRow": true,
+          "tags": [
+            "human"
+          ],
+          "emoji": "👩"
+        },
+        {
+          "id": "hazel",
+          "kind": "witch",
+          "name": "Hazel",
+          "weightKg": 55,
+          "canRow": true,
+          "tags": [
+            "witch"
+          ],
+          "emoji": "🧙‍♀️"
+        },
+        {
+          "id": "morwen",
+          "kind": "witch",
+          "name": "Morwen",
+          "weightKg": 55,
+          "canRow": true,
+          "tags": [
+            "witch"
+          ],
+          "emoji": "🧙‍♀️"
+        }
+      ],
+      "boats": [
+        {
+          "id": "boat",
+          "seats": 2,
+          "requiresRower": true,
+          "location": "left"
+        }
+      ],
+      "constraints": [
+        {
+          "message": "When witches outnumber the villagers, poof: frogs!",
+          "effect": "frog",
+          "type": "outnumber",
+          "victims": {
+            "tags": [
+              "human"
+            ]
+          },
+          "aggressors": {
+            "tags": [
+              "witch"
+            ]
+          }
+        }
+      ],
+      "par": 7
+    },
+    {
+      "$schema": "../../schema/level.schema.json",
+      "id": "w3-04",
+      "world": 3,
+      "index": 4,
+      "title": "Four Lanterns",
+      "intro": "Four villagers, three witches and a boat for two.",
+      "entities": [
+        {
+          "id": "ada",
+          "kind": "villager",
+          "name": "Ada",
+          "weightKg": 60,
+          "canRow": true,
+          "tags": [
+            "human"
+          ],
+          "emoji": "👩‍🦰"
+        },
+        {
+          "id": "bram",
+          "kind": "villager",
+          "name": "Bram",
+          "weightKg": 60,
+          "canRow": true,
+          "tags": [
+            "human"
+          ],
+          "emoji": "🧔"
+        },
+        {
+          "id": "cleo",
+          "kind": "villager",
+          "name": "Cleo",
+          "weightKg": 60,
+          "canRow": true,
+          "tags": [
+            "human"
+          ],
+          "emoji": "👩"
+        },
+        {
+          "id": "dov",
+          "kind": "villager",
+          "name": "Dov",
+          "weightKg": 60,
+          "canRow": true,
+          "tags": [
+            "human"
+          ],
+          "emoji": "👨‍🦱"
+        },
+        {
+          "id": "hazel",
+          "kind": "witch",
+          "name": "Hazel",
+          "weightKg": 55,
+          "canRow": true,
+          "tags": [
+            "witch"
+          ],
+          "emoji": "🧙‍♀️"
+        },
+        {
+          "id": "morwen",
+          "kind": "witch",
+          "name": "Morwen",
+          "weightKg": 55,
+          "canRow": true,
+          "tags": [
+            "witch"
+          ],
+          "emoji": "🧙‍♀️"
+        },
+        {
+          "id": "nettle",
+          "kind": "witch",
+          "name": "Nettle",
+          "weightKg": 55,
+          "canRow": true,
+          "tags": [
+            "witch"
+          ],
+          "emoji": "🧙‍♀️"
+        }
+      ],
+      "boats": [
+        {
+          "id": "boat",
+          "seats": 2,
+          "requiresRower": true,
+          "location": "left"
+        }
+      ],
+      "constraints": [
+        {
+          "message": "When witches outnumber the villagers, poof: frogs!",
+          "effect": "frog",
+          "type": "outnumber",
+          "victims": {
+            "tags": [
+              "human"
+            ]
+          },
+          "aggressors": {
+            "tags": [
+              "witch"
+            ]
+          }
+        }
+      ],
+      "par": 11
+    },
+    {
+      "$schema": "../../schema/level.schema.json",
+      "id": "w3-05",
+      "world": 3,
+      "index": 5,
+      "title": "The Ferryman's Riddle",
+      "intro": "The famous one: three villagers, three witches, a boat for two.",
+      "entities": [
+        {
+          "id": "ada",
+          "kind": "villager",
+          "name": "Ada",
+          "weightKg": 60,
+          "canRow": true,
+          "tags": [
+            "human"
+          ],
+          "emoji": "👩‍🦰"
+        },
+        {
+          "id": "bram",
+          "kind": "villager",
+          "name": "Bram",
+          "weightKg": 60,
+          "canRow": true,
+          "tags": [
+            "human"
+          ],
+          "emoji": "🧔"
+        },
+        {
+          "id": "cleo",
+          "kind": "villager",
+          "name": "Cleo",
+          "weightKg": 60,
+          "canRow": true,
+          "tags": [
+            "human"
+          ],
+          "emoji": "👩"
+        },
+        {
+          "id": "hazel",
+          "kind": "witch",
+          "name": "Hazel",
+          "weightKg": 55,
+          "canRow": true,
+          "tags": [
+            "witch"
+          ],
+          "emoji": "🧙‍♀️"
+        },
+        {
+          "id": "morwen",
+          "kind": "witch",
+          "name": "Morwen",
+          "weightKg": 55,
+          "canRow": true,
+          "tags": [
+            "witch"
+          ],
+          "emoji": "🧙‍♀️"
+        },
+        {
+          "id": "nettle",
+          "kind": "witch",
+          "name": "Nettle",
+          "weightKg": 55,
+          "canRow": true,
+          "tags": [
+            "witch"
+          ],
+          "emoji": "🧙‍♀️"
+        }
+      ],
+      "boats": [
+        {
+          "id": "boat",
+          "seats": 2,
+          "requiresRower": true,
+          "location": "left"
+        }
+      ],
+      "constraints": [
+        {
+          "message": "When witches outnumber the villagers, poof: frogs!",
+          "effect": "frog",
+          "type": "outnumber",
+          "victims": {
+            "tags": [
+              "human"
+            ]
+          },
+          "aggressors": {
+            "tags": [
+              "witch"
+            ]
+          }
+        }
+      ],
+      "par": 11
+    },
+    {
+      "$schema": "../../schema/level.schema.json",
+      "id": "w3-06",
+      "world": 3,
+      "index": 6,
+      "title": "The Big Broom",
+      "intro": "A roomy punt for three. Only Hazel knows how to steer it.",
+      "entities": [
+        {
+          "id": "ada",
+          "kind": "villager",
+          "name": "Ada",
+          "weightKg": 60,
+          "canRow": true,
+          "tags": [
+            "human"
+          ],
+          "emoji": "👩‍🦰"
+        },
+        {
+          "id": "bram",
+          "kind": "villager",
+          "name": "Bram",
+          "weightKg": 60,
+          "canRow": true,
+          "tags": [
+            "human"
+          ],
+          "emoji": "🧔"
+        },
+        {
+          "id": "cleo",
+          "kind": "villager",
+          "name": "Cleo",
+          "weightKg": 60,
+          "canRow": true,
+          "tags": [
+            "human"
+          ],
+          "emoji": "👩"
+        },
+        {
+          "id": "dov",
+          "kind": "villager",
+          "name": "Dov",
+          "weightKg": 60,
+          "canRow": true,
+          "tags": [
+            "human"
+          ],
+          "emoji": "👨‍🦱"
+        },
+        {
+          "id": "hazel",
+          "kind": "witch",
+          "name": "Hazel",
+          "weightKg": 55,
+          "canRow": true,
+          "tags": [
+            "witch"
+          ],
+          "emoji": "🧙‍♀️"
+        },
+        {
+          "id": "morwen",
+          "kind": "witch",
+          "name": "Morwen",
+          "weightKg": 55,
+          "canRow": false,
+          "tags": [
+            "witch"
+          ],
+          "emoji": "🧙‍♀️"
+        },
+        {
+          "id": "nettle",
+          "kind": "witch",
+          "name": "Nettle",
+          "weightKg": 55,
+          "canRow": false,
+          "tags": [
+            "witch"
+          ],
+          "emoji": "🧙‍♀️"
+        }
+      ],
+      "boats": [
+        {
+          "id": "boat",
+          "seats": 3,
+          "requiresRower": true,
+          "location": "left",
+          "skin": "wide"
+        }
+      ],
+      "constraints": [
+        {
+          "message": "When witches outnumber the villagers, poof: frogs!",
+          "effect": "frog",
+          "type": "outnumber",
+          "victims": {
+            "tags": [
+              "human"
+            ]
+          },
+          "aggressors": {
+            "tags": [
+              "witch"
+            ]
+          }
+        }
+      ],
+      "par": 5,
+      "flags": [
+        "breather"
+      ]
+    },
+    {
+      "$schema": "../../schema/level.schema.json",
+      "id": "w3-07",
+      "world": 3,
+      "index": 7,
+      "title": "Bigger Boat, Bigger Coven",
+      "intro": "Four of each and three seats.",
+      "entities": [
+        {
+          "id": "ada",
+          "kind": "villager",
+          "name": "Ada",
+          "weightKg": 60,
+          "canRow": true,
+          "tags": [
+            "human"
+          ],
+          "emoji": "👩‍🦰"
+        },
+        {
+          "id": "bram",
+          "kind": "villager",
+          "name": "Bram",
+          "weightKg": 60,
+          "canRow": true,
+          "tags": [
+            "human"
+          ],
+          "emoji": "🧔"
+        },
+        {
+          "id": "cleo",
+          "kind": "villager",
+          "name": "Cleo",
+          "weightKg": 60,
+          "canRow": true,
+          "tags": [
+            "human"
+          ],
+          "emoji": "👩"
+        },
+        {
+          "id": "dov",
+          "kind": "villager",
+          "name": "Dov",
+          "weightKg": 60,
+          "canRow": true,
+          "tags": [
+            "human"
+          ],
+          "emoji": "👨‍🦱"
+        },
+        {
+          "id": "hazel",
+          "kind": "witch",
+          "name": "Hazel",
+          "weightKg": 55,
+          "canRow": true,
+          "tags": [
+            "witch"
+          ],
+          "emoji": "🧙‍♀️"
+        },
+        {
+          "id": "morwen",
+          "kind": "witch",
+          "name": "Morwen",
+          "weightKg": 55,
+          "canRow": true,
+          "tags": [
+            "witch"
+          ],
+          "emoji": "🧙‍♀️"
+        },
+        {
+          "id": "nettle",
+          "kind": "witch",
+          "name": "Nettle",
+          "weightKg": 55,
+          "canRow": true,
+          "tags": [
+            "witch"
+          ],
+          "emoji": "🧙‍♀️"
+        },
+        {
+          "id": "thistle",
+          "kind": "witch",
+          "name": "Thistle",
+          "weightKg": 55,
+          "canRow": true,
+          "tags": [
+            "witch"
+          ],
+          "emoji": "🧙‍♀️"
+        }
+      ],
+      "boats": [
+        {
+          "id": "boat",
+          "seats": 3,
+          "requiresRower": true,
+          "location": "left",
+          "skin": "wide"
+        }
+      ],
+      "constraints": [
+        {
+          "message": "When witches outnumber the villagers, poof: frogs!",
+          "effect": "frog",
+          "type": "outnumber",
+          "victims": {
+            "tags": [
+              "human"
+            ]
+          },
+          "aggressors": {
+            "tags": [
+              "witch"
+            ]
+          }
+        }
+      ],
+      "par": 9
+    },
+    {
+      "$schema": "../../schema/level.schema.json",
+      "id": "w3-08",
+      "world": 3,
+      "index": 8,
+      "title": "Coven of Five",
+      "intro": "Five villagers, five witches. Only Hazel and Morwen can row.",
+      "entities": [
+        {
+          "id": "ada",
+          "kind": "villager",
+          "name": "Ada",
+          "weightKg": 60,
+          "canRow": true,
+          "tags": [
+            "human"
+          ],
+          "emoji": "👩‍🦰"
+        },
+        {
+          "id": "bram",
+          "kind": "villager",
+          "name": "Bram",
+          "weightKg": 60,
+          "canRow": true,
+          "tags": [
+            "human"
+          ],
+          "emoji": "🧔"
+        },
+        {
+          "id": "cleo",
+          "kind": "villager",
+          "name": "Cleo",
+          "weightKg": 60,
+          "canRow": true,
+          "tags": [
+            "human"
+          ],
+          "emoji": "👩"
+        },
+        {
+          "id": "dov",
+          "kind": "villager",
+          "name": "Dov",
+          "weightKg": 60,
+          "canRow": true,
+          "tags": [
+            "human"
+          ],
+          "emoji": "👨‍🦱"
+        },
+        {
+          "id": "esme",
+          "kind": "villager",
+          "name": "Esme",
+          "weightKg": 60,
+          "canRow": true,
+          "tags": [
+            "human"
+          ],
+          "emoji": "👵"
+        },
+        {
+          "id": "hazel",
+          "kind": "witch",
+          "name": "Hazel",
+          "weightKg": 55,
+          "canRow": true,
+          "tags": [
+            "witch"
+          ],
+          "emoji": "🧙‍♀️"
+        },
+        {
+          "id": "morwen",
+          "kind": "witch",
+          "name": "Morwen",
+          "weightKg": 55,
+          "canRow": true,
+          "tags": [
+            "witch"
+          ],
+          "emoji": "🧙‍♀️"
+        },
+        {
+          "id": "nettle",
+          "kind": "witch",
+          "name": "Nettle",
+          "weightKg": 55,
+          "canRow": false,
+          "tags": [
+            "witch"
+          ],
+          "emoji": "🧙‍♀️"
+        },
+        {
+          "id": "thistle",
+          "kind": "witch",
+          "name": "Thistle",
+          "weightKg": 55,
+          "canRow": false,
+          "tags": [
+            "witch"
+          ],
+          "emoji": "🧙‍♀️"
+        },
+        {
+          "id": "bramble",
+          "kind": "witch",
+          "name": "Bramble",
+          "weightKg": 55,
+          "canRow": false,
+          "tags": [
+            "witch"
+          ],
+          "emoji": "🧙‍♀️"
+        }
+      ],
+      "boats": [
+        {
+          "id": "boat",
+          "seats": 3,
+          "requiresRower": true,
+          "location": "left",
+          "skin": "wide"
+        }
+      ],
+      "constraints": [
+        {
+          "message": "When witches outnumber the villagers, poof: frogs!",
+          "effect": "frog",
+          "type": "outnumber",
+          "victims": {
+            "tags": [
+              "human"
+            ]
+          },
+          "aggressors": {
+            "tags": [
+              "witch"
+            ]
+          }
+        }
+      ],
+      "par": 11
+    },
+    {
+      "$schema": "../../schema/level.schema.json",
+      "id": "w3-09",
+      "world": 3,
+      "index": 9,
+      "title": "One Broom Between Them",
+      "intro": "Only Hazel rows among the witches. Plan her trips carefully.",
+      "entities": [
+        {
+          "id": "ada",
+          "kind": "villager",
+          "name": "Ada",
+          "weightKg": 60,
+          "canRow": true,
+          "tags": [
+            "human"
+          ],
+          "emoji": "👩‍🦰"
+        },
+        {
+          "id": "bram",
+          "kind": "villager",
+          "name": "Bram",
+          "weightKg": 60,
+          "canRow": true,
+          "tags": [
+            "human"
+          ],
+          "emoji": "🧔"
+        },
+        {
+          "id": "cleo",
+          "kind": "villager",
+          "name": "Cleo",
+          "weightKg": 60,
+          "canRow": true,
+          "tags": [
+            "human"
+          ],
+          "emoji": "👩"
+        },
+        {
+          "id": "hazel",
+          "kind": "witch",
+          "name": "Hazel",
+          "weightKg": 55,
+          "canRow": true,
+          "tags": [
+            "witch"
+          ],
+          "emoji": "🧙‍♀️"
+        },
+        {
+          "id": "morwen",
+          "kind": "witch",
+          "name": "Morwen",
+          "weightKg": 55,
+          "canRow": false,
+          "tags": [
+            "witch"
+          ],
+          "emoji": "🧙‍♀️"
+        },
+        {
+          "id": "nettle",
+          "kind": "witch",
+          "name": "Nettle",
+          "weightKg": 55,
+          "canRow": false,
+          "tags": [
+            "witch"
+          ],
+          "emoji": "🧙‍♀️"
+        }
+      ],
+      "boats": [
+        {
+          "id": "boat",
+          "seats": 2,
+          "requiresRower": true,
+          "location": "left"
+        }
+      ],
+      "constraints": [
+        {
+          "message": "When witches outnumber the villagers, poof: frogs!",
+          "effect": "frog",
+          "type": "outnumber",
+          "victims": {
+            "tags": [
+              "human"
+            ]
+          },
+          "aggressors": {
+            "tags": [
+              "witch"
+            ]
+          }
+        }
+      ],
+      "par": 13
+    },
+    {
+      "$schema": "../../schema/level.schema.json",
+      "id": "w3-10",
+      "world": 3,
+      "index": 10,
+      "title": "Midnight Gathering",
+      "intro": "The whole coven is out tonight, and only Hazel will row.",
+      "entities": [
+        {
+          "id": "ada",
+          "kind": "villager",
+          "name": "Ada",
+          "weightKg": 60,
+          "canRow": true,
+          "tags": [
+            "human"
+          ],
+          "emoji": "👩‍🦰"
+        },
+        {
+          "id": "bram",
+          "kind": "villager",
+          "name": "Bram",
+          "weightKg": 60,
+          "canRow": true,
+          "tags": [
+            "human"
+          ],
+          "emoji": "🧔"
+        },
+        {
+          "id": "cleo",
+          "kind": "villager",
+          "name": "Cleo",
+          "weightKg": 60,
+          "canRow": true,
+          "tags": [
+            "human"
+          ],
+          "emoji": "👩"
+        },
+        {
+          "id": "dov",
+          "kind": "villager",
+          "name": "Dov",
+          "weightKg": 60,
+          "canRow": true,
+          "tags": [
+            "human"
+          ],
+          "emoji": "👨‍🦱"
+        },
+        {
+          "id": "esme",
+          "kind": "villager",
+          "name": "Esme",
+          "weightKg": 60,
+          "canRow": true,
+          "tags": [
+            "human"
+          ],
+          "emoji": "👵"
+        },
+        {
+          "id": "hazel",
+          "kind": "witch",
+          "name": "Hazel",
+          "weightKg": 55,
+          "canRow": true,
+          "tags": [
+            "witch"
+          ],
+          "emoji": "🧙‍♀️"
+        },
+        {
+          "id": "morwen",
+          "kind": "witch",
+          "name": "Morwen",
+          "weightKg": 55,
+          "canRow": false,
+          "tags": [
+            "witch"
+          ],
+          "emoji": "🧙‍♀️"
+        },
+        {
+          "id": "nettle",
+          "kind": "witch",
+          "name": "Nettle",
+          "weightKg": 55,
+          "canRow": false,
+          "tags": [
+            "witch"
+          ],
+          "emoji": "🧙‍♀️"
+        },
+        {
+          "id": "thistle",
+          "kind": "witch",
+          "name": "Thistle",
+          "weightKg": 55,
+          "canRow": false,
+          "tags": [
+            "witch"
+          ],
+          "emoji": "🧙‍♀️"
+        },
+        {
+          "id": "bramble",
+          "kind": "witch",
+          "name": "Bramble",
+          "weightKg": 55,
+          "canRow": false,
+          "tags": [
+            "witch"
+          ],
+          "emoji": "🧙‍♀️"
+        }
+      ],
+      "boats": [
+        {
+          "id": "boat",
+          "seats": 3,
+          "requiresRower": true,
+          "location": "left",
+          "skin": "witch"
+        }
+      ],
+      "constraints": [
+        {
+          "message": "When witches outnumber the villagers, poof: frogs!",
+          "effect": "frog",
+          "type": "outnumber",
+          "victims": {
+            "tags": [
+              "human"
+            ]
+          },
+          "aggressors": {
+            "tags": [
+              "witch"
+            ]
+          }
+        }
+      ],
+      "par": 13,
+      "flags": [
+        "boss"
+      ]
+    },
+    {
+      "$schema": "../../schema/level.schema.json",
+      "id": "w4-01",
+      "world": 4,
+      "index": 1,
+      "title": "Two Royal Couples",
+      "intro": "A lady never stays with another lord unless her own partner is there.",
+      "entities": [
+        {
+          "id": "king",
+          "kind": "king",
+          "name": "King Aldric",
+          "weightKg": 85,
+          "canRow": true,
+          "tags": [
+            "royal"
+          ],
+          "emoji": "🤴"
+        },
+        {
+          "id": "queen",
+          "kind": "queen",
+          "name": "Queen Bea",
+          "weightKg": 60,
+          "canRow": true,
+          "tags": [
+            "royal"
+          ],
+          "emoji": "👸"
+        },
+        {
+          "id": "prince",
+          "kind": "prince",
+          "name": "Prince Cai",
+          "weightKg": 70,
+          "canRow": true,
+          "tags": [
+            "royal"
+          ],
+          "emoji": "🤴"
+        },
+        {
+          "id": "princess",
+          "kind": "princess",
+          "name": "Princess Dara",
+          "weightKg": 50,
+          "canRow": true,
+          "tags": [
+            "royal"
+          ],
+          "emoji": "👸"
+        }
+      ],
+      "boats": [
+        {
+          "id": "boat",
+          "seats": 2,
+          "requiresRower": true,
+          "location": "left"
+        }
+      ],
+      "constraints": [
+        {
+          "message": "No lady stays with another lord unless her own partner is there. Cue the royal sulk!",
+          "effect": "sulk",
+          "type": "jealousCouples",
+          "couples": [
+            {
+              "a": "king",
+              "b": "queen"
+            },
+            {
+              "a": "prince",
+              "b": "princess"
+            }
+          ]
+        }
+      ],
+      "par": 5,
+      "flags": [
+        "tutorial",
+        "new-mechanic"
+      ],
+      "ruleCard": "couples",
+      "coach": [
+        "Watch who is left with whom.",
+        "A lady may be with another lord only if her partner is there too.",
+        "Bring the couples together on the far bank."
+      ]
+    },
+    {
+      "$schema": "../../schema/level.schema.json",
+      "id": "w4-02",
+      "world": 4,
+      "index": 2,
+      "title": "The Royal Barge",
+      "intro": "Three couples and a barge for three.",
+      "entities": [
+        {
+          "id": "king",
+          "kind": "king",
+          "name": "King Aldric",
+          "weightKg": 85,
+          "canRow": true,
+          "tags": [
+            "royal"
+          ],
+          "emoji": "🤴"
+        },
+        {
+          "id": "queen",
+          "kind": "queen",
+          "name": "Queen Bea",
+          "weightKg": 60,
+          "canRow": true,
+          "tags": [
+            "royal"
+          ],
+          "emoji": "👸"
+        },
+        {
+          "id": "prince",
+          "kind": "prince",
+          "name": "Prince Cai",
+          "weightKg": 70,
+          "canRow": true,
+          "tags": [
+            "royal"
+          ],
+          "emoji": "🤴"
+        },
+        {
+          "id": "princess",
+          "kind": "princess",
+          "name": "Princess Dara",
+          "weightKg": 50,
+          "canRow": true,
+          "tags": [
+            "royal"
+          ],
+          "emoji": "👸"
+        },
+        {
+          "id": "knight",
+          "kind": "knight",
+          "name": "Sir Edwin",
+          "weightKg": 90,
+          "canRow": true,
+          "tags": [
+            "royal"
+          ],
+          "emoji": "🛡️"
+        },
+        {
+          "id": "lady",
+          "kind": "lady",
+          "name": "Lady Fae",
+          "weightKg": 55,
+          "canRow": true,
+          "tags": [
+            "royal"
+          ],
+          "emoji": "💃"
+        }
+      ],
+      "boats": [
+        {
+          "id": "boat",
+          "seats": 3,
+          "requiresRower": true,
+          "location": "left",
+          "skin": "royal"
+        }
+      ],
+      "constraints": [
+        {
+          "message": "No lady stays with another lord unless her own partner is there. Cue the royal sulk!",
+          "effect": "sulk",
+          "type": "jealousCouples",
+          "couples": [
+            {
+              "a": "king",
+              "b": "queen"
+            },
+            {
+              "a": "prince",
+              "b": "princess"
+            },
+            {
+              "a": "knight",
+              "b": "lady"
+            }
+          ]
+        }
+      ],
+      "par": 5
+    },
+    {
+      "$schema": "../../schema/level.schema.json",
+      "id": "w4-03",
+      "world": 4,
+      "index": 3,
+      "title": "Jolly Joins In",
+      "intro": "Jolly the jester has no partner to worry about and rows happily.",
+      "entities": [
+        {
+          "id": "king",
+          "kind": "king",
+          "name": "King Aldric",
+          "weightKg": 85,
+          "canRow": true,
+          "tags": [
+            "royal"
+          ],
+          "emoji": "🤴"
+        },
+        {
+          "id": "queen",
+          "kind": "queen",
+          "name": "Queen Bea",
+          "weightKg": 60,
+          "canRow": true,
+          "tags": [
+            "royal"
+          ],
+          "emoji": "👸"
+        },
+        {
+          "id": "prince",
+          "kind": "prince",
+          "name": "Prince Cai",
+          "weightKg": 70,
+          "canRow": true,
+          "tags": [
+            "royal"
+          ],
+          "emoji": "🤴"
+        },
+        {
+          "id": "princess",
+          "kind": "princess",
+          "name": "Princess Dara",
+          "weightKg": 50,
+          "canRow": true,
+          "tags": [
+            "royal"
+          ],
+          "emoji": "👸"
+        },
+        {
+          "id": "jester",
+          "kind": "jester",
+          "name": "Jolly",
+          "weightKg": 50,
+          "canRow": true,
+          "tags": [],
+          "emoji": "🃏"
+        }
+      ],
+      "boats": [
+        {
+          "id": "boat",
+          "seats": 2,
+          "requiresRower": true,
+          "location": "left"
+        }
+      ],
+      "constraints": [
+        {
+          "message": "No lady stays with another lord unless her own partner is there. Cue the royal sulk!",
+          "effect": "sulk",
+          "type": "jealousCouples",
+          "couples": [
+            {
+              "a": "king",
+              "b": "queen"
+            },
+            {
+              "a": "prince",
+              "b": "princess"
+            }
+          ]
+        }
+      ],
+      "par": 7
+    },
+    {
+      "$schema": "../../schema/level.schema.json",
+      "id": "w4-04",
+      "world": 4,
+      "index": 4,
+      "title": "A Jester at Court",
+      "intro": "Three couples and Jolly, with a boat for two.",
+      "entities": [
+        {
+          "id": "king",
+          "kind": "king",
+          "name": "King Aldric",
+          "weightKg": 85,
+          "canRow": true,
+          "tags": [
+            "royal"
+          ],
+          "emoji": "🤴"
+        },
+        {
+          "id": "queen",
+          "kind": "queen",
+          "name": "Queen Bea",
+          "weightKg": 60,
+          "canRow": true,
+          "tags": [
+            "royal"
+          ],
+          "emoji": "👸"
+        },
+        {
+          "id": "prince",
+          "kind": "prince",
+          "name": "Prince Cai",
+          "weightKg": 70,
+          "canRow": true,
+          "tags": [
+            "royal"
+          ],
+          "emoji": "🤴"
+        },
+        {
+          "id": "princess",
+          "kind": "princess",
+          "name": "Princess Dara",
+          "weightKg": 50,
+          "canRow": true,
+          "tags": [
+            "royal"
+          ],
+          "emoji": "👸"
+        },
+        {
+          "id": "knight",
+          "kind": "knight",
+          "name": "Sir Edwin",
+          "weightKg": 90,
+          "canRow": true,
+          "tags": [
+            "royal"
+          ],
+          "emoji": "🛡️"
+        },
+        {
+          "id": "lady",
+          "kind": "lady",
+          "name": "Lady Fae",
+          "weightKg": 55,
+          "canRow": true,
+          "tags": [
+            "royal"
+          ],
+          "emoji": "💃"
+        },
+        {
+          "id": "jester",
+          "kind": "jester",
+          "name": "Jolly",
+          "weightKg": 50,
+          "canRow": true,
+          "tags": [],
+          "emoji": "🃏"
+        }
+      ],
+      "boats": [
+        {
+          "id": "boat",
+          "seats": 2,
+          "requiresRower": true,
+          "location": "left"
+        }
+      ],
+      "constraints": [
+        {
+          "message": "No lady stays with another lord unless her own partner is there. Cue the royal sulk!",
+          "effect": "sulk",
+          "type": "jealousCouples",
+          "couples": [
+            {
+              "a": "king",
+              "b": "queen"
+            },
+            {
+              "a": "prince",
+              "b": "princess"
+            },
+            {
+              "a": "knight",
+              "b": "lady"
+            }
+          ]
+        }
+      ],
+      "par": 11
+    },
+    {
+      "$schema": "../../schema/level.schema.json",
+      "id": "w4-05",
+      "world": 4,
+      "index": 5,
+      "title": "Four Couples, Three Seats",
+      "intro": "Four couples cross the moat in a boat for three.",
+      "entities": [
+        {
+          "id": "king",
+          "kind": "king",
+          "name": "King Aldric",
+          "weightKg": 85,
+          "canRow": true,
+          "tags": [
+            "royal"
+          ],
+          "emoji": "🤴"
+        },
+        {
+          "id": "queen",
+          "kind": "queen",
+          "name": "Queen Bea",
+          "weightKg": 60,
+          "canRow": true,
+          "tags": [
+            "royal"
+          ],
+          "emoji": "👸"
+        },
+        {
+          "id": "prince",
+          "kind": "prince",
+          "name": "Prince Cai",
+          "weightKg": 70,
+          "canRow": true,
+          "tags": [
+            "royal"
+          ],
+          "emoji": "🤴"
+        },
+        {
+          "id": "princess",
+          "kind": "princess",
+          "name": "Princess Dara",
+          "weightKg": 50,
+          "canRow": true,
+          "tags": [
+            "royal"
+          ],
+          "emoji": "👸"
+        },
+        {
+          "id": "knight",
+          "kind": "knight",
+          "name": "Sir Edwin",
+          "weightKg": 90,
+          "canRow": true,
+          "tags": [
+            "royal"
+          ],
+          "emoji": "🛡️"
+        },
+        {
+          "id": "lady",
+          "kind": "lady",
+          "name": "Lady Fae",
+          "weightKg": 55,
+          "canRow": true,
+          "tags": [
+            "royal"
+          ],
+          "emoji": "💃"
+        },
+        {
+          "id": "duke",
+          "kind": "duke",
+          "name": "Duke Gil",
+          "weightKg": 80,
+          "canRow": true,
+          "tags": [
+            "royal"
+          ],
+          "emoji": "🎩"
+        },
+        {
+          "id": "duchess",
+          "kind": "duchess",
+          "name": "Duchess Hana",
+          "weightKg": 60,
+          "canRow": true,
+          "tags": [
+            "royal"
+          ],
+          "emoji": "👒"
+        }
+      ],
+      "boats": [
+        {
+          "id": "boat",
+          "seats": 3,
+          "requiresRower": true,
+          "location": "left",
+          "skin": "royal"
+        }
+      ],
+      "constraints": [
+        {
+          "message": "No lady stays with another lord unless her own partner is there. Cue the royal sulk!",
+          "effect": "sulk",
+          "type": "jealousCouples",
+          "couples": [
+            {
+              "a": "king",
+              "b": "queen"
+            },
+            {
+              "a": "prince",
+              "b": "princess"
+            },
+            {
+              "a": "knight",
+              "b": "lady"
+            },
+            {
+              "a": "duke",
+              "b": "duchess"
+            }
+          ]
+        }
+      ],
+      "par": 9
+    },
+    {
+      "$schema": "../../schema/level.schema.json",
+      "id": "w4-06",
+      "world": 4,
+      "index": 6,
+      "title": "Wide Barge, Merry Jester",
+      "intro": "Three seats and a jester. Enjoy the music.",
+      "entities": [
+        {
+          "id": "king",
+          "kind": "king",
+          "name": "King Aldric",
+          "weightKg": 85,
+          "canRow": true,
+          "tags": [
+            "royal"
+          ],
+          "emoji": "🤴"
+        },
+        {
+          "id": "queen",
+          "kind": "queen",
+          "name": "Queen Bea",
+          "weightKg": 60,
+          "canRow": true,
+          "tags": [
+            "royal"
+          ],
+          "emoji": "👸"
+        },
+        {
+          "id": "prince",
+          "kind": "prince",
+          "name": "Prince Cai",
+          "weightKg": 70,
+          "canRow": true,
+          "tags": [
+            "royal"
+          ],
+          "emoji": "🤴"
+        },
+        {
+          "id": "princess",
+          "kind": "princess",
+          "name": "Princess Dara",
+          "weightKg": 50,
+          "canRow": true,
+          "tags": [
+            "royal"
+          ],
+          "emoji": "👸"
+        },
+        {
+          "id": "knight",
+          "kind": "knight",
+          "name": "Sir Edwin",
+          "weightKg": 90,
+          "canRow": true,
+          "tags": [
+            "royal"
+          ],
+          "emoji": "🛡️"
+        },
+        {
+          "id": "lady",
+          "kind": "lady",
+          "name": "Lady Fae",
+          "weightKg": 55,
+          "canRow": true,
+          "tags": [
+            "royal"
+          ],
+          "emoji": "💃"
+        },
+        {
+          "id": "jester",
+          "kind": "jester",
+          "name": "Jolly",
+          "weightKg": 50,
+          "canRow": true,
+          "tags": [],
+          "emoji": "🃏"
+        }
+      ],
+      "boats": [
+        {
+          "id": "boat",
+          "seats": 3,
+          "requiresRower": true,
+          "location": "left",
+          "skin": "royal"
+        }
+      ],
+      "constraints": [
+        {
+          "message": "No lady stays with another lord unless her own partner is there. Cue the royal sulk!",
+          "effect": "sulk",
+          "type": "jealousCouples",
+          "couples": [
+            {
+              "a": "king",
+              "b": "queen"
+            },
+            {
+              "a": "prince",
+              "b": "princess"
+            },
+            {
+              "a": "knight",
+              "b": "lady"
+            }
+          ]
+        }
+      ],
+      "par": 5,
+      "flags": [
+        "breather"
+      ]
+    },
+    {
+      "$schema": "../../schema/level.schema.json",
+      "id": "w4-07",
+      "world": 4,
+      "index": 7,
+      "title": "The Classic Court",
+      "intro": "The old riddle of the three jealous couples.",
+      "entities": [
+        {
+          "id": "king",
+          "kind": "king",
+          "name": "King Aldric",
+          "weightKg": 85,
+          "canRow": true,
+          "tags": [
+            "royal"
+          ],
+          "emoji": "🤴"
+        },
+        {
+          "id": "queen",
+          "kind": "queen",
+          "name": "Queen Bea",
+          "weightKg": 60,
+          "canRow": true,
+          "tags": [
+            "royal"
+          ],
+          "emoji": "👸"
+        },
+        {
+          "id": "prince",
+          "kind": "prince",
+          "name": "Prince Cai",
+          "weightKg": 70,
+          "canRow": true,
+          "tags": [
+            "royal"
+          ],
+          "emoji": "🤴"
+        },
+        {
+          "id": "princess",
+          "kind": "princess",
+          "name": "Princess Dara",
+          "weightKg": 50,
+          "canRow": true,
+          "tags": [
+            "royal"
+          ],
+          "emoji": "👸"
+        },
+        {
+          "id": "knight",
+          "kind": "knight",
+          "name": "Sir Edwin",
+          "weightKg": 90,
+          "canRow": true,
+          "tags": [
+            "royal"
+          ],
+          "emoji": "🛡️"
+        },
+        {
+          "id": "lady",
+          "kind": "lady",
+          "name": "Lady Fae",
+          "weightKg": 55,
+          "canRow": true,
+          "tags": [
+            "royal"
+          ],
+          "emoji": "💃"
+        }
+      ],
+      "boats": [
+        {
+          "id": "boat",
+          "seats": 2,
+          "requiresRower": true,
+          "location": "left"
+        }
+      ],
+      "constraints": [
+        {
+          "message": "No lady stays with another lord unless her own partner is there. Cue the royal sulk!",
+          "effect": "sulk",
+          "type": "jealousCouples",
+          "couples": [
+            {
+              "a": "king",
+              "b": "queen"
+            },
+            {
+              "a": "prince",
+              "b": "princess"
+            },
+            {
+              "a": "knight",
+              "b": "lady"
+            }
+          ]
+        }
+      ],
+      "par": 11
+    },
+    {
+      "$schema": "../../schema/level.schema.json",
+      "id": "w4-08",
+      "world": 4,
+      "index": 8,
+      "title": "Heavy Crowns",
+      "intro": "The barge holds only 160 kg, and crowns are heavy.",
+      "entities": [
+        {
+          "id": "king",
+          "kind": "king",
+          "name": "King Aldric",
+          "weightKg": 85,
+          "canRow": true,
+          "tags": [
+            "royal"
+          ],
+          "emoji": "🤴"
+        },
+        {
+          "id": "queen",
+          "kind": "queen",
+          "name": "Queen Bea",
+          "weightKg": 60,
+          "canRow": true,
+          "tags": [
+            "royal"
+          ],
+          "emoji": "👸"
+        },
+        {
+          "id": "prince",
+          "kind": "prince",
+          "name": "Prince Cai",
+          "weightKg": 70,
+          "canRow": true,
+          "tags": [
+            "royal"
+          ],
+          "emoji": "🤴"
+        },
+        {
+          "id": "princess",
+          "kind": "princess",
+          "name": "Princess Dara",
+          "weightKg": 50,
+          "canRow": true,
+          "tags": [
+            "royal"
+          ],
+          "emoji": "👸"
+        },
+        {
+          "id": "knight",
+          "kind": "knight",
+          "name": "Sir Edwin",
+          "weightKg": 90,
+          "canRow": true,
+          "tags": [
+            "royal"
+          ],
+          "emoji": "🛡️"
+        },
+        {
+          "id": "lady",
+          "kind": "lady",
+          "name": "Lady Fae",
+          "weightKg": 55,
+          "canRow": true,
+          "tags": [
+            "royal"
+          ],
+          "emoji": "💃"
+        }
+      ],
+      "boats": [
+        {
+          "id": "boat",
+          "seats": 3,
+          "maxWeightKg": 160,
+          "requiresRower": true,
+          "location": "left",
+          "skin": "royal"
+        }
+      ],
+      "constraints": [
+        {
+          "message": "No lady stays with another lord unless her own partner is there. Cue the royal sulk!",
+          "effect": "sulk",
+          "type": "jealousCouples",
+          "couples": [
+            {
+              "a": "king",
+              "b": "queen"
+            },
+            {
+              "a": "prince",
+              "b": "princess"
+            },
+            {
+              "a": "knight",
+              "b": "lady"
+            }
+          ]
+        }
+      ],
+      "par": 11
+    },
+    {
+      "$schema": "../../schema/level.schema.json",
+      "id": "w4-09",
+      "world": 4,
+      "index": 9,
+      "title": "The Grand Ball",
+      "intro": "Five couples are going to the ball.",
+      "entities": [
+        {
+          "id": "king",
+          "kind": "king",
+          "name": "King Aldric",
+          "weightKg": 85,
+          "canRow": true,
+          "tags": [
+            "royal"
+          ],
+          "emoji": "🤴"
+        },
+        {
+          "id": "queen",
+          "kind": "queen",
+          "name": "Queen Bea",
+          "weightKg": 60,
+          "canRow": true,
+          "tags": [
+            "royal"
+          ],
+          "emoji": "👸"
+        },
+        {
+          "id": "prince",
+          "kind": "prince",
+          "name": "Prince Cai",
+          "weightKg": 70,
+          "canRow": true,
+          "tags": [
+            "royal"
+          ],
+          "emoji": "🤴"
+        },
+        {
+          "id": "princess",
+          "kind": "princess",
+          "name": "Princess Dara",
+          "weightKg": 50,
+          "canRow": true,
+          "tags": [
+            "royal"
+          ],
+          "emoji": "👸"
+        },
+        {
+          "id": "knight",
+          "kind": "knight",
+          "name": "Sir Edwin",
+          "weightKg": 90,
+          "canRow": true,
+          "tags": [
+            "royal"
+          ],
+          "emoji": "🛡️"
+        },
+        {
+          "id": "lady",
+          "kind": "lady",
+          "name": "Lady Fae",
+          "weightKg": 55,
+          "canRow": true,
+          "tags": [
+            "royal"
+          ],
+          "emoji": "💃"
+        },
+        {
+          "id": "duke",
+          "kind": "duke",
+          "name": "Duke Gil",
+          "weightKg": 80,
+          "canRow": true,
+          "tags": [
+            "royal"
+          ],
+          "emoji": "🎩"
+        },
+        {
+          "id": "duchess",
+          "kind": "duchess",
+          "name": "Duchess Hana",
+          "weightKg": 60,
+          "canRow": true,
+          "tags": [
+            "royal"
+          ],
+          "emoji": "👒"
+        },
+        {
+          "id": "baron",
+          "kind": "baron",
+          "name": "Baron Ivo",
+          "weightKg": 75,
+          "canRow": true,
+          "tags": [
+            "royal"
+          ],
+          "emoji": "🧐"
+        },
+        {
+          "id": "baroness",
+          "kind": "baroness",
+          "name": "Baroness Juno",
+          "weightKg": 55,
+          "canRow": true,
+          "tags": [
+            "royal"
+          ],
+          "emoji": "💁‍♀️"
+        }
+      ],
+      "boats": [
+        {
+          "id": "boat",
+          "seats": 3,
+          "requiresRower": true,
+          "location": "left",
+          "skin": "royal"
+        }
+      ],
+      "constraints": [
+        {
+          "message": "No lady stays with another lord unless her own partner is there. Cue the royal sulk!",
+          "effect": "sulk",
+          "type": "jealousCouples",
+          "couples": [
+            {
+              "a": "king",
+              "b": "queen"
+            },
+            {
+              "a": "prince",
+              "b": "princess"
+            },
+            {
+              "a": "knight",
+              "b": "lady"
+            },
+            {
+              "a": "duke",
+              "b": "duchess"
+            },
+            {
+              "a": "baron",
+              "b": "baroness"
+            }
+          ]
+        }
+      ],
+      "par": 11
+    },
+    {
+      "$schema": "../../schema/level.schema.json",
+      "id": "w4-10",
+      "world": 4,
+      "index": 10,
+      "title": "The Moat Island",
+      "intro": "Four couples, a boat for two, and a little island in the moat to rest on.",
+      "locations": [
+        "left",
+        "isle1",
+        "right"
+      ],
+      "entities": [
+        {
+          "id": "king",
+          "kind": "king",
+          "name": "King Aldric",
+          "weightKg": 85,
+          "canRow": true,
+          "tags": [
+            "royal"
+          ],
+          "emoji": "🤴"
+        },
+        {
+          "id": "queen",
+          "kind": "queen",
+          "name": "Queen Bea",
+          "weightKg": 60,
+          "canRow": true,
+          "tags": [
+            "royal"
+          ],
+          "emoji": "👸"
+        },
+        {
+          "id": "prince",
+          "kind": "prince",
+          "name": "Prince Cai",
+          "weightKg": 70,
+          "canRow": true,
+          "tags": [
+            "royal"
+          ],
+          "emoji": "🤴"
+        },
+        {
+          "id": "princess",
+          "kind": "princess",
+          "name": "Princess Dara",
+          "weightKg": 50,
+          "canRow": true,
+          "tags": [
+            "royal"
+          ],
+          "emoji": "👸"
+        },
+        {
+          "id": "knight",
+          "kind": "knight",
+          "name": "Sir Edwin",
+          "weightKg": 90,
+          "canRow": true,
+          "tags": [
+            "royal"
+          ],
+          "emoji": "🛡️"
+        },
+        {
+          "id": "lady",
+          "kind": "lady",
+          "name": "Lady Fae",
+          "weightKg": 55,
+          "canRow": true,
+          "tags": [
+            "royal"
+          ],
+          "emoji": "💃"
+        },
+        {
+          "id": "duke",
+          "kind": "duke",
+          "name": "Duke Gil",
+          "weightKg": 80,
+          "canRow": true,
+          "tags": [
+            "royal"
+          ],
+          "emoji": "🎩"
+        },
+        {
+          "id": "duchess",
+          "kind": "duchess",
+          "name": "Duchess Hana",
+          "weightKg": 60,
+          "canRow": true,
+          "tags": [
+            "royal"
+          ],
+          "emoji": "👒"
+        }
+      ],
+      "boats": [
+        {
+          "id": "boat",
+          "seats": 2,
+          "requiresRower": true,
+          "location": "left",
+          "skin": "royal"
+        }
+      ],
+      "constraints": [
+        {
+          "message": "No lady stays with another lord unless her own partner is there. Cue the royal sulk!",
+          "effect": "sulk",
+          "type": "jealousCouples",
+          "couples": [
+            {
+              "a": "king",
+              "b": "queen"
+            },
+            {
+              "a": "prince",
+              "b": "princess"
+            },
+            {
+              "a": "knight",
+              "b": "lady"
+            },
+            {
+              "a": "duke",
+              "b": "duchess"
+            }
+          ]
+        }
+      ],
+      "par": 16,
+      "flags": [
+        "boss"
+      ],
+      "places": {
+        "isle1": {
+          "name": "Swan Island",
+          "emoji": "🦢"
+        }
+      }
+    },
+    {
+      "$schema": "../../schema/level.schema.json",
+      "id": "w5-01",
+      "world": 5,
+      "index": 1,
+      "title": "Officer Bly",
+      "intro": "Sly the thief must never be with Kofi unless Officer Bly is watching.",
+      "entities": [
+        {
+          "id": "police",
+          "kind": "police",
+          "name": "Officer Bly",
+          "weightKg": 80,
+          "canRow": true,
+          "tags": [
+            "adult"
+          ],
+          "emoji": "👮"
+        },
+        {
+          "id": "thief",
+          "kind": "thief",
+          "name": "Sly",
+          "weightKg": 70,
+          "canRow": false,
+          "tags": [],
+          "emoji": "🦹"
+        },
+        {
+          "id": "kofi",
+          "kind": "son",
+          "name": "Kofi",
+          "weightKg": 30,
+          "canRow": false,
+          "tags": [
+            "kid",
+            "son"
+          ],
+          "emoji": "👦"
+        }
+      ],
+      "boats": [
+        {
+          "id": "boat",
+          "seats": 2,
+          "requiresRower": true,
+          "location": "left",
+          "skin": "raft"
+        }
+      ],
+      "constraints": [
+        {
+          "message": "Sly the thief makes mischief unless Officer Bly keeps watch!",
+          "effect": "chase",
+          "type": "guardianRequired",
+          "subject": {
+            "ids": [
+              "thief"
+            ]
+          },
+          "others": {
+            "tags": [
+              "kid"
+            ]
+          },
+          "guardian": {
+            "ids": [
+              "police"
+            ]
+          }
+        }
+      ],
+      "par": 3,
+      "flags": [
+        "tutorial",
+        "new-mechanic"
+      ],
+      "ruleCard": "guardian",
+      "coach": [
+        "Some characters need a guardian nearby.",
+        "Officer Bly keeps Sly out of trouble.",
+        "Fetch the last one, and keep Sly with Officer Bly."
+      ]
+    },
+    {
+      "$schema": "../../schema/level.schema.json",
+      "id": "w5-02",
+      "world": 5,
+      "index": 2,
+      "title": "Mind the Kids",
+      "intro": "Papa needs Mama around the girls, and Mama needs Papa around the boys.",
+      "entities": [
+        {
+          "id": "papa",
+          "kind": "dad",
+          "name": "Papa Rui",
+          "weightKg": 80,
+          "canRow": true,
+          "tags": [
+            "adult"
+          ],
+          "emoji": "👨"
+        },
+        {
+          "id": "mama",
+          "kind": "mum",
+          "name": "Mama Lua",
+          "weightKg": 60,
+          "canRow": true,
+          "tags": [
+            "adult"
+          ],
+          "emoji": "👩"
+        },
+        {
+          "id": "kofi",
+          "kind": "son",
+          "name": "Kofi",
+          "weightKg": 30,
+          "canRow": false,
+          "tags": [
+            "kid",
+            "son"
+          ],
+          "emoji": "👦"
+        },
+        {
+          "id": "ama",
+          "kind": "girl",
+          "name": "Ama",
+          "weightKg": 30,
+          "canRow": false,
+          "tags": [
+            "kid",
+            "daughter"
+          ],
+          "emoji": "👧"
+        }
+      ],
+      "boats": [
+        {
+          "id": "boat",
+          "seats": 2,
+          "requiresRower": true,
+          "location": "left",
+          "skin": "raft"
+        }
+      ],
+      "constraints": [
+        {
+          "message": "Papa Rui can't stay with the girls unless Mama Lua is there.",
+          "effect": "scold",
+          "type": "guardianRequired",
+          "subject": {
+            "ids": [
+              "papa"
+            ]
+          },
+          "others": {
+            "tags": [
+              "daughter"
+            ]
+          },
+          "guardian": {
+            "ids": [
+              "mama"
+            ]
+          }
+        },
+        {
+          "message": "Mama Lua can't stay with the boys unless Papa Rui is there.",
+          "effect": "scold",
+          "type": "guardianRequired",
+          "subject": {
+            "ids": [
+              "mama"
+            ]
+          },
+          "others": {
+            "tags": [
+              "son"
+            ]
+          },
+          "guardian": {
+            "ids": [
+              "papa"
+            ]
+          }
+        }
+      ],
+      "par": 5
+    },
+    {
+      "$schema": "../../schema/level.schema.json",
+      "id": "w5-03",
+      "world": 5,
+      "index": 3,
+      "title": "Two to Watch",
+      "intro": "Officer Bly has two kids and Sly to get across.",
+      "entities": [
+        {
+          "id": "police",
+          "kind": "police",
+          "name": "Officer Bly",
+          "weightKg": 80,
+          "canRow": true,
+          "tags": [
+            "adult"
+          ],
+          "emoji": "👮"
+        },
+        {
+          "id": "thief",
+          "kind": "thief",
+          "name": "Sly",
+          "weightKg": 70,
+          "canRow": false,
+          "tags": [],
+          "emoji": "🦹"
+        },
+        {
+          "id": "kofi",
+          "kind": "son",
+          "name": "Kofi",
+          "weightKg": 30,
+          "canRow": false,
+          "tags": [
+            "kid",
+            "son"
+          ],
+          "emoji": "👦"
+        },
+        {
+          "id": "ama",
+          "kind": "girl",
+          "name": "Ama",
+          "weightKg": 30,
+          "canRow": false,
+          "tags": [
+            "kid",
+            "daughter"
+          ],
+          "emoji": "👧"
+        }
+      ],
+      "boats": [
+        {
+          "id": "boat",
+          "seats": 2,
+          "requiresRower": true,
+          "location": "left",
+          "skin": "raft"
+        }
+      ],
+      "constraints": [
+        {
+          "message": "Sly the thief makes mischief unless Officer Bly keeps watch!",
+          "effect": "chase",
+          "type": "guardianRequired",
+          "subject": {
+            "ids": [
+              "thief"
+            ]
+          },
+          "others": {
+            "tags": [
+              "kid"
+            ]
+          },
+          "guardian": {
+            "ids": [
+              "police"
+            ]
+          }
+        }
+      ],
+      "par": 7
+    },
+    {
+      "$schema": "../../schema/level.schema.json",
+      "id": "w5-04",
+      "world": 5,
+      "index": 4,
+      "title": "Family Outing",
+      "intro": "The family meets Officer Bly and Sly at the river.",
+      "entities": [
+        {
+          "id": "papa",
+          "kind": "dad",
+          "name": "Papa Rui",
+          "weightKg": 80,
+          "canRow": true,
+          "tags": [
+            "adult"
+          ],
+          "emoji": "👨"
+        },
+        {
+          "id": "mama",
+          "kind": "mum",
+          "name": "Mama Lua",
+          "weightKg": 60,
+          "canRow": true,
+          "tags": [
+            "adult"
+          ],
+          "emoji": "👩"
+        },
+        {
+          "id": "kofi",
+          "kind": "son",
+          "name": "Kofi",
+          "weightKg": 30,
+          "canRow": false,
+          "tags": [
+            "kid",
+            "son"
+          ],
+          "emoji": "👦"
+        },
+        {
+          "id": "ama",
+          "kind": "girl",
+          "name": "Ama",
+          "weightKg": 30,
+          "canRow": false,
+          "tags": [
+            "kid",
+            "daughter"
+          ],
+          "emoji": "👧"
+        },
+        {
+          "id": "police",
+          "kind": "police",
+          "name": "Officer Bly",
+          "weightKg": 80,
+          "canRow": true,
+          "tags": [
+            "adult"
+          ],
+          "emoji": "👮"
+        },
+        {
+          "id": "thief",
+          "kind": "thief",
+          "name": "Sly",
+          "weightKg": 70,
+          "canRow": false,
+          "tags": [],
+          "emoji": "🦹"
+        }
+      ],
+      "boats": [
+        {
+          "id": "boat",
+          "seats": 2,
+          "requiresRower": true,
+          "location": "left",
+          "skin": "raft"
+        }
+      ],
+      "constraints": [
+        {
+          "message": "Papa Rui can't stay with the girls unless Mama Lua is there.",
+          "effect": "scold",
+          "type": "guardianRequired",
+          "subject": {
+            "ids": [
+              "papa"
+            ]
+          },
+          "others": {
+            "tags": [
+              "daughter"
+            ]
+          },
+          "guardian": {
+            "ids": [
+              "mama"
+            ]
+          }
+        },
+        {
+          "message": "Mama Lua can't stay with the boys unless Papa Rui is there.",
+          "effect": "scold",
+          "type": "guardianRequired",
+          "subject": {
+            "ids": [
+              "mama"
+            ]
+          },
+          "others": {
+            "tags": [
+              "son"
+            ]
+          },
+          "guardian": {
+            "ids": [
+              "papa"
+            ]
+          }
+        },
+        {
+          "message": "Sly the thief makes mischief unless Officer Bly keeps watch!",
+          "effect": "chase",
+          "type": "guardianRequired",
+          "subject": {
+            "ids": [
+              "thief"
+            ]
+          },
+          "others": {
+            "ids": [
+              "papa",
+              "mama"
+            ],
+            "tags": [
+              "kid"
+            ]
+          },
+          "guardian": {
+            "ids": [
+              "police"
+            ]
+          }
+        }
+      ],
+      "par": 9
+    },
+    {
+      "$schema": "../../schema/level.schema.json",
+      "id": "w5-05",
+      "world": 5,
+      "index": 5,
+      "title": "Monkey Business",
+      "intro": "Mango the monkey loves bananas. A grown-up has to keep an eye on him.",
+      "entities": [
+        {
+          "id": "papa",
+          "kind": "dad",
+          "name": "Papa Rui",
+          "weightKg": 80,
+          "canRow": true,
+          "tags": [
+            "adult"
+          ],
+          "emoji": "👨"
+        },
+        {
+          "id": "mama",
+          "kind": "mum",
+          "name": "Mama Lua",
+          "weightKg": 60,
+          "canRow": true,
+          "tags": [
+            "adult"
+          ],
+          "emoji": "👩"
+        },
+        {
+          "id": "kofi",
+          "kind": "son",
+          "name": "Kofi",
+          "weightKg": 30,
+          "canRow": false,
+          "tags": [
+            "kid",
+            "son"
+          ],
+          "emoji": "👦"
+        },
+        {
+          "id": "ama",
+          "kind": "girl",
+          "name": "Ama",
+          "weightKg": 30,
+          "canRow": false,
+          "tags": [
+            "kid",
+            "daughter"
+          ],
+          "emoji": "👧"
+        },
+        {
+          "id": "police",
+          "kind": "police",
+          "name": "Officer Bly",
+          "weightKg": 80,
+          "canRow": true,
+          "tags": [
+            "adult"
+          ],
+          "emoji": "👮"
+        },
+        {
+          "id": "thief",
+          "kind": "thief",
+          "name": "Sly",
+          "weightKg": 70,
+          "canRow": false,
+          "tags": [],
+          "emoji": "🦹"
+        },
+        {
+          "id": "monkey",
+          "kind": "monkey",
+          "name": "Mango",
+          "weightKg": 15,
+          "canRow": false,
+          "tags": [],
+          "emoji": "🐒"
+        },
+        {
+          "id": "banana",
+          "kind": "banana",
+          "weightKg": 3,
+          "canRow": false,
+          "tags": [],
+          "emoji": "🍌"
+        }
+      ],
+      "boats": [
+        {
+          "id": "boat",
+          "seats": 2,
+          "requiresRower": true,
+          "location": "left",
+          "skin": "raft"
+        }
+      ],
+      "constraints": [
+        {
+          "message": "Papa Rui can't stay with the girls unless Mama Lua is there.",
+          "effect": "scold",
+          "type": "guardianRequired",
+          "subject": {
+            "ids": [
+              "papa"
+            ]
+          },
+          "others": {
+            "tags": [
+              "daughter"
+            ]
+          },
+          "guardian": {
+            "ids": [
+              "mama"
+            ]
+          }
+        },
+        {
+          "message": "Mama Lua can't stay with the boys unless Papa Rui is there.",
+          "effect": "scold",
+          "type": "guardianRequired",
+          "subject": {
+            "ids": [
+              "mama"
+            ]
+          },
+          "others": {
+            "tags": [
+              "son"
+            ]
+          },
+          "guardian": {
+            "ids": [
+              "papa"
+            ]
+          }
+        },
+        {
+          "message": "Sly the thief makes mischief unless Officer Bly keeps watch!",
+          "effect": "chase",
+          "type": "guardianRequired",
+          "subject": {
+            "ids": [
+              "thief"
+            ]
+          },
+          "others": {
+            "ids": [
+              "papa",
+              "mama"
+            ],
+            "tags": [
+              "kid"
+            ]
+          },
+          "guardian": {
+            "ids": [
+              "police"
+            ]
+          }
+        },
+        {
+          "message": "Mango gobbles up all the bananas.",
+          "effect": "munch",
+          "type": "unattendedPair",
+          "a": {
+            "ids": [
+              "monkey"
+            ]
+          },
+          "b": {
+            "ids": [
+              "banana"
+            ]
+          },
+          "guardian": {
+            "tags": [
+              "adult"
+            ]
+          }
+        }
+      ],
+      "par": 13
+    },
+    {
+      "$schema": "../../schema/level.schema.json",
+      "id": "w5-06",
+      "world": 5,
+      "index": 6,
+      "title": "The Big Raft",
+      "intro": "A raft for three, but it only carries 160 kg.",
+      "entities": [
+        {
+          "id": "papa",
+          "kind": "dad",
+          "name": "Papa Rui",
+          "weightKg": 80,
+          "canRow": true,
+          "tags": [
+            "adult"
+          ],
+          "emoji": "👨"
+        },
+        {
+          "id": "mama",
+          "kind": "mum",
+          "name": "Mama Lua",
+          "weightKg": 60,
+          "canRow": true,
+          "tags": [
+            "adult"
+          ],
+          "emoji": "👩"
+        },
+        {
+          "id": "kofi",
+          "kind": "son",
+          "name": "Kofi",
+          "weightKg": 30,
+          "canRow": false,
+          "tags": [
+            "kid",
+            "son"
+          ],
+          "emoji": "👦"
+        },
+        {
+          "id": "tito",
+          "kind": "son",
+          "name": "Tito",
+          "weightKg": 30,
+          "canRow": false,
+          "tags": [
+            "kid",
+            "son"
+          ],
+          "emoji": "👦"
+        },
+        {
+          "id": "ama",
+          "kind": "girl",
+          "name": "Ama",
+          "weightKg": 30,
+          "canRow": false,
+          "tags": [
+            "kid",
+            "daughter"
+          ],
+          "emoji": "👧"
+        },
+        {
+          "id": "zuri",
+          "kind": "girl",
+          "name": "Zuri",
+          "weightKg": 30,
+          "canRow": false,
+          "tags": [
+            "kid",
+            "daughter"
+          ],
+          "emoji": "👧"
+        },
+        {
+          "id": "police",
+          "kind": "police",
+          "name": "Officer Bly",
+          "weightKg": 80,
+          "canRow": true,
+          "tags": [
+            "adult"
+          ],
+          "emoji": "👮"
+        },
+        {
+          "id": "thief",
+          "kind": "thief",
+          "name": "Sly",
+          "weightKg": 70,
+          "canRow": false,
+          "tags": [],
+          "emoji": "🦹"
+        }
+      ],
+      "boats": [
+        {
+          "id": "boat",
+          "seats": 3,
+          "maxWeightKg": 160,
+          "requiresRower": true,
+          "location": "left",
+          "skin": "raft"
+        }
+      ],
+      "constraints": [
+        {
+          "message": "Papa Rui can't stay with the girls unless Mama Lua is there.",
+          "effect": "scold",
+          "type": "guardianRequired",
+          "subject": {
+            "ids": [
+              "papa"
+            ]
+          },
+          "others": {
+            "tags": [
+              "daughter"
+            ]
+          },
+          "guardian": {
+            "ids": [
+              "mama"
+            ]
+          }
+        },
+        {
+          "message": "Mama Lua can't stay with the boys unless Papa Rui is there.",
+          "effect": "scold",
+          "type": "guardianRequired",
+          "subject": {
+            "ids": [
+              "mama"
+            ]
+          },
+          "others": {
+            "tags": [
+              "son"
+            ]
+          },
+          "guardian": {
+            "ids": [
+              "papa"
+            ]
+          }
+        },
+        {
+          "message": "Sly the thief makes mischief unless Officer Bly keeps watch!",
+          "effect": "chase",
+          "type": "guardianRequired",
+          "subject": {
+            "ids": [
+              "thief"
+            ]
+          },
+          "others": {
+            "ids": [
+              "papa",
+              "mama"
+            ],
+            "tags": [
+              "kid"
+            ]
+          },
+          "guardian": {
+            "ids": [
+              "police"
+            ]
+          }
+        }
+      ],
+      "par": 9,
+      "flags": [
+        "breather"
+      ]
+    },
+    {
+      "$schema": "../../schema/level.schema.json",
+      "id": "w5-07",
+      "world": 5,
+      "index": 7,
+      "title": "Three Kids",
+      "intro": "Two boys, one girl, and Sly on the loose.",
+      "entities": [
+        {
+          "id": "papa",
+          "kind": "dad",
+          "name": "Papa Rui",
+          "weightKg": 80,
+          "canRow": true,
+          "tags": [
+            "adult"
+          ],
+          "emoji": "👨"
+        },
+        {
+          "id": "mama",
+          "kind": "mum",
+          "name": "Mama Lua",
+          "weightKg": 60,
+          "canRow": true,
+          "tags": [
+            "adult"
+          ],
+          "emoji": "👩"
+        },
+        {
+          "id": "kofi",
+          "kind": "son",
+          "name": "Kofi",
+          "weightKg": 30,
+          "canRow": false,
+          "tags": [
+            "kid",
+            "son"
+          ],
+          "emoji": "👦"
+        },
+        {
+          "id": "tito",
+          "kind": "son",
+          "name": "Tito",
+          "weightKg": 30,
+          "canRow": false,
+          "tags": [
+            "kid",
+            "son"
+          ],
+          "emoji": "👦"
+        },
+        {
+          "id": "ama",
+          "kind": "girl",
+          "name": "Ama",
+          "weightKg": 30,
+          "canRow": false,
+          "tags": [
+            "kid",
+            "daughter"
+          ],
+          "emoji": "👧"
+        },
+        {
+          "id": "police",
+          "kind": "police",
+          "name": "Officer Bly",
+          "weightKg": 80,
+          "canRow": true,
+          "tags": [
+            "adult"
+          ],
+          "emoji": "👮"
+        },
+        {
+          "id": "thief",
+          "kind": "thief",
+          "name": "Sly",
+          "weightKg": 70,
+          "canRow": false,
+          "tags": [],
+          "emoji": "🦹"
+        }
+      ],
+      "boats": [
+        {
+          "id": "boat",
+          "seats": 2,
+          "requiresRower": true,
+          "location": "left",
+          "skin": "raft"
+        }
+      ],
+      "constraints": [
+        {
+          "message": "Papa Rui can't stay with the girls unless Mama Lua is there.",
+          "effect": "scold",
+          "type": "guardianRequired",
+          "subject": {
+            "ids": [
+              "papa"
+            ]
+          },
+          "others": {
+            "tags": [
+              "daughter"
+            ]
+          },
+          "guardian": {
+            "ids": [
+              "mama"
+            ]
+          }
+        },
+        {
+          "message": "Mama Lua can't stay with the boys unless Papa Rui is there.",
+          "effect": "scold",
+          "type": "guardianRequired",
+          "subject": {
+            "ids": [
+              "mama"
+            ]
+          },
+          "others": {
+            "tags": [
+              "son"
+            ]
+          },
+          "guardian": {
+            "ids": [
+              "papa"
+            ]
+          }
+        },
+        {
+          "message": "Sly the thief makes mischief unless Officer Bly keeps watch!",
+          "effect": "chase",
+          "type": "guardianRequired",
+          "subject": {
+            "ids": [
+              "thief"
+            ]
+          },
+          "others": {
+            "ids": [
+              "papa",
+              "mama"
+            ],
+            "tags": [
+              "kid"
+            ]
+          },
+          "guardian": {
+            "ids": [
+              "police"
+            ]
+          }
+        }
+      ],
+      "par": 13
+    },
+    {
+      "$schema": "../../schema/level.schema.json",
+      "id": "w5-08",
+      "world": 5,
+      "index": 8,
+      "title": "Sisters",
+      "intro": "One boy, two girls, and Sly on the loose.",
+      "entities": [
+        {
+          "id": "papa",
+          "kind": "dad",
+          "name": "Papa Rui",
+          "weightKg": 80,
+          "canRow": true,
+          "tags": [
+            "adult"
+          ],
+          "emoji": "👨"
+        },
+        {
+          "id": "mama",
+          "kind": "mum",
+          "name": "Mama Lua",
+          "weightKg": 60,
+          "canRow": true,
+          "tags": [
+            "adult"
+          ],
+          "emoji": "👩"
+        },
+        {
+          "id": "kofi",
+          "kind": "son",
+          "name": "Kofi",
+          "weightKg": 30,
+          "canRow": false,
+          "tags": [
+            "kid",
+            "son"
+          ],
+          "emoji": "👦"
+        },
+        {
+          "id": "ama",
+          "kind": "girl",
+          "name": "Ama",
+          "weightKg": 30,
+          "canRow": false,
+          "tags": [
+            "kid",
+            "daughter"
+          ],
+          "emoji": "👧"
+        },
+        {
+          "id": "zuri",
+          "kind": "girl",
+          "name": "Zuri",
+          "weightKg": 30,
+          "canRow": false,
+          "tags": [
+            "kid",
+            "daughter"
+          ],
+          "emoji": "👧"
+        },
+        {
+          "id": "police",
+          "kind": "police",
+          "name": "Officer Bly",
+          "weightKg": 80,
+          "canRow": true,
+          "tags": [
+            "adult"
+          ],
+          "emoji": "👮"
+        },
+        {
+          "id": "thief",
+          "kind": "thief",
+          "name": "Sly",
+          "weightKg": 70,
+          "canRow": false,
+          "tags": [],
+          "emoji": "🦹"
+        }
+      ],
+      "boats": [
+        {
+          "id": "boat",
+          "seats": 2,
+          "requiresRower": true,
+          "location": "left",
+          "skin": "raft"
+        }
+      ],
+      "constraints": [
+        {
+          "message": "Papa Rui can't stay with the girls unless Mama Lua is there.",
+          "effect": "scold",
+          "type": "guardianRequired",
+          "subject": {
+            "ids": [
+              "papa"
+            ]
+          },
+          "others": {
+            "tags": [
+              "daughter"
+            ]
+          },
+          "guardian": {
+            "ids": [
+              "mama"
+            ]
+          }
+        },
+        {
+          "message": "Mama Lua can't stay with the boys unless Papa Rui is there.",
+          "effect": "scold",
+          "type": "guardianRequired",
+          "subject": {
+            "ids": [
+              "mama"
+            ]
+          },
+          "others": {
+            "tags": [
+              "son"
+            ]
+          },
+          "guardian": {
+            "ids": [
+              "papa"
+            ]
+          }
+        },
+        {
+          "message": "Sly the thief makes mischief unless Officer Bly keeps watch!",
+          "effect": "chase",
+          "type": "guardianRequired",
+          "subject": {
+            "ids": [
+              "thief"
+            ]
+          },
+          "others": {
+            "ids": [
+              "papa",
+              "mama"
+            ],
+            "tags": [
+              "kid"
+            ]
+          },
+          "guardian": {
+            "ids": [
+              "police"
+            ]
+          }
+        }
+      ],
+      "par": 13
+    },
+    {
+      "$schema": "../../schema/level.schema.json",
+      "id": "w5-09",
+      "world": 5,
+      "index": 9,
+      "title": "Granny Comes Too",
+      "intro": "Granny Oni can row, and she has no rules to follow.",
+      "entities": [
+        {
+          "id": "papa",
+          "kind": "dad",
+          "name": "Papa Rui",
+          "weightKg": 80,
+          "canRow": true,
+          "tags": [
+            "adult"
+          ],
+          "emoji": "👨"
+        },
+        {
+          "id": "mama",
+          "kind": "mum",
+          "name": "Mama Lua",
+          "weightKg": 60,
+          "canRow": true,
+          "tags": [
+            "adult"
+          ],
+          "emoji": "👩"
+        },
+        {
+          "id": "kofi",
+          "kind": "son",
+          "name": "Kofi",
+          "weightKg": 30,
+          "canRow": false,
+          "tags": [
+            "kid",
+            "son"
+          ],
+          "emoji": "👦"
+        },
+        {
+          "id": "tito",
+          "kind": "son",
+          "name": "Tito",
+          "weightKg": 30,
+          "canRow": false,
+          "tags": [
+            "kid",
+            "son"
+          ],
+          "emoji": "👦"
+        },
+        {
+          "id": "ama",
+          "kind": "girl",
+          "name": "Ama",
+          "weightKg": 30,
+          "canRow": false,
+          "tags": [
+            "kid",
+            "daughter"
+          ],
+          "emoji": "👧"
+        },
+        {
+          "id": "zuri",
+          "kind": "girl",
+          "name": "Zuri",
+          "weightKg": 30,
+          "canRow": false,
+          "tags": [
+            "kid",
+            "daughter"
+          ],
+          "emoji": "👧"
+        },
+        {
+          "id": "police",
+          "kind": "police",
+          "name": "Officer Bly",
+          "weightKg": 80,
+          "canRow": true,
+          "tags": [
+            "adult"
+          ],
+          "emoji": "👮"
+        },
+        {
+          "id": "thief",
+          "kind": "thief",
+          "name": "Sly",
+          "weightKg": 70,
+          "canRow": false,
+          "tags": [],
+          "emoji": "🦹"
+        },
+        {
+          "id": "granny",
+          "kind": "grandma",
+          "name": "Granny Oni",
+          "weightKg": 55,
+          "canRow": true,
+          "tags": [
+            "adult"
+          ],
+          "emoji": "👵"
+        }
+      ],
+      "boats": [
+        {
+          "id": "boat",
+          "seats": 2,
+          "requiresRower": true,
+          "location": "left",
+          "skin": "raft"
+        }
+      ],
+      "constraints": [
+        {
+          "message": "Papa Rui can't stay with the girls unless Mama Lua is there.",
+          "effect": "scold",
+          "type": "guardianRequired",
+          "subject": {
+            "ids": [
+              "papa"
+            ]
+          },
+          "others": {
+            "tags": [
+              "daughter"
+            ]
+          },
+          "guardian": {
+            "ids": [
+              "mama"
+            ]
+          }
+        },
+        {
+          "message": "Mama Lua can't stay with the boys unless Papa Rui is there.",
+          "effect": "scold",
+          "type": "guardianRequired",
+          "subject": {
+            "ids": [
+              "mama"
+            ]
+          },
+          "others": {
+            "tags": [
+              "son"
+            ]
+          },
+          "guardian": {
+            "ids": [
+              "papa"
+            ]
+          }
+        },
+        {
+          "message": "Sly the thief makes mischief unless Officer Bly keeps watch!",
+          "effect": "chase",
+          "type": "guardianRequired",
+          "subject": {
+            "ids": [
+              "thief"
+            ]
+          },
+          "others": {
+            "ids": [
+              "papa",
+              "mama"
+            ],
+            "tags": [
+              "kid"
+            ]
+          },
+          "guardian": {
+            "ids": [
+              "police"
+            ]
+          }
+        }
+      ],
+      "par": 15
+    },
+    {
+      "$schema": "../../schema/level.schema.json",
+      "id": "w5-10",
+      "world": 5,
+      "index": 10,
+      "title": "The Whole Family",
+      "intro": "The legendary family puzzle: four kids, two parents, a police officer and a thief.",
+      "entities": [
+        {
+          "id": "papa",
+          "kind": "dad",
+          "name": "Papa Rui",
+          "weightKg": 80,
+          "canRow": true,
+          "tags": [
+            "adult"
+          ],
+          "emoji": "👨"
+        },
+        {
+          "id": "mama",
+          "kind": "mum",
+          "name": "Mama Lua",
+          "weightKg": 60,
+          "canRow": true,
+          "tags": [
+            "adult"
+          ],
+          "emoji": "👩"
+        },
+        {
+          "id": "kofi",
+          "kind": "son",
+          "name": "Kofi",
+          "weightKg": 30,
+          "canRow": false,
+          "tags": [
+            "kid",
+            "son"
+          ],
+          "emoji": "👦"
+        },
+        {
+          "id": "tito",
+          "kind": "son",
+          "name": "Tito",
+          "weightKg": 30,
+          "canRow": false,
+          "tags": [
+            "kid",
+            "son"
+          ],
+          "emoji": "👦"
+        },
+        {
+          "id": "ama",
+          "kind": "girl",
+          "name": "Ama",
+          "weightKg": 30,
+          "canRow": false,
+          "tags": [
+            "kid",
+            "daughter"
+          ],
+          "emoji": "👧"
+        },
+        {
+          "id": "zuri",
+          "kind": "girl",
+          "name": "Zuri",
+          "weightKg": 30,
+          "canRow": false,
+          "tags": [
+            "kid",
+            "daughter"
+          ],
+          "emoji": "👧"
+        },
+        {
+          "id": "police",
+          "kind": "police",
+          "name": "Officer Bly",
+          "weightKg": 80,
+          "canRow": true,
+          "tags": [
+            "adult"
+          ],
+          "emoji": "👮"
+        },
+        {
+          "id": "thief",
+          "kind": "thief",
+          "name": "Sly",
+          "weightKg": 70,
+          "canRow": false,
+          "tags": [],
+          "emoji": "🦹"
+        }
+      ],
+      "boats": [
+        {
+          "id": "boat",
+          "seats": 2,
+          "requiresRower": true,
+          "location": "left",
+          "skin": "raft"
+        }
+      ],
+      "constraints": [
+        {
+          "message": "Papa Rui can't stay with the girls unless Mama Lua is there.",
+          "effect": "scold",
+          "type": "guardianRequired",
+          "subject": {
+            "ids": [
+              "papa"
+            ]
+          },
+          "others": {
+            "tags": [
+              "daughter"
+            ]
+          },
+          "guardian": {
+            "ids": [
+              "mama"
+            ]
+          }
+        },
+        {
+          "message": "Mama Lua can't stay with the boys unless Papa Rui is there.",
+          "effect": "scold",
+          "type": "guardianRequired",
+          "subject": {
+            "ids": [
+              "mama"
+            ]
+          },
+          "others": {
+            "tags": [
+              "son"
+            ]
+          },
+          "guardian": {
+            "ids": [
+              "papa"
+            ]
+          }
+        },
+        {
+          "message": "Sly the thief makes mischief unless Officer Bly keeps watch!",
+          "effect": "chase",
+          "type": "guardianRequired",
+          "subject": {
+            "ids": [
+              "thief"
+            ]
+          },
+          "others": {
+            "ids": [
+              "papa",
+              "mama"
+            ],
+            "tags": [
+              "kid"
+            ]
+          },
+          "guardian": {
+            "ids": [
+              "police"
+            ]
+          }
+        }
+      ],
+      "par": 17,
+      "flags": [
+        "boss"
+      ]
+    },
+    {
+      "$schema": "../../schema/level.schema.json",
+      "id": "w6-01",
+      "world": 6,
+      "index": 1,
+      "title": "Three Friends, One Lantern",
+      "intro": "The boat needs the lantern, and it lasts 7 minutes. The slowest rower sets the pace.",
+      "entities": [
+        {
+          "id": "lumi",
+          "kind": "friend",
+          "name": "Lumi",
+          "weightKg": 55,
+          "canRow": true,
+          "crossTimeSec": 60,
+          "tags": [
+            "person"
+          ],
+          "emoji": "🧒"
+        },
+        {
+          "id": "ollie",
+          "kind": "friend",
+          "name": "Ollie",
+          "weightKg": 55,
+          "canRow": true,
+          "crossTimeSec": 120,
+          "tags": [
+            "person"
+          ],
+          "emoji": "👦"
+        },
+        {
+          "id": "juniper",
+          "kind": "friend",
+          "name": "Juniper",
+          "weightKg": 55,
+          "canRow": true,
+          "crossTimeSec": 240,
+          "tags": [
+            "person"
+          ],
+          "emoji": "👧"
+        }
+      ],
+      "boats": [
+        {
+          "id": "boat",
+          "seats": 2,
+          "requiresRower": true,
+          "location": "left",
+          "skin": "lantern"
+        }
+      ],
+      "constraints": [
+        {
+          "message": "The lantern only lasts 7 minutes. It burned out mid-river!",
+          "effect": "lanternOut",
+          "type": "timeBudget",
+          "budgetSec": 420
+        }
+      ],
+      "par": 3,
+      "flags": [
+        "tutorial",
+        "new-mechanic"
+      ],
+      "ruleCard": "time",
+      "coach": [
+        "Each crossing takes as long as the slowest person aboard.",
+        "Someone fast should bring the lantern back.",
+        "Keep an eye on the minutes left."
+      ]
+    },
+    {
+      "$schema": "../../schema/level.schema.json",
+      "id": "w6-02",
+      "world": 6,
+      "index": 2,
+      "title": "Slow and Steady",
+      "intro": "Three friends, 10 minutes of lantern oil.",
+      "entities": [
+        {
+          "id": "ollie",
+          "kind": "friend",
+          "name": "Ollie",
+          "weightKg": 55,
+          "canRow": true,
+          "crossTimeSec": 120,
+          "tags": [
+            "person"
+          ],
+          "emoji": "👦"
+        },
+        {
+          "id": "rowan",
+          "kind": "friend",
+          "name": "Rowan",
+          "weightKg": 55,
+          "canRow": true,
+          "crossTimeSec": 180,
+          "tags": [
+            "person"
+          ],
+          "emoji": "🧑"
+        },
+        {
+          "id": "basil",
+          "kind": "friend",
+          "name": "Basil",
+          "weightKg": 55,
+          "canRow": true,
+          "crossTimeSec": 300,
+          "tags": [
+            "person"
+          ],
+          "emoji": "🧔"
+        }
+      ],
+      "boats": [
+        {
+          "id": "boat",
+          "seats": 2,
+          "requiresRower": true,
+          "location": "left",
+          "skin": "lantern"
+        }
+      ],
+      "constraints": [
+        {
+          "message": "The lantern only lasts 10 minutes. It burned out mid-river!",
+          "effect": "lanternOut",
+          "type": "timeBudget",
+          "budgetSec": 600
+        }
+      ],
+      "par": 3
+    },
+    {
+      "$schema": "../../schema/level.schema.json",
+      "id": "w6-03",
+      "world": 6,
+      "index": 3,
+      "title": "The Lantern Riddle",
+      "intro": "The classic: 1, 2, 5 and 10 minutes, 17 minutes of light.",
+      "entities": [
+        {
+          "id": "lumi",
+          "kind": "friend",
+          "name": "Lumi",
+          "weightKg": 55,
+          "canRow": true,
+          "crossTimeSec": 60,
+          "tags": [
+            "person"
+          ],
+          "emoji": "🧒"
+        },
+        {
+          "id": "ollie",
+          "kind": "friend",
+          "name": "Ollie",
+          "weightKg": 55,
+          "canRow": true,
+          "crossTimeSec": 120,
+          "tags": [
+            "person"
+          ],
+          "emoji": "👦"
+        },
+        {
+          "id": "basil",
+          "kind": "friend",
+          "name": "Basil",
+          "weightKg": 55,
+          "canRow": true,
+          "crossTimeSec": 300,
+          "tags": [
+            "person"
+          ],
+          "emoji": "🧔"
+        },
+        {
+          "id": "moss",
+          "kind": "friend",
+          "name": "Moss",
+          "weightKg": 55,
+          "canRow": true,
+          "crossTimeSec": 600,
+          "tags": [
+            "person"
+          ],
+          "emoji": "👴"
+        }
+      ],
+      "boats": [
+        {
+          "id": "boat",
+          "seats": 2,
+          "requiresRower": true,
+          "location": "left",
+          "skin": "lantern"
+        }
+      ],
+      "constraints": [
+        {
+          "message": "The lantern only lasts 17 minutes. It burned out mid-river!",
+          "effect": "lanternOut",
+          "type": "timeBudget",
+          "budgetSec": 1020
+        }
+      ],
+      "par": 5
+    },
+    {
+      "$schema": "../../schema/level.schema.json",
+      "id": "w6-04",
+      "world": 6,
+      "index": 4,
+      "title": "Wynn Takes Her Time",
+      "intro": "Wynn takes 7 minutes and Moss takes 10. Send the slowpokes together.",
+      "entities": [
+        {
+          "id": "lumi",
+          "kind": "friend",
+          "name": "Lumi",
+          "weightKg": 55,
+          "canRow": true,
+          "crossTimeSec": 60,
+          "tags": [
+            "person"
+          ],
+          "emoji": "🧒"
+        },
+        {
+          "id": "ollie",
+          "kind": "friend",
+          "name": "Ollie",
+          "weightKg": 55,
+          "canRow": true,
+          "crossTimeSec": 120,
+          "tags": [
+            "person"
+          ],
+          "emoji": "👦"
+        },
+        {
+          "id": "wynn",
+          "kind": "friend",
+          "name": "Wynn",
+          "weightKg": 55,
+          "canRow": true,
+          "crossTimeSec": 420,
+          "tags": [
+            "person"
+          ],
+          "emoji": "👩‍🦱"
+        },
+        {
+          "id": "moss",
+          "kind": "friend",
+          "name": "Moss",
+          "weightKg": 55,
+          "canRow": true,
+          "crossTimeSec": 600,
+          "tags": [
+            "person"
+          ],
+          "emoji": "👴"
+        }
+      ],
+      "boats": [
+        {
+          "id": "boat",
+          "seats": 2,
+          "requiresRower": true,
+          "location": "left",
+          "skin": "lantern"
+        }
+      ],
+      "constraints": [
+        {
+          "message": "The lantern only lasts 17 minutes. It burned out mid-river!",
+          "effect": "lanternOut",
+          "type": "timeBudget",
+          "budgetSec": 1020
+        }
+      ],
+      "par": 5
+    },
+    {
+      "$schema": "../../schema/level.schema.json",
+      "id": "w6-05",
+      "world": 6,
+      "index": 5,
+      "title": "Moonlit Four",
+      "intro": "Four friends, 19 minutes.",
+      "entities": [
+        {
+          "id": "ollie",
+          "kind": "friend",
+          "name": "Ollie",
+          "weightKg": 55,
+          "canRow": true,
+          "crossTimeSec": 120,
+          "tags": [
+            "person"
+          ],
+          "emoji": "👦"
+        },
+        {
+          "id": "rowan",
+          "kind": "friend",
+          "name": "Rowan",
+          "weightKg": 55,
+          "canRow": true,
+          "crossTimeSec": 180,
+          "tags": [
+            "person"
+          ],
+          "emoji": "🧑"
+        },
+        {
+          "id": "basil",
+          "kind": "friend",
+          "name": "Basil",
+          "weightKg": 55,
+          "canRow": true,
+          "crossTimeSec": 300,
+          "tags": [
+            "person"
+          ],
+          "emoji": "🧔"
+        },
+        {
+          "id": "sage",
+          "kind": "friend",
+          "name": "Sage",
+          "weightKg": 55,
+          "canRow": true,
+          "crossTimeSec": 480,
+          "tags": [
+            "person"
+          ],
+          "emoji": "🧑‍🦱"
+        }
+      ],
+      "boats": [
+        {
+          "id": "boat",
+          "seats": 2,
+          "requiresRower": true,
+          "location": "left",
+          "skin": "lantern"
+        }
+      ],
+      "constraints": [
+        {
+          "message": "The lantern only lasts 19 minutes. It burned out mid-river!",
+          "effect": "lanternOut",
+          "type": "timeBudget",
+          "budgetSec": 1140
+        }
+      ],
+      "par": 5
+    },
+    {
+      "$schema": "../../schema/level.schema.json",
+      "id": "w6-06",
+      "world": 6,
+      "index": 6,
+      "title": "A Bigger Boat",
+      "intro": "Three seats tonight! 13 minutes of light.",
+      "entities": [
+        {
+          "id": "lumi",
+          "kind": "friend",
+          "name": "Lumi",
+          "weightKg": 55,
+          "canRow": true,
+          "crossTimeSec": 60,
+          "tags": [
+            "person"
+          ],
+          "emoji": "🧒"
+        },
+        {
+          "id": "ollie",
+          "kind": "friend",
+          "name": "Ollie",
+          "weightKg": 55,
+          "canRow": true,
+          "crossTimeSec": 120,
+          "tags": [
+            "person"
+          ],
+          "emoji": "👦"
+        },
+        {
+          "id": "basil",
+          "kind": "friend",
+          "name": "Basil",
+          "weightKg": 55,
+          "canRow": true,
+          "crossTimeSec": 300,
+          "tags": [
+            "person"
+          ],
+          "emoji": "🧔"
+        },
+        {
+          "id": "moss",
+          "kind": "friend",
+          "name": "Moss",
+          "weightKg": 55,
+          "canRow": true,
+          "crossTimeSec": 600,
+          "tags": [
+            "person"
+          ],
+          "emoji": "👴"
+        }
+      ],
+      "boats": [
+        {
+          "id": "boat",
+          "seats": 3,
+          "requiresRower": true,
+          "location": "left",
+          "skin": "lantern"
+        }
+      ],
+      "constraints": [
+        {
+          "message": "The lantern only lasts 13 minutes. It burned out mid-river!",
+          "effect": "lanternOut",
+          "type": "timeBudget",
+          "budgetSec": 780
+        }
+      ],
+      "par": 3,
+      "flags": [
+        "breather"
+      ]
+    },
+    {
+      "$schema": "../../schema/level.schema.json",
+      "id": "w6-07",
+      "world": 6,
+      "index": 7,
+      "title": "Light Boat",
+      "intro": "The little boat holds just 100 kg, and the lantern lasts 23 minutes.",
+      "entities": [
+        {
+          "id": "lumi",
+          "kind": "friend",
+          "name": "Lumi",
+          "weightKg": 40,
+          "canRow": true,
+          "crossTimeSec": 60,
+          "tags": [
+            "person"
+          ],
+          "emoji": "🧒"
+        },
+        {
+          "id": "ollie",
+          "kind": "friend",
+          "name": "Ollie",
+          "weightKg": 50,
+          "canRow": true,
+          "crossTimeSec": 120,
+          "tags": [
+            "person"
+          ],
+          "emoji": "👦"
+        },
+        {
+          "id": "basil",
+          "kind": "friend",
+          "name": "Basil",
+          "weightKg": 60,
+          "canRow": true,
+          "crossTimeSec": 300,
+          "tags": [
+            "person"
+          ],
+          "emoji": "🧔"
+        },
+        {
+          "id": "moss",
+          "kind": "friend",
+          "name": "Moss",
+          "weightKg": 70,
+          "canRow": true,
+          "crossTimeSec": 600,
+          "tags": [
+            "person"
+          ],
+          "emoji": "👴"
+        }
+      ],
+      "boats": [
+        {
+          "id": "boat",
+          "seats": 2,
+          "maxWeightKg": 100,
+          "requiresRower": true,
+          "location": "left",
+          "skin": "lantern"
+        }
+      ],
+      "constraints": [
+        {
+          "message": "The lantern only lasts 23 minutes. It burned out mid-river!",
+          "effect": "lanternOut",
+          "type": "timeBudget",
+          "budgetSec": 1380
+        }
+      ],
+      "par": 7
+    },
+    {
+      "$schema": "../../schema/level.schema.json",
+      "id": "w6-08",
+      "world": 6,
+      "index": 8,
+      "title": "Lantern Pets",
+      "intro": "Biscuit and Pepper come along. Never leave them together without a person.",
+      "entities": [
+        {
+          "id": "lumi",
+          "kind": "friend",
+          "name": "Lumi",
+          "weightKg": 55,
+          "canRow": true,
+          "crossTimeSec": 60,
+          "tags": [
+            "person"
+          ],
+          "emoji": "🧒"
+        },
+        {
+          "id": "ollie",
+          "kind": "friend",
+          "name": "Ollie",
+          "weightKg": 55,
+          "canRow": true,
+          "crossTimeSec": 120,
+          "tags": [
+            "person"
+          ],
+          "emoji": "👦"
+        },
+        {
+          "id": "basil",
+          "kind": "friend",
+          "name": "Basil",
+          "weightKg": 55,
+          "canRow": true,
+          "crossTimeSec": 300,
+          "tags": [
+            "person"
+          ],
+          "emoji": "🧔"
+        },
+        {
+          "id": "moss",
+          "kind": "friend",
+          "name": "Moss",
+          "weightKg": 55,
+          "canRow": true,
+          "crossTimeSec": 600,
+          "tags": [
+            "person"
+          ],
+          "emoji": "👴"
+        },
+        {
+          "id": "dog",
+          "kind": "dog",
+          "name": "Biscuit",
+          "weightKg": 20,
+          "canRow": false,
+          "crossTimeSec": 60,
+          "tags": [],
+          "emoji": "🐕"
+        },
+        {
+          "id": "cat",
+          "kind": "cat",
+          "name": "Pepper",
+          "weightKg": 10,
+          "canRow": false,
+          "crossTimeSec": 60,
+          "tags": [],
+          "emoji": "🐈"
+        }
+      ],
+      "boats": [
+        {
+          "id": "boat",
+          "seats": 3,
+          "requiresRower": true,
+          "location": "left",
+          "skin": "lantern"
+        }
+      ],
+      "constraints": [
+        {
+          "message": "The lantern only lasts 15 minutes. It burned out mid-river!",
+          "effect": "lanternOut",
+          "type": "timeBudget",
+          "budgetSec": 900
+        },
+        {
+          "message": "Biscuit chases Pepper around the willow tree!",
+          "effect": "chase",
+          "type": "unattendedPair",
+          "a": {
+            "ids": [
+              "dog"
+            ]
+          },
+          "b": {
+            "ids": [
+              "cat"
+            ]
+          },
+          "guardian": {
+            "tags": [
+              "person"
+            ]
+          }
+        }
+      ],
+      "par": 5
+    },
+    {
+      "$schema": "../../schema/level.schema.json",
+      "id": "w6-09",
+      "world": 6,
+      "index": 9,
+      "title": "Five by Moonlight",
+      "intro": "Five friends and 29 minutes of lantern oil.",
+      "entities": [
+        {
+          "id": "lumi",
+          "kind": "friend",
+          "name": "Lumi",
+          "weightKg": 55,
+          "canRow": true,
+          "crossTimeSec": 60,
+          "tags": [
+            "person"
+          ],
+          "emoji": "🧒"
+        },
+        {
+          "id": "rowan",
+          "kind": "friend",
+          "name": "Rowan",
+          "weightKg": 55,
+          "canRow": true,
+          "crossTimeSec": 180,
+          "tags": [
+            "person"
+          ],
+          "emoji": "🧑"
+        },
+        {
+          "id": "clover",
+          "kind": "friend",
+          "name": "Clover",
+          "weightKg": 55,
+          "canRow": true,
+          "crossTimeSec": 360,
+          "tags": [
+            "person"
+          ],
+          "emoji": "👩"
+        },
+        {
+          "id": "sage",
+          "kind": "friend",
+          "name": "Sage",
+          "weightKg": 55,
+          "canRow": true,
+          "crossTimeSec": 480,
+          "tags": [
+            "person"
+          ],
+          "emoji": "🧑‍🦱"
+        },
+        {
+          "id": "elm",
+          "kind": "friend",
+          "name": "Grandpa Elm",
+          "weightKg": 55,
+          "canRow": true,
+          "crossTimeSec": 720,
+          "tags": [
+            "person"
+          ],
+          "emoji": "👴"
+        }
+      ],
+      "boats": [
+        {
+          "id": "boat",
+          "seats": 2,
+          "requiresRower": true,
+          "location": "left",
+          "skin": "lantern"
+        }
+      ],
+      "constraints": [
+        {
+          "message": "The lantern only lasts 29 minutes. It burned out mid-river!",
+          "effect": "lanternOut",
+          "type": "timeBudget",
+          "budgetSec": 1740
+        }
+      ],
+      "par": 7
+    },
+    {
+      "$schema": "../../schema/level.schema.json",
+      "id": "w6-10",
+      "world": 6,
+      "index": 10,
+      "title": "Festival of Lanterns",
+      "intro": "Six friends are heading to the lantern festival. 30 minutes. Not a second more.",
+      "entities": [
+        {
+          "id": "lumi",
+          "kind": "friend",
+          "name": "Lumi",
+          "weightKg": 55,
+          "canRow": true,
+          "crossTimeSec": 60,
+          "tags": [
+            "person"
+          ],
+          "emoji": "🧒"
+        },
+        {
+          "id": "ollie",
+          "kind": "friend",
+          "name": "Ollie",
+          "weightKg": 55,
+          "canRow": true,
+          "crossTimeSec": 120,
+          "tags": [
+            "person"
+          ],
+          "emoji": "👦"
+        },
+        {
+          "id": "juniper",
+          "kind": "friend",
+          "name": "Juniper",
+          "weightKg": 55,
+          "canRow": true,
+          "crossTimeSec": 240,
+          "tags": [
+            "person"
+          ],
+          "emoji": "👧"
+        },
+        {
+          "id": "clover",
+          "kind": "friend",
+          "name": "Clover",
+          "weightKg": 55,
+          "canRow": true,
+          "crossTimeSec": 360,
+          "tags": [
+            "person"
+          ],
+          "emoji": "👩"
+        },
+        {
+          "id": "ivy",
+          "kind": "friend",
+          "name": "Ivy",
+          "weightKg": 55,
+          "canRow": true,
+          "crossTimeSec": 540,
+          "tags": [
+            "person"
+          ],
+          "emoji": "👩‍🦰"
+        },
+        {
+          "id": "elm",
+          "kind": "friend",
+          "name": "Grandpa Elm",
+          "weightKg": 55,
+          "canRow": true,
+          "crossTimeSec": 720,
+          "tags": [
+            "person"
+          ],
+          "emoji": "👴"
+        }
+      ],
+      "boats": [
+        {
+          "id": "boat",
+          "seats": 2,
+          "requiresRower": true,
+          "location": "left",
+          "skin": "lantern"
+        }
+      ],
+      "constraints": [
+        {
+          "message": "The lantern only lasts 30 minutes. It burned out mid-river!",
+          "effect": "lanternOut",
+          "type": "timeBudget",
+          "budgetSec": 1800
+        }
+      ],
+      "par": 9,
+      "flags": [
+        "boss"
+      ]
+    },
+    {
+      "$schema": "../../schema/level.schema.json",
+      "id": "w7-01",
+      "world": 7,
+      "index": 1,
+      "title": "Gull Rock",
+      "intro": "No boat can make it across in one go today. Stop at Gull Rock on the way.",
+      "locations": [
+        "left",
+        "isle1",
+        "right"
+      ],
+      "routes": [
+        {
+          "from": "left",
+          "to": "isle1"
+        },
+        {
+          "from": "isle1",
+          "to": "right"
+        }
+      ],
+      "entities": [
+        {
+          "id": "farmer",
+          "kind": "farmer",
+          "name": "Farmer Fern",
+          "weightKg": 75,
+          "canRow": true,
+          "tags": [
+            "human"
+          ],
+          "emoji": "🧑‍🌾"
+        },
+        {
+          "id": "wolf",
+          "kind": "wolf",
+          "weightKg": 40,
+          "canRow": false,
+          "tags": [],
+          "emoji": "🐺"
+        },
+        {
+          "id": "goat",
+          "kind": "goat",
+          "weightKg": 30,
+          "canRow": false,
+          "tags": [],
+          "emoji": "🐐"
+        }
+      ],
+      "boats": [
+        {
+          "id": "boat",
+          "seats": 2,
+          "requiresRower": true,
+          "location": "left",
+          "skin": "storm"
+        }
+      ],
+      "constraints": [
+        {
+          "message": "The wolf chases the goat when nobody is watching!",
+          "effect": "chase",
+          "type": "unattendedPair",
+          "a": {
+            "ids": [
+              "wolf"
+            ]
+          },
+          "b": {
+            "ids": [
+              "goat"
+            ]
+          },
+          "guardian": {
+            "ids": [
+              "farmer"
+            ]
+          }
+        }
+      ],
+      "par": 6,
+      "flags": [
+        "tutorial",
+        "new-mechanic"
+      ],
+      "ruleCard": "islands",
+      "coach": [
+        "Islands are places too: the same rules apply there.",
+        "Row from island to island. Pick where to go above the Row button.",
+        "Bring everyone to the far bank."
+      ],
+      "places": {
+        "isle1": {
+          "name": "Gull Rock",
+          "emoji": "🪨"
+        }
+      }
+    },
+    {
+      "$schema": "../../schema/level.schema.json",
+      "id": "w7-02",
+      "world": 7,
+      "index": 2,
+      "title": "Stepping Stones",
+      "intro": "The old riddle, one rock at a time.",
+      "locations": [
+        "left",
+        "isle1",
+        "right"
+      ],
+      "routes": [
+        {
+          "from": "left",
+          "to": "isle1"
+        },
+        {
+          "from": "isle1",
+          "to": "right"
+        }
+      ],
+      "entities": [
+        {
+          "id": "farmer",
+          "kind": "farmer",
+          "name": "Farmer Fern",
+          "weightKg": 75,
+          "canRow": true,
+          "tags": [
+            "human"
+          ],
+          "emoji": "🧑‍🌾"
+        },
+        {
+          "id": "wolf",
+          "kind": "wolf",
+          "weightKg": 40,
+          "canRow": false,
+          "tags": [],
+          "emoji": "🐺"
+        },
+        {
+          "id": "goat",
+          "kind": "goat",
+          "weightKg": 30,
+          "canRow": false,
+          "tags": [],
+          "emoji": "🐐"
+        },
+        {
+          "id": "cabbage",
+          "kind": "cabbage",
+          "weightKg": 2,
+          "canRow": false,
+          "tags": [],
+          "emoji": "🥬"
+        }
+      ],
+      "boats": [
+        {
+          "id": "boat",
+          "seats": 2,
+          "requiresRower": true,
+          "location": "left",
+          "skin": "storm"
+        }
+      ],
+      "constraints": [
+        {
+          "message": "The wolf chases the goat when nobody is watching!",
+          "effect": "chase",
+          "type": "unattendedPair",
+          "a": {
+            "ids": [
+              "wolf"
+            ]
+          },
+          "b": {
+            "ids": [
+              "goat"
+            ]
+          },
+          "guardian": {
+            "ids": [
+              "farmer"
+            ]
+          }
+        },
+        {
+          "message": "Left alone, the goat munches the cabbage.",
+          "effect": "munch",
+          "type": "unattendedPair",
+          "a": {
+            "ids": [
+              "goat"
+            ]
+          },
+          "b": {
+            "ids": [
+              "cabbage"
+            ]
+          },
+          "guardian": {
+            "ids": [
+              "farmer"
+            ]
+          }
+        }
+      ],
+      "par": 10,
+      "places": {
+        "isle1": {
+          "name": "Gull Rock",
+          "emoji": "🪨"
+        }
+      }
+    },
+    {
+      "$schema": "../../schema/level.schema.json",
+      "id": "w7-03",
+      "world": 7,
+      "index": 3,
+      "title": "Pulled by the Current",
+      "intro": "A strong current sweeps any boat heading straight across onto Gull Rock.",
+      "locations": [
+        "left",
+        "isle1",
+        "right"
+      ],
+      "entities": [
+        {
+          "id": "farmer",
+          "kind": "farmer",
+          "name": "Farmer Fern",
+          "weightKg": 75,
+          "canRow": true,
+          "tags": [
+            "human"
+          ],
+          "emoji": "🧑‍🌾"
+        },
+        {
+          "id": "wolf",
+          "kind": "wolf",
+          "weightKg": 40,
+          "canRow": false,
+          "tags": [],
+          "emoji": "🐺"
+        },
+        {
+          "id": "goat",
+          "kind": "goat",
+          "weightKg": 30,
+          "canRow": false,
+          "tags": [],
+          "emoji": "🐐"
+        },
+        {
+          "id": "cabbage",
+          "kind": "cabbage",
+          "weightKg": 2,
+          "canRow": false,
+          "tags": [],
+          "emoji": "🥬"
+        }
+      ],
+      "boats": [
+        {
+          "id": "boat",
+          "seats": 2,
+          "requiresRower": true,
+          "location": "left",
+          "skin": "storm"
+        }
+      ],
+      "constraints": [
+        {
+          "message": "The wolf chases the goat when nobody is watching!",
+          "effect": "chase",
+          "type": "unattendedPair",
+          "a": {
+            "ids": [
+              "wolf"
+            ]
+          },
+          "b": {
+            "ids": [
+              "goat"
+            ]
+          },
+          "guardian": {
+            "ids": [
+              "farmer"
+            ]
+          }
+        },
+        {
+          "message": "Left alone, the goat munches the cabbage.",
+          "effect": "munch",
+          "type": "unattendedPair",
+          "a": {
+            "ids": [
+              "goat"
+            ]
+          },
+          "b": {
+            "ids": [
+              "cabbage"
+            ]
+          },
+          "guardian": {
+            "ids": [
+              "farmer"
+            ]
+          }
+        },
+        {
+          "message": "The current sweeps the boat onto Gull Rock!",
+          "type": "current",
+          "from": "left",
+          "to": "right",
+          "driftTo": "isle1"
+        }
+      ],
+      "par": 9,
+      "flags": [
+        "new-mechanic"
+      ],
+      "ruleCard": "currents",
+      "places": {
+        "isle1": {
+          "name": "Gull Rock",
+          "emoji": "🪨"
+        }
+      }
+    },
+    {
+      "$schema": "../../schema/level.schema.json",
+      "id": "w7-04",
+      "world": 7,
+      "index": 4,
+      "title": "Two Boats",
+      "intro": "A boat on each bank. Tap a boat to choose which one you are loading.",
+      "entities": [
+        {
+          "id": "king",
+          "kind": "king",
+          "name": "King Aldric",
+          "weightKg": 85,
+          "canRow": true,
+          "tags": [
+            "royal"
+          ],
+          "emoji": "🤴"
+        },
+        {
+          "id": "queen",
+          "kind": "queen",
+          "name": "Queen Bea",
+          "weightKg": 60,
+          "canRow": true,
+          "tags": [
+            "royal"
+          ],
+          "emoji": "👸"
+        },
+        {
+          "id": "prince",
+          "kind": "prince",
+          "name": "Prince Cai",
+          "weightKg": 70,
+          "canRow": true,
+          "tags": [
+            "royal"
+          ],
+          "emoji": "🤴"
+        },
+        {
+          "id": "princess",
+          "kind": "princess",
+          "name": "Princess Dara",
+          "weightKg": 50,
+          "canRow": true,
+          "tags": [
+            "royal"
+          ],
+          "emoji": "👸"
+        },
+        {
+          "id": "knight",
+          "kind": "knight",
+          "name": "Sir Edwin",
+          "weightKg": 90,
+          "canRow": true,
+          "tags": [
+            "royal"
+          ],
+          "emoji": "🛡️"
+        },
+        {
+          "id": "lady",
+          "kind": "lady",
+          "name": "Lady Fae",
+          "weightKg": 55,
+          "canRow": true,
+          "tags": [
+            "royal"
+          ],
+          "emoji": "💃"
+        }
+      ],
+      "boats": [
+        {
+          "id": "boat",
+          "seats": 2,
+          "requiresRower": true,
+          "location": "left",
+          "skin": "royal"
+        },
+        {
+          "id": "raft",
+          "seats": 2,
+          "requiresRower": true,
+          "location": "right",
+          "skin": "raft"
+        }
+      ],
+      "constraints": [
+        {
+          "message": "No lady stays with another lord unless her own partner is there. Cue the royal sulk!",
+          "effect": "sulk",
+          "type": "jealousCouples",
+          "couples": [
+            {
+              "a": "king",
+              "b": "queen"
+            },
+            {
+              "a": "prince",
+              "b": "princess"
+            },
+            {
+              "a": "knight",
+              "b": "lady"
+            }
+          ]
+        }
+      ],
+      "par": 9,
+      "flags": [
+        "new-mechanic"
+      ],
+      "ruleCard": "twoBoats"
+    },
+    {
+      "$schema": "../../schema/level.schema.json",
+      "id": "w7-05",
+      "world": 7,
+      "index": 5,
+      "title": "One-Way Channels",
+      "intro": "The storm has made some channels one-way. Read the arrows!",
+      "locations": [
+        "left",
+        "isle1",
+        "isle2",
+        "right"
+      ],
+      "routes": [
+        {
+          "from": "left",
+          "to": "isle1"
+        },
+        {
+          "from": "left",
+          "to": "isle2"
+        },
+        {
+          "from": "isle1",
+          "to": "right"
+        },
+        {
+          "from": "isle2",
+          "to": "right"
+        },
+        {
+          "from": "isle1",
+          "to": "isle2"
+        }
+      ],
+      "entities": [
+        {
+          "id": "farmer",
+          "kind": "farmer",
+          "name": "Farmer Fern",
+          "weightKg": 75,
+          "canRow": true,
+          "tags": [
+            "human"
+          ],
+          "emoji": "🧑‍🌾"
+        },
+        {
+          "id": "wolf",
+          "kind": "wolf",
+          "weightKg": 40,
+          "canRow": false,
+          "tags": [],
+          "emoji": "🐺"
+        },
+        {
+          "id": "goat",
+          "kind": "goat",
+          "weightKg": 30,
+          "canRow": false,
+          "tags": [],
+          "emoji": "🐐"
+        },
+        {
+          "id": "cabbage",
+          "kind": "cabbage",
+          "weightKg": 2,
+          "canRow": false,
+          "tags": [],
+          "emoji": "🥬"
+        }
+      ],
+      "boats": [
+        {
+          "id": "boat",
+          "seats": 2,
+          "requiresRower": true,
+          "location": "left",
+          "skin": "storm"
+        }
+      ],
+      "constraints": [
+        {
+          "message": "The wolf chases the goat when nobody is watching!",
+          "effect": "chase",
+          "type": "unattendedPair",
+          "a": {
+            "ids": [
+              "wolf"
+            ]
+          },
+          "b": {
+            "ids": [
+              "goat"
+            ]
+          },
+          "guardian": {
+            "ids": [
+              "farmer"
+            ]
+          }
+        },
+        {
+          "message": "Left alone, the goat munches the cabbage.",
+          "effect": "munch",
+          "type": "unattendedPair",
+          "a": {
+            "ids": [
+              "goat"
+            ]
+          },
+          "b": {
+            "ids": [
+              "cabbage"
+            ]
+          },
+          "guardian": {
+            "ids": [
+              "farmer"
+            ]
+          }
+        },
+        {
+          "type": "oneWay",
+          "from": "isle1",
+          "to": "right"
+        },
+        {
+          "type": "oneWay",
+          "from": "right",
+          "to": "isle2"
+        }
+      ],
+      "par": 11,
+      "places": {
+        "isle1": {
+          "name": "Gull Rock",
+          "emoji": "🪨"
+        },
+        "isle2": {
+          "name": "Palm Key",
+          "emoji": "🌴"
+        }
+      }
+    },
+    {
+      "$schema": "../../schema/level.schema.json",
+      "id": "w7-06",
+      "world": 7,
+      "index": 6,
+      "title": "Calm Before the Storm",
+      "intro": "Gull Rock is a handy place to rest. Use it if you like.",
+      "locations": [
+        "left",
+        "isle1",
+        "right"
+      ],
+      "entities": [
+        {
+          "id": "farmer",
+          "kind": "farmer",
+          "name": "Farmer Fern",
+          "weightKg": 75,
+          "canRow": true,
+          "tags": [
+            "human"
+          ],
+          "emoji": "🧑‍🌾"
+        },
+        {
+          "id": "wolf",
+          "kind": "wolf",
+          "weightKg": 40,
+          "canRow": false,
+          "tags": [],
+          "emoji": "🐺"
+        },
+        {
+          "id": "goat",
+          "kind": "goat",
+          "weightKg": 30,
+          "canRow": false,
+          "tags": [],
+          "emoji": "🐐"
+        },
+        {
+          "id": "cabbage",
+          "kind": "cabbage",
+          "weightKg": 2,
+          "canRow": false,
+          "tags": [],
+          "emoji": "🥬"
+        }
+      ],
+      "boats": [
+        {
+          "id": "boat",
+          "seats": 2,
+          "requiresRower": true,
+          "location": "left",
+          "skin": "storm"
+        }
+      ],
+      "constraints": [
+        {
+          "message": "The wolf chases the goat when nobody is watching!",
+          "effect": "chase",
+          "type": "unattendedPair",
+          "a": {
+            "ids": [
+              "wolf"
+            ]
+          },
+          "b": {
+            "ids": [
+              "goat"
+            ]
+          },
+          "guardian": {
+            "ids": [
+              "farmer"
+            ]
+          }
+        },
+        {
+          "message": "Left alone, the goat munches the cabbage.",
+          "effect": "munch",
+          "type": "unattendedPair",
+          "a": {
+            "ids": [
+              "goat"
+            ]
+          },
+          "b": {
+            "ids": [
+              "cabbage"
+            ]
+          },
+          "guardian": {
+            "ids": [
+              "farmer"
+            ]
+          }
+        }
+      ],
+      "par": 7,
+      "flags": [
+        "breather"
+      ],
+      "places": {
+        "isle1": {
+          "name": "Gull Rock",
+          "emoji": "🪨"
+        }
+      }
+    },
+    {
+      "$schema": "../../schema/level.schema.json",
+      "id": "w7-07",
+      "world": 7,
+      "index": 7,
+      "title": "Running on Fumes",
+      "intro": "The little motorboat has fuel for just 7 crossings.",
+      "entities": [
+        {
+          "id": "farmer",
+          "kind": "farmer",
+          "name": "Farmer Fern",
+          "weightKg": 75,
+          "canRow": true,
+          "tags": [
+            "human"
+          ],
+          "emoji": "🧑‍🌾"
+        },
+        {
+          "id": "wolf",
+          "kind": "wolf",
+          "weightKg": 40,
+          "canRow": false,
+          "tags": [],
+          "emoji": "🐺"
+        },
+        {
+          "id": "goat",
+          "kind": "goat",
+          "weightKg": 30,
+          "canRow": false,
+          "tags": [],
+          "emoji": "🐐"
+        },
+        {
+          "id": "cabbage",
+          "kind": "cabbage",
+          "weightKg": 2,
+          "canRow": false,
+          "tags": [],
+          "emoji": "🥬"
+        }
+      ],
+      "boats": [
+        {
+          "id": "boat",
+          "seats": 2,
+          "requiresRower": true,
+          "location": "left",
+          "fuel": 7,
+          "skin": "motor"
+        }
+      ],
+      "constraints": [
+        {
+          "message": "The wolf chases the goat when nobody is watching!",
+          "effect": "chase",
+          "type": "unattendedPair",
+          "a": {
+            "ids": [
+              "wolf"
+            ]
+          },
+          "b": {
+            "ids": [
+              "goat"
+            ]
+          },
+          "guardian": {
+            "ids": [
+              "farmer"
+            ]
+          }
+        },
+        {
+          "message": "Left alone, the goat munches the cabbage.",
+          "effect": "munch",
+          "type": "unattendedPair",
+          "a": {
+            "ids": [
+              "goat"
+            ]
+          },
+          "b": {
+            "ids": [
+              "cabbage"
+            ]
+          },
+          "guardian": {
+            "ids": [
+              "farmer"
+            ]
+          }
+        }
+      ],
+      "par": 7,
+      "flags": [
+        "new-mechanic"
+      ],
+      "ruleCard": "fuel"
+    },
+    {
+      "$schema": "../../schema/level.schema.json",
+      "id": "w7-08",
+      "world": 7,
+      "index": 8,
+      "title": "Ferry and Raft",
+      "intro": "A boat, a raft waiting on the far bank, and Gull Rock in between.",
+      "locations": [
+        "left",
+        "isle1",
+        "right"
+      ],
+      "routes": [
+        {
+          "from": "left",
+          "to": "isle1"
+        },
+        {
+          "from": "isle1",
+          "to": "right"
+        }
+      ],
+      "entities": [
+        {
+          "id": "farmer",
+          "kind": "farmer",
+          "name": "Farmer Fern",
+          "weightKg": 75,
+          "canRow": true,
+          "tags": [
+            "human"
+          ],
+          "emoji": "🧑‍🌾"
+        },
+        {
+          "id": "kid",
+          "kind": "kid",
+          "name": "Little Tam",
+          "weightKg": 30,
+          "canRow": true,
+          "tags": [
+            "human"
+          ],
+          "emoji": "🧒"
+        },
+        {
+          "id": "wolf",
+          "kind": "wolf",
+          "weightKg": 40,
+          "canRow": false,
+          "tags": [],
+          "emoji": "🐺"
+        },
+        {
+          "id": "goat",
+          "kind": "goat",
+          "weightKg": 30,
+          "canRow": false,
+          "tags": [],
+          "emoji": "🐐"
+        },
+        {
+          "id": "cabbage",
+          "kind": "cabbage",
+          "weightKg": 2,
+          "canRow": false,
+          "tags": [],
+          "emoji": "🥬"
+        }
+      ],
+      "boats": [
+        {
+          "id": "boat",
+          "seats": 2,
+          "requiresRower": true,
+          "location": "left",
+          "skin": "storm"
+        },
+        {
+          "id": "raft",
+          "seats": 2,
+          "requiresRower": true,
+          "location": "right",
+          "skin": "raft"
+        }
+      ],
+      "constraints": [
+        {
+          "message": "The wolf chases the goat when nobody is watching!",
+          "effect": "chase",
+          "type": "unattendedPair",
+          "a": {
+            "ids": [
+              "wolf"
+            ]
+          },
+          "b": {
+            "ids": [
+              "goat"
+            ]
+          },
+          "guardian": {
+            "ids": [
+              "farmer",
+              "kid"
+            ]
+          }
+        },
+        {
+          "message": "Left alone, the goat munches the cabbage.",
+          "effect": "munch",
+          "type": "unattendedPair",
+          "a": {
+            "ids": [
+              "goat"
+            ]
+          },
+          "b": {
+            "ids": [
+              "cabbage"
+            ]
+          },
+          "guardian": {
+            "ids": [
+              "farmer",
+              "kid"
+            ]
+          }
+        }
+      ],
+      "par": 14,
+      "places": {
+        "isle1": {
+          "name": "Gull Rock",
+          "emoji": "🪨"
+        }
+      }
+    },
+    {
+      "$schema": "../../schema/level.schema.json",
+      "id": "w7-09",
+      "world": 7,
+      "index": 9,
+      "title": "Coven on the Rocks",
+      "intro": "The witches are out in the storm. A raft is waiting on Gull Rock.",
+      "locations": [
+        "left",
+        "isle1",
+        "right"
+      ],
+      "routes": [
+        {
+          "from": "left",
+          "to": "isle1"
+        },
+        {
+          "from": "isle1",
+          "to": "right"
+        }
+      ],
+      "entities": [
+        {
+          "id": "ada",
+          "kind": "villager",
+          "name": "Ada",
+          "weightKg": 60,
+          "canRow": true,
+          "tags": [
+            "human"
+          ],
+          "emoji": "👩‍🦰"
+        },
+        {
+          "id": "bram",
+          "kind": "villager",
+          "name": "Bram",
+          "weightKg": 60,
+          "canRow": true,
+          "tags": [
+            "human"
+          ],
+          "emoji": "🧔"
+        },
+        {
+          "id": "cleo",
+          "kind": "villager",
+          "name": "Cleo",
+          "weightKg": 60,
+          "canRow": true,
+          "tags": [
+            "human"
+          ],
+          "emoji": "👩"
+        },
+        {
+          "id": "hazel",
+          "kind": "witch",
+          "name": "Hazel",
+          "weightKg": 55,
+          "canRow": true,
+          "tags": [
+            "witch"
+          ],
+          "emoji": "🧙‍♀️"
+        },
+        {
+          "id": "morwen",
+          "kind": "witch",
+          "name": "Morwen",
+          "weightKg": 55,
+          "canRow": true,
+          "tags": [
+            "witch"
+          ],
+          "emoji": "🧙‍♀️"
+        },
+        {
+          "id": "nettle",
+          "kind": "witch",
+          "name": "Nettle",
+          "weightKg": 55,
+          "canRow": true,
+          "tags": [
+            "witch"
+          ],
+          "emoji": "🧙‍♀️"
+        }
+      ],
+      "boats": [
+        {
+          "id": "boat",
+          "seats": 2,
+          "requiresRower": true,
+          "location": "left",
+          "skin": "storm"
+        },
+        {
+          "id": "raft",
+          "seats": 2,
+          "requiresRower": true,
+          "location": "isle1",
+          "skin": "raft"
+        }
+      ],
+      "constraints": [
+        {
+          "message": "When witches outnumber the villagers, poof: frogs!",
+          "effect": "frog",
+          "type": "outnumber",
+          "victims": {
+            "tags": [
+              "human"
+            ]
+          },
+          "aggressors": {
+            "tags": [
+              "witch"
+            ]
+          }
+        }
+      ],
+      "par": 15,
+      "places": {
+        "isle1": {
+          "name": "Gull Rock",
+          "emoji": "🪨"
+        }
+      }
+    },
+    {
+      "$schema": "../../schema/level.schema.json",
+      "id": "w7-10",
+      "world": 7,
+      "index": 10,
+      "title": "Eye of the Storm",
+      "intro": "Two islands, a wild current, and a coven. Only a villager aboard can steer through the current to Gull Rock.",
+      "locations": [
+        "left",
+        "isle1",
+        "isle2",
+        "right"
+      ],
+      "routes": [
+        {
+          "from": "left",
+          "to": "isle1"
+        },
+        {
+          "from": "left",
+          "to": "isle2"
+        },
+        {
+          "from": "isle1",
+          "to": "right"
+        },
+        {
+          "from": "isle2",
+          "to": "right"
+        },
+        {
+          "from": "isle1",
+          "to": "isle2"
+        }
+      ],
+      "entities": [
+        {
+          "id": "ada",
+          "kind": "villager",
+          "name": "Ada",
+          "weightKg": 60,
+          "canRow": true,
+          "tags": [
+            "human"
+          ],
+          "emoji": "👩‍🦰"
+        },
+        {
+          "id": "bram",
+          "kind": "villager",
+          "name": "Bram",
+          "weightKg": 60,
+          "canRow": true,
+          "tags": [
+            "human"
+          ],
+          "emoji": "🧔"
+        },
+        {
+          "id": "cleo",
+          "kind": "villager",
+          "name": "Cleo",
+          "weightKg": 60,
+          "canRow": true,
+          "tags": [
+            "human"
+          ],
+          "emoji": "👩"
+        },
+        {
+          "id": "hazel",
+          "kind": "witch",
+          "name": "Hazel",
+          "weightKg": 55,
+          "canRow": true,
+          "tags": [
+            "witch"
+          ],
+          "emoji": "🧙‍♀️"
+        },
+        {
+          "id": "morwen",
+          "kind": "witch",
+          "name": "Morwen",
+          "weightKg": 55,
+          "canRow": true,
+          "tags": [
+            "witch"
+          ],
+          "emoji": "🧙‍♀️"
+        },
+        {
+          "id": "nettle",
+          "kind": "witch",
+          "name": "Nettle",
+          "weightKg": 55,
+          "canRow": true,
+          "tags": [
+            "witch"
+          ],
+          "emoji": "🧙‍♀️"
+        }
+      ],
+      "boats": [
+        {
+          "id": "boat",
+          "seats": 2,
+          "requiresRower": true,
+          "location": "left",
+          "skin": "storm"
+        }
+      ],
+      "constraints": [
+        {
+          "message": "When witches outnumber the villagers, poof: frogs!",
+          "effect": "frog",
+          "type": "outnumber",
+          "victims": {
+            "tags": [
+              "human"
+            ]
+          },
+          "aggressors": {
+            "tags": [
+              "witch"
+            ]
+          }
+        },
+        {
+          "message": "With no villager to steer, the current sweeps the boat to Palm Key!",
+          "type": "current",
+          "from": "left",
+          "to": "isle1",
+          "driftTo": "isle2",
+          "unlessTag": "human"
+        }
+      ],
+      "par": 18,
+      "flags": [
+        "boss"
+      ],
+      "places": {
+        "isle1": {
+          "name": "Gull Rock",
+          "emoji": "🪨"
+        },
+        "isle2": {
+          "name": "Palm Key",
+          "emoji": "🌴"
+        }
+      }
     }
   ]
 }

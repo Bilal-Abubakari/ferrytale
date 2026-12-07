@@ -2,12 +2,13 @@ import { levels } from '@ferrytale/levels';
 import { AnimatePresence } from 'framer-motion';
 import { lazy, Suspense, useEffect, useState } from 'react';
 import { audio } from '../audio/audio';
-import { useProgress } from '../state/progress';
+import { useProgress, type Mode } from '../state/progress';
 import { useSession } from '../state/session';
 import { useSettings } from '../state/settings';
 import { Announcer } from './Announcer';
 import { HUD } from './HUD';
 import { LevelSelect } from './LevelSelect';
+import { startTimeAttack } from './TimeAttack';
 import { TitleScreen } from './TitleScreen';
 import { WorldLabels } from './WorldLabels';
 
@@ -22,10 +23,18 @@ export default function App() {
 
   // A level is always loaded so the menu has a living backdrop.
   useEffect(() => {
+    // dev deep link: /?dev=1&play=w3-01[&mode=classic]
+    const q = new URLSearchParams(location.search);
+    const direct = q.has('dev') ? q.get('play') : null;
+    if (direct && levels.some((l) => l.id === direct)) {
+      useSession.getState().start(direct, { mode: (q.get('mode') as 'chill' | 'classic' | 'expert' | null) ?? undefined });
+      setScreen('play');
+      return;
+    }
     if (!useSession.getState().level) {
       const done = useProgress.getState().levels;
       const next = levels.find((l) => !done[l.id]) ?? levels[0]!;
-      useSession.getState().start(next.id);
+      useSession.getState().start(next.id, { mode: useSettings.getState().defaultMode });
     }
   }, []);
 
@@ -33,11 +42,16 @@ export default function App() {
     document.documentElement.classList.toggle('reduce-motion', reduced);
   }, [reduced]);
 
-  const play = (id: string) => {
+  const play = (id: string, mode?: Mode) => {
     audio.unlock();
     audio.startMusic();
-    useSession.getState().start(id);
+    useSession.getState().start(id, { mode: mode ?? useSession.getState().mode });
     setScreen('play');
+  };
+  const run = () => {
+    audio.unlock();
+    audio.startMusic();
+    if (startTimeAttack()) setScreen('play');
   };
 
   return (
@@ -60,8 +74,17 @@ export default function App() {
             }}
           />
         )}
-        {screen === 'levels' && <LevelSelect key="levels" onPick={play} onBack={() => setScreen('title')} />}
-        {screen === 'play' && <HUD key="hud" onExit={() => setScreen('levels')} onPlay={play} />}
+        {screen === 'levels' && <LevelSelect key="levels" onPick={play} onRun={run} onBack={() => setScreen('title')} />}
+        {screen === 'play' && <HUD
+            key="hud"
+            onExit={() => {
+              // leaving a run or a timed level: keep the level as a calm backdrop
+              const s = useSession.getState();
+              if (s.level && (s.run || s.limitSec !== null)) s.start(s.level.id, { mode: 'chill', run: null });
+              setScreen('levels');
+            }}
+            onPlay={play}
+          />}
       </AnimatePresence>
       <Announcer />
     </div>

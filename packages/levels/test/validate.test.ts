@@ -20,7 +20,10 @@ describe('shipped levels', () => {
   it('are all valid with no errors', () => {
     const r = validateAll(files, worlds);
     expect(r.errors).toEqual([]);
-    expect(r.levels).toHaveLength(20);
+    expect(r.levels).toHaveLength(70);
+    // launch content: 7 worlds × 10, every world ramps without ordering warnings
+    expect(r.warnings).toEqual([]);
+    for (let w = 1; w <= 7; w++) expect(r.levels.filter((l) => l.world === w)).toHaveLength(10);
   });
 
   it('every stored solution replays as a win and matches par', () => {

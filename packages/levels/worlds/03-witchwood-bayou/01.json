@@ -1,0 +1,90 @@
+{
+  "$schema": "../../schema/level.schema.json",
+  "id": "w3-01",
+  "world": 3,
+  "index": 1,
+  "title": "Mist on the Water",
+  "intro": "Two villagers and two witches. Never let the witches outnumber the villagers on either bank.",
+  "par": 5,
+  "entities": [
+    {
+      "id": "ada",
+      "kind": "villager",
+      "name": "Ada",
+      "tags": [
+        "human"
+      ],
+      "emoji": "👩‍🦰",
+      "weightKg": 60,
+      "canRow": true
+    },
+    {
+      "id": "bram",
+      "kind": "villager",
+      "name": "Bram",
+      "tags": [
+        "human"
+      ],
+      "emoji": "🧔",
+      "weightKg": 60,
+      "canRow": true
+    },
+    {
+      "id": "hazel",
+      "kind": "witch",
+      "name": "Hazel",
+      "tags": [
+        "witch"
+      ],
+      "emoji": "🧙‍♀️",
+      "weightKg": 55,
+      "canRow": true
+    },
+    {
+      "id": "morwen",
+      "kind": "witch",
+      "name": "Morwen",
+      "tags": [
+        "witch"
+      ],
+      "emoji": "🧙‍♀️",
+      "weightKg": 55,
+      "canRow": true
+    }
+  ],
+  "boats": [
+    {
+      "id": "boat",
+      "seats": 2,
+      "requiresRower": true,
+      "location": "left"
+    }
+  ],
+  "constraints": [
+    {
+      "type": "outnumber",
+      "victims": {
+        "tags": [
+          "human"
+        ]
+      },
+      "aggressors": {
+        "tags": [
+          "witch"
+        ]
+      },
+      "message": "When witches outnumber the villagers, poof: frogs!",
+      "effect": "frog"
+    }
+  ],
+  "flags": [
+    "tutorial",
+    "new-mechanic"
+  ],
+  "ruleCard": "outnumber",
+  "coach": [
+    "Keep the witches from outnumbering the villagers.",
+    "Count both banks after every trip.",
+    "Nearly there. Count again before you row!"
+  ]
+}

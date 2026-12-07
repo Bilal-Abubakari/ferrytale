@@ -1,0 +1,64 @@
+{
+  "$schema": "../../schema/level.schema.json",
+  "id": "w6-02",
+  "world": 6,
+  "index": 2,
+  "title": "Slow and Steady",
+  "intro": "Three friends, 10 minutes of lantern oil.",
+  "par": 3,
+  "entities": [
+    {
+      "id": "ollie",
+      "kind": "friend",
+      "name": "Ollie",
+      "tags": [
+        "person"
+      ],
+      "crossTimeSec": 120,
+      "emoji": "👦",
+      "weightKg": 55,
+      "canRow": true
+    },
+    {
+      "id": "rowan",
+      "kind": "friend",
+      "name": "Rowan",
+      "tags": [
+        "person"
+      ],
+      "crossTimeSec": 180,
+      "emoji": "🧑",
+      "weightKg": 55,
+      "canRow": true
+    },
+    {
+      "id": "basil",
+      "kind": "friend",
+      "name": "Basil",
+      "tags": [
+        "person"
+      ],
+      "crossTimeSec": 300,
+      "emoji": "🧔",
+      "weightKg": 55,
+      "canRow": true
+    }
+  ],
+  "boats": [
+    {
+      "id": "boat",
+      "seats": 2,
+      "requiresRower": true,
+      "location": "left",
+      "skin": "lantern"
+    }
+  ],
+  "constraints": [
+    {
+      "type": "timeBudget",
+      "budgetSec": 600,
+      "message": "The lantern only lasts 10 minutes. It burned out mid-river!",
+      "effect": "lanternOut"
+    }
+  ]
+}

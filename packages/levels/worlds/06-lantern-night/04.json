@@ -1,0 +1,76 @@
+{
+  "$schema": "../../schema/level.schema.json",
+  "id": "w6-04",
+  "world": 6,
+  "index": 4,
+  "title": "Wynn Takes Her Time",
+  "intro": "Wynn takes 7 minutes and Moss takes 10. Send the slowpokes together.",
+  "par": 5,
+  "entities": [
+    {
+      "id": "lumi",
+      "kind": "friend",
+      "name": "Lumi",
+      "tags": [
+        "person"
+      ],
+      "crossTimeSec": 60,
+      "emoji": "🧒",
+      "weightKg": 55,
+      "canRow": true
+    },
+    {
+      "id": "ollie",
+      "kind": "friend",
+      "name": "Ollie",
+      "tags": [
+        "person"
+      ],
+      "crossTimeSec": 120,
+      "emoji": "👦",
+      "weightKg": 55,
+      "canRow": true
+    },
+    {
+      "id": "wynn",
+      "kind": "friend",
+      "name": "Wynn",
+      "tags": [
+        "person"
+      ],
+      "crossTimeSec": 420,
+      "emoji": "👩‍🦱",
+      "weightKg": 55,
+      "canRow": true
+    },
+    {
+      "id": "moss",
+      "kind": "friend",
+      "name": "Moss",
+      "tags": [
+        "person"
+      ],
+      "crossTimeSec": 600,
+      "emoji": "👴",
+      "weightKg": 55,
+      "canRow": true
+    }
+  ],
+  "boats": [
+    {
+      "id": "boat",
+      "seats": 2,
+      "requiresRower": true,
+      "location": "left",
+      "skin": "lantern"
+    }
+  ],
+  "constraints": [
+    {
+      "type": "timeBudget",
+      "budgetSec": 1020,
+      "message": "The lantern only lasts 17 minutes. It burned out mid-river!",
+      "effect": "lanternOut"
+    }
+  ]
+}

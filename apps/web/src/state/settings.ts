@@ -1,5 +1,6 @@
 import { create } from 'zustand';
 import { persist } from 'zustand/middleware';
+import type { Mode } from './progress';
 
 export type QualitySetting = 'auto' | 'low' | 'medium' | 'high';
 
@@ -13,6 +14,7 @@ export interface Settings {
   showWeights: boolean;
   showRuleReminders: boolean;
   leftHanded: boolean;
+  defaultMode: Mode;
   set(patch: Partial<Omit<Settings, 'set'>>): void;
 }
 
@@ -31,6 +33,7 @@ export const useSettings = create<Settings>()(
       showWeights: false,
       showRuleReminders: true,
       leftHanded: false,
+      defaultMode: 'chill',
       set: (patch) => set(patch),
     }),
     { name: 'ferrytale.settings', version: 1 },

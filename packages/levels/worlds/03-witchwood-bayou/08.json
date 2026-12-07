@@ -1,0 +1,147 @@
+{
+  "$schema": "../../schema/level.schema.json",
+  "id": "w3-08",
+  "world": 3,
+  "index": 8,
+  "title": "Coven of Five",
+  "intro": "Five villagers, five witches. Only Hazel and Morwen can row.",
+  "par": 11,
+  "entities": [
+    {
+      "id": "ada",
+      "kind": "villager",
+      "name": "Ada",
+      "tags": [
+        "human"
+      ],
+      "emoji": "👩‍🦰",
+      "weightKg": 60,
+      "canRow": true
+    },
+    {
+      "id": "bram",
+      "kind": "villager",
+      "name": "Bram",
+      "tags": [
+        "human"
+      ],
+      "emoji": "🧔",
+      "weightKg": 60,
+      "canRow": true
+    },
+    {
+      "id": "cleo",
+      "kind": "villager",
+      "name": "Cleo",
+      "tags": [
+        "human"
+      ],
+      "emoji": "👩",
+      "weightKg": 60,
+      "canRow": true
+    },
+    {
+      "id": "dov",
+      "kind": "villager",
+      "name": "Dov",
+      "tags": [
+        "human"
+      ],
+      "emoji": "👨‍🦱",
+      "weightKg": 60,
+      "canRow": true
+    },
+    {
+      "id": "esme",
+      "kind": "villager",
+      "name": "Esme",
+      "tags": [
+        "human"
+      ],
+      "emoji": "👵",
+      "weightKg": 60,
+      "canRow": true
+    },
+    {
+      "id": "hazel",
+      "kind": "witch",
+      "name": "Hazel",
+      "tags": [
+        "witch"
+      ],
+      "emoji": "🧙‍♀️",
+      "weightKg": 55,
+      "canRow": true
+    },
+    {
+      "id": "morwen",
+      "kind": "witch",
+      "name": "Morwen",
+      "tags": [
+        "witch"
+      ],
+      "emoji": "🧙‍♀️",
+      "weightKg": 55,
+      "canRow": true
+    },
+    {
+      "id": "nettle",
+      "kind": "witch",
+      "name": "Nettle",
+      "tags": [
+        "witch"
+      ],
+      "emoji": "🧙‍♀️",
+      "weightKg": 55,
+      "canRow": false
+    },
+    {
+      "id": "thistle",
+      "kind": "witch",
+      "name": "Thistle",
+      "tags": [
+        "witch"
+      ],
+      "emoji": "🧙‍♀️",
+      "weightKg": 55,
+      "canRow": false
+    },
+    {
+      "id": "bramble",
+      "kind": "witch",
+      "name": "Bramble",
+      "tags": [
+        "witch"
+      ],
+      "emoji": "🧙‍♀️",
+      "weightKg": 55,
+      "canRow": false
+    }
+  ],
+  "boats": [
+    {
+      "id": "boat",
+      "seats": 3,
+      "requiresRower": true,
+      "location": "left",
+      "skin": "wide"
+    }
+  ],
+  "constraints": [
+    {
+      "type": "outnumber",
+      "victims": {
+        "tags": [
+          "human"
+        ]
+      },
+      "aggressors": {
+        "tags": [
+          "witch"
+        ]
+      },
+      "message": "When witches outnumber the villagers, poof: frogs!",
+      "effect": "frog"
+    }
+  ]
+}

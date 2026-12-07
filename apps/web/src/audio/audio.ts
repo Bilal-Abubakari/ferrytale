@@ -25,7 +25,41 @@ export type Sfx =
   | 'unlock'
   | 'hint'
   | 'heartbeat'
-  | 'deny';
+  | 'deny'
+  | 'scold'
+  | 'sulk'
+  | 'lanternOut'
+  | 'thunder'
+  | 'timeout';
+
+/** Per-world tune: tempo, chord loop (MIDI), melody voice, percussion flavour. */
+interface MusicPreset {
+  bpm: number;
+  chords: number[][];
+  melody: number[];
+  lead: OscillatorType;
+  pad: number;
+  /** 'shaker' | 'drum' | 'tick' | 'rain' */
+  perc: 'shaker' | 'drum' | 'tick' | 'rain' | 'tabla';
+  swing?: number;
+}
+
+const PRESETS: Record<number, MusicPreset> = {
+  // Meadow: bright I–vi–IV–V
+  1: { bpm: 96, chords: [[60, 64, 67], [57, 60, 64], [53, 57, 60], [55, 59, 62]], melody: [0, 2, 1, 2, 0, 1, 2, 1], lead: 'triangle', pad: 1400, perc: 'shaker' },
+  // Harbor: sea-shanty minor-ish swing
+  2: { bpm: 104, chords: [[57, 60, 64], [55, 59, 62], [53, 57, 60], [52, 56, 59]], melody: [0, 1, 2, 1, 0, 2, 1, 0], lead: 'square', pad: 1100, perc: 'drum', swing: 0.18 },
+  // Bayou: slow, spooky minor with whole-tone colour
+  3: { bpm: 78, chords: [[57, 60, 64], [58, 62, 65], [53, 57, 60], [52, 56, 59]], melody: [0, 2, 1, 0, 2, 1, 2, 0], lead: 'sine', pad: 900, perc: 'tick', swing: 0.25 },
+  // Castle: stately Dorian court dance
+  4: { bpm: 100, chords: [[62, 65, 69], [60, 64, 67], [58, 62, 65], [60, 64, 67]], melody: [0, 1, 2, 2, 1, 0, 1, 2], lead: 'triangle', pad: 1600, perc: 'drum' },
+  // Rapids: upbeat pentatonic jungle groove
+  5: { bpm: 112, chords: [[60, 64, 67], [62, 65, 69], [57, 60, 64], [55, 59, 62]], melody: [0, 2, 2, 1, 0, 2, 1, 2], lead: 'triangle', pad: 1800, perc: 'tabla' },
+  // Lantern night: lullaby
+  6: { bpm: 72, chords: [[60, 64, 67], [55, 59, 62], [57, 60, 64], [53, 57, 60]], melody: [2, 1, 0, 1, 2, 1, 0, 0], lead: 'sine', pad: 1000, perc: 'tick' },
+  // Storm: driving minor
+  7: { bpm: 120, chords: [[57, 60, 64], [53, 57, 60], [55, 59, 62], [52, 56, 59]], melody: [0, 0, 2, 1, 0, 2, 1, 1], lead: 'sawtooth', pad: 900, perc: 'rain' },
+};
 
 const midi = (n: number) => 440 * Math.pow(2, (n - 69) / 12);
 
@@ -41,6 +75,23 @@ class AudioEngine {
   private nextBeat = 0;
   private beat = 0;
   private musicOn = false;
+  private preset: MusicPreset = PRESETS[1]!;
+  private world = 1;
+
+  /** Switch the soundtrack to a world's preset (crossfades on the next bar). */
+  setWorld(world: number): void {
+    if (world === this.world) return;
+    this.world = world;
+    this.preset = PRESETS[world] ?? PRESETS[1]!;
+    if (this.ctx && this.musicOn) {
+      const t = this.ctx.currentTime;
+      this.musicBus.gain.cancelScheduledValues(t);
+      const v = useSettings.getState().musicVolume * 0.9;
+      this.musicBus.gain.setTargetAtTime(0, t, 0.15);
+      this.musicBus.gain.setTargetAtTime(v, t + 0.6, 0.3);
+      this.beat = 0;
+    }
+  }
 
   /** Must be called from a user gesture (browsers block autoplay). */
   unlock(): void {
@@ -232,6 +283,27 @@ class AudioEngine {
         this.bell(midi(84), t, 0.09);
         this.bell(midi(88), t + 0.12, 0.07);
         break;
+      case 'scold':
+        // "tsk tsk" + stern low hum
+        for (let i = 0; i < 2; i++) this.hiss(t + i * 0.18, { type: 'highpass', freq: 4000, peak: 0.12, decay: 0.04 });
+        this.tone(220, t + 0.4, { type: 'triangle', peak: 0.1, decay: 0.4, to: 180, filter: 1200 });
+        break;
+      case 'sulk':
+        this.tone(midi(64), t, { type: 'triangle', peak: 0.08, decay: 0.25, filter: 1500 });
+        this.tone(midi(60), t + 0.25, { type: 'triangle', peak: 0.08, decay: 0.6, to: midi(55), filter: 1500 });
+        break;
+      case 'lanternOut':
+        this.hiss(t, { type: 'lowpass', freq: 1200, to: 200, peak: 0.12, attack: 0.02, decay: 0.6 });
+        this.tone(midi(76), t + 0.1, { peak: 0.05, decay: 0.8, to: midi(64) });
+        break;
+      case 'timeout':
+        this.duckMusic(0.3, 1.4);
+        [72, 71, 70, 69].forEach((n, i) => this.tone(midi(n), t + i * 0.12, { type: 'square', peak: 0.05, decay: 0.12, filter: 1600 }));
+        break;
+      case 'thunder':
+        this.hiss(t, { type: 'lowpass', freq: 400, to: 80, peak: 0.22, attack: 0.05, decay: 2.2 });
+        this.hiss(t + 0.15, { type: 'lowpass', freq: 220, to: 60, peak: 0.16, attack: 0.2, decay: 1.6 });
+        break;
       case 'heartbeat':
         this.tone(70, t, { peak: 0.25, decay: 0.12, to: 45 });
         this.tone(70, t + 0.22, { peak: 0.18, decay: 0.12, to: 45 });
@@ -264,33 +336,48 @@ class AudioEngine {
 
   private schedule(): void {
     const ctx = this.ctx!;
-    const eighth = 60 / 96 / 2;
-    const chords = [
-      [60, 64, 67],
-      [57, 60, 64],
-      [53, 57, 60],
-      [55, 59, 62],
-    ];
-    const melody = [0, 2, 1, 2, 0, 1, 2, 1];
+    const p = this.preset;
+    const eighth = 60 / p.bpm / 2;
     while (this.nextBeat < ctx.currentTime + 0.25) {
-      const t = this.nextBeat;
       const step = this.beat % 8;
-      const bar = Math.floor(this.beat / 8) % 4;
-      const chord = chords[bar]!;
+      const t = this.nextBeat + (step % 2 ? eighth * (p.swing ?? 0) : 0);
+      const bar = Math.floor(this.beat / 8) % p.chords.length;
+      const chord = p.chords[bar]!;
       const bus = this.musicBus;
       if (step === 0) {
-        for (const n of chord) this.tone(midi(n), t, { peak: 0.025, attack: 0.4, decay: 3.2, bus, filter: 1400 });
+        for (const n of chord) this.tone(midi(n), t, { peak: 0.025, attack: 0.4, decay: 3.2, bus, filter: p.pad });
         this.tone(midi(chord[0]! - 24), t, { type: 'triangle', peak: 0.07, decay: 0.9, bus, filter: 600 });
       }
       if (step === 4) this.tone(midi(chord[0]! - 24), t, { type: 'triangle', peak: 0.05, decay: 0.6, bus, filter: 600 });
       const phrase = Math.floor(this.beat / 32) % 2;
       if (step % 2 === 0 || phrase === 1) {
-        const n = chord[melody[(step + bar) % 8]!]! + 12 + (step === 6 && phrase === 1 ? 2 : 0);
-        this.tone(midi(n), t, { type: 'triangle', peak: 0.035, decay: 0.35, bus, filter: 2600 });
+        const n = chord[p.melody[(step + bar) % 8]!]! + 12 + (step === 6 && phrase === 1 ? 2 : 0);
+        this.tone(midi(n), t, { type: p.lead, peak: p.lead === 'sawtooth' || p.lead === 'square' ? 0.018 : 0.035, decay: 0.35, bus, filter: 2600 });
       }
-      // percussion layer
-      this.hiss(t, { type: 'highpass', freq: 6000, peak: step % 2 ? 0.025 : 0.04, decay: 0.05, bus: this.percLayer });
-      if (step === 0 || step === 4) this.tone(110, t, { peak: 0.12, decay: 0.16, to: 45, bus: this.percLayer });
+      // percussion layer (faded in while rowing / when the clock runs low)
+      const pl = this.percLayer;
+      switch (p.perc) {
+        case 'shaker':
+          this.hiss(t, { type: 'highpass', freq: 6000, peak: step % 2 ? 0.025 : 0.04, decay: 0.05, bus: pl });
+          if (step === 0 || step === 4) this.tone(110, t, { peak: 0.12, decay: 0.16, to: 45, bus: pl });
+          break;
+        case 'drum':
+          if (step % 4 === 0) this.tone(90, t, { peak: 0.14, decay: 0.2, to: 40, bus: pl });
+          if (step % 4 === 2) this.hiss(t, { freq: 1800, q: 0.8, peak: 0.07, decay: 0.09, bus: pl });
+          break;
+        case 'tick':
+          if (step % 2 === 0) this.tone(2400, t, { peak: 0.02, decay: 0.03, bus: pl });
+          if (step === 0) this.tone(80, t, { peak: 0.08, decay: 0.3, to: 40, bus: pl });
+          break;
+        case 'tabla':
+          this.tone(step % 3 ? 320 : 180, t, { peak: 0.07, decay: 0.1, to: step % 3 ? 260 : 120, bus: pl });
+          if (step % 2) this.hiss(t, { type: 'highpass', freq: 5000, peak: 0.02, decay: 0.04, bus: pl });
+          break;
+        case 'rain':
+          this.hiss(t, { type: 'highpass', freq: 3500, peak: 0.03, decay: 0.08, bus: pl });
+          if (step % 2 === 0) this.tone(70, t, { peak: 0.13, decay: 0.14, to: 38, bus: pl });
+          break;
+      }
       this.nextBeat += eighth;
       this.beat++;
     }

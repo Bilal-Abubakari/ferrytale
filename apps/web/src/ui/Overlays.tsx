@@ -2,9 +2,13 @@ import type { Failure } from '@ferrytale/engine';
 import { animate, motion, useMotionValue, useTransform } from 'framer-motion';
 import { useEffect, useState, type ReactNode } from 'react';
 import { audio } from '../audio/audio';
-import { useProgress } from '../state/progress';
+import { useProgress, type Mode } from '../state/progress';
+
+export const MODE_LABEL: Record<Mode, string> = { chill: 'Chill', classic: 'Classic', expert: 'Expert' };
+export const MODE_ICON: Record<Mode, string> = { chill: '🌿', classic: '⭐', expert: '🔥' };
 import { useSession, type Level, type WinInfo } from '../state/session';
 import { useSettings, type QualitySetting } from '../state/settings';
+import { emojiLookup, ruleCardFor } from './RuleCards';
 
 function Backdrop({ children, label }: { children: ReactNode; label: string }) {
   return (
@@ -41,10 +45,13 @@ const FAIL_ART: Record<string, { emoji: string; title: string }> = {
   lanternOut: { emoji: '🕯️', title: 'Lights out!' },
   scold: { emoji: '👮', title: 'Hold on!' },
   sulk: { emoji: '😤', title: 'Hmph!' },
+  timeout: { emoji: '⏰', title: "Time's up!" },
 };
 
 export function FailOverlay({ failures, canUndo }: { failures: Failure[]; level: Level; canUndo: boolean }) {
   const s = useSession.getState();
+  const noUndo = useSession((x) => x.mode === 'expert' || !!x.run);
+  const timedOut = failures[0]!.effect === 'timeout';
   const art = FAIL_ART[failures[0]!.effect] ?? { emoji: '💥', title: 'Oops!' };
   const messages = [...new Set(failures.map((f) => f.message))];
   return (
@@ -62,7 +69,7 @@ export function FailOverlay({ failures, canUndo }: { failures: Failure[]; level:
         <button className="btn btn-sun text-xl" style={{ minHeight: 60 }} onClick={s.restart} autoFocus>
           ⟲ Retry
         </button>
-        {canUndo && (
+        {canUndo && !timedOut && !noUndo && (
           <button className="btn btn-cream" onClick={s.undo}>
             ↶ Undo last move
           </button>
@@ -207,17 +214,44 @@ function Slider({ label, value, onChange }: { label: string; value: number; onCh
   );
 }
 
+/** Rule cards relevant to a level: its own card plus the mechanics it uses. */
+export function rulesOf(level: Level): string[] {
+  const out = new Set<string>();
+  if (level.ruleCard) out.add(level.ruleCard);
+  for (const c of level.constraints) {
+    const t = (c as { type: string }).type;
+    if (t === 'unattendedPair') out.add('pairs');
+    if (t === 'outnumber') out.add('outnumber');
+    if (t === 'jealousCouples') out.add('couples');
+    if (t === 'guardianRequired') out.add('guardian');
+    if (t === 'timeBudget') out.add('time');
+    if (t === 'current') out.add('currents');
+  }
+  if (level.boats.some((b) => b.maxWeightKg)) out.add('weight');
+  if (level.boats.some((b) => b.fuel !== undefined)) out.add('fuel');
+  if (level.boats.length > 1) out.add('twoBoats');
+  if ((level.locations?.length ?? 2) > 2) out.add('islands');
+  return [...out];
+}
+
 export function PauseMenu({ level, onExit }: { level: Level; onExit(): void }) {
   const s = useSession.getState();
+  const mode = useSession((x) => x.mode);
+  const run = useSession((x) => x.run);
   const st = useSettings();
   const [tab, setTab] = useState<'menu' | 'settings'>('menu');
+  const [card, setCard] = useState<string | null>(null);
   const resume = () => s.setPaused(false);
+  const rules = rulesOf(level);
+  if (card) return <RuleCard card={card} level={level} onClose={() => setCard(null)} />;
   return (
     <Backdrop label="Paused">
       {tab === 'menu' ? (
         <>
           <h2 className="text-3xl font-bold">Paused</h2>
-          <p className="text-ink-soft">{level.title}</p>
+          <p className="text-ink-soft">
+            {level.title} · {run ? 'Time Attack' : MODE_LABEL[mode]}
+          </p>
           <div className="mt-4 flex flex-col gap-2">
             <button className="btn btn-leaf text-xl" onClick={resume} autoFocus>
               ▶ Resume
@@ -231,16 +265,14 @@ export function PauseMenu({ level, onExit }: { level: Level; onExit(): void }) {
             >
               ⟲ Restart
             </button>
-            {level.ruleCard && (
-              <button
-                className="btn btn-cream"
-                onClick={() => {
-                  useProgress.setState((p) => ({ seenRuleCards: p.seenRuleCards.filter((c) => c !== level.ruleCard) }));
-                  resume();
-                }}
-              >
-                📜 Show the rules
-              </button>
+            {rules.length > 0 && (
+              <div className="flex flex-wrap justify-center gap-1.5" role="group" aria-label="Rules">
+                {rules.map((r) => (
+                  <button key={r} className="chip px-3 py-1.5 text-[14px]" onClick={() => setCard(r)}>
+                    📜 {ruleCardFor(r).title}
+                  </button>
+                ))}
+              </div>
             )}
             <button className="btn btn-cream" onClick={() => setTab('settings')}>
               ⚙️ Settings
@@ -269,6 +301,14 @@ export function PauseMenu({ level, onExit }: { level: Level; onExit(): void }) {
             <Toggle label="🤚 Left-handed layout" value={st.leftHanded} onChange={(v) => st.set({ leftHanded: v })} />
             <Toggle label="🪶 Lite mode" value={st.liteMode} onChange={(v) => st.set({ liteMode: v })} />
             <label className="flex min-h-11 items-center justify-between gap-3 text-left">
+              <span>🎚 Default mode</span>
+              <select className="rounded-xl bg-white px-2 py-1" value={st.defaultMode} onChange={(e) => st.set({ defaultMode: e.target.value as Mode })} aria-label="Default difficulty mode">
+                <option value="chill">Chill</option>
+                <option value="classic">Classic</option>
+                <option value="expert">Expert</option>
+              </select>
+            </label>
+            <label className="flex min-h-11 items-center justify-between gap-3 text-left">
               <span>✨ Graphics</span>
               <select
                 className="rounded-xl bg-white px-2 py-1"
@@ -293,48 +333,19 @@ export function PauseMenu({ level, onExit }: { level: Level; onExit(): void }) {
 }
 
 /** One-screen animated explanation the first time a mechanic appears. */
-export function RuleCard({ card, level }: { card: string; level: Level }) {
+export function RuleCard({ card, level, onClose }: { card: string; level: Level; onClose?(): void }) {
+  const def = ruleCardFor(card);
   const done = () => {
     audio.play('tap');
     useProgress.getState().markRuleCard(card);
+    onClose?.();
   };
-  const emoji = (id: string) => (level.entities.find((e) => e.id === id) as { emoji?: string } | undefined)?.emoji ?? '🙂';
   return (
     <Backdrop label="New rule">
-      <p className="text-sm font-bold tracking-wider text-coral uppercase">New rule</p>
-      {card === 'pairs' && (
-        <>
-          <h2 className="text-2xl font-bold">Some pairs can't be left alone</h2>
-          <div className="relative mx-auto my-5 h-28 w-64" aria-hidden>
-            <motion.span className="absolute top-8 left-8 text-5xl" animate={{ x: [0, 50, 0] }} transition={{ duration: 2.4, repeat: Infinity }}>
-              {emoji('wolf')}
-            </motion.span>
-            <motion.span className="absolute top-8 right-8 text-5xl" animate={{ x: [0, 16, 0], rotate: [0, -10, 0] }} transition={{ duration: 2.4, repeat: Infinity }}>
-              {emoji('goat')}
-            </motion.span>
-            <motion.span className="absolute top-0 left-1/2 -translate-x-1/2 text-5xl" animate={{ opacity: [1, 0, 1], y: [0, -10, 0] }} transition={{ duration: 2.4, repeat: Infinity, times: [0, 0.5, 1] }}>
-              {emoji('farmer')}
-            </motion.span>
-          </div>
-          <p className="text-lg leading-snug text-ink/85">When the farmer rows away, the wolf will chase the goat. Never leave a risky pair without a guardian.</p>
-        </>
-      )}
-      {card === 'weight' && (
-        <>
-          <h2 className="text-2xl font-bold">Mind the weight</h2>
-          <div className="mx-auto my-5 flex items-end justify-center gap-3 text-5xl" aria-hidden>
-            <motion.span animate={{ y: [0, -8, 0] }} transition={{ duration: 1.2, repeat: Infinity }}>
-              👧👧
-            </motion.span>
-            <span>⚖️</span>
-            <motion.span animate={{ y: [0, 10, 0], rotate: [0, 8, 0] }} transition={{ duration: 1.6, repeat: Infinity }}>
-              🛶
-            </motion.span>
-          </div>
-          <p className="text-lg leading-snug text-ink/85">The boat only carries so many kilograms. Watch the ⚖️ gauge: it turns red before the boat sinks.</p>
-        </>
-      )}
-      {card !== 'pairs' && card !== 'weight' && <h2 className="text-2xl font-bold">{card}</h2>}
+      <p className="text-sm font-bold tracking-wider text-coral uppercase">{onClose ? 'Rule' : 'New rule'}</p>
+      <h2 className="text-2xl font-bold">{def.title}</h2>
+      {def.art(emojiLookup(level))}
+      <p className="text-lg leading-snug text-ink/85">{def.body}</p>
       <button className="btn btn-sun mt-5 w-full text-xl" onClick={done} autoFocus>
         Got it!
       </button>

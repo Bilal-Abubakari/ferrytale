@@ -1,0 +1,102 @@
+{
+  "$schema": "../../schema/level.schema.json",
+  "id": "w3-09",
+  "world": 3,
+  "index": 9,
+  "title": "One Broom Between Them",
+  "intro": "Only Hazel rows among the witches. Plan her trips carefully.",
+  "par": 13,
+  "entities": [
+    {
+      "id": "ada",
+      "kind": "villager",
+      "name": "Ada",
+      "tags": [
+        "human"
+      ],
+      "emoji": "👩‍🦰",
+      "weightKg": 60,
+      "canRow": true
+    },
+    {
+      "id": "bram",
+      "kind": "villager",
+      "name": "Bram",
+      "tags": [
+        "human"
+      ],
+      "emoji": "🧔",
+      "weightKg": 60,
+      "canRow": true
+    },
+    {
+      "id": "cleo",
+      "kind": "villager",
+      "name": "Cleo",
+      "tags": [
+        "human"
+      ],
+      "emoji": "👩",
+      "weightKg": 60,
+      "canRow": true
+    },
+    {
+      "id": "hazel",
+      "kind": "witch",
+      "name": "Hazel",
+      "tags": [
+        "witch"
+      ],
+      "emoji": "🧙‍♀️",
+      "weightKg": 55,
+      "canRow": true
+    },
+    {
+      "id": "morwen",
+      "kind": "witch",
+      "name": "Morwen",
+      "tags": [
+        "witch"
+      ],
+      "emoji": "🧙‍♀️",
+      "weightKg": 55,
+      "canRow": false
+    },
+    {
+      "id": "nettle",
+      "kind": "witch",
+      "name": "Nettle",
+      "tags": [
+        "witch"
+      ],
+      "emoji": "🧙‍♀️",
+      "weightKg": 55,
+      "canRow": false
+    }
+  ],
+  "boats": [
+    {
+      "id": "boat",
+      "seats": 2,
+      "requiresRower": true,
+      "location": "left"
+    }
+  ],
+  "constraints": [
+    {
+      "type": "outnumber",
+      "victims": {
+        "tags": [
+          "human"
+        ]
+      },
+      "aggressors": {
+        "tags": [
+          "witch"
+        ]
+      },
+      "message": "When witches outnumber the villagers, poof: frogs!",
+      "effect": "frog"
+    }
+  ]
+}

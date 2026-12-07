@@ -2,7 +2,7 @@
 
 *Every crossing tells a story.* A cozy 3D river-crossing puzzle PWA.
 
-**Status: Phase 2 (3D vertical slice).** Meadow Ferry is playable in 3D: toon characters, a custom water shader, failure choreography, a win celebration, procedural audio and the full HUD. Worlds 1–2 are playable, with World 2 shown in meadow colours until Phase 3. Screenshots are in `docs/phase-2/`.
+**Status: Phase 3 (all content).** All seven worlds and 70 levels are playable in 3D, each with its own biome, palette, water, weather and music: Meadow Ferry, Heavy Hearts Harbor, Witchwood Bayou (outnumbering), Castle Couples (jealous couples), Family Rapids (guardian rules), Lantern Night (time budget) and Storm Delta (islands, currents, two boats, fuel). The release also adds the world map with fogged locked worlds, per-level Chill / Classic / Expert modes, timers, rule cards and Time Attack. Screenshots are in `docs/phase-3/` (Phase 2's are in `docs/phase-2/`).
 
 ## Quick start
 
@@ -10,7 +10,8 @@
 corepack enable          # gives you pnpm 12 (needs corepack ≥ 0.37: npm i -g corepack@latest)
 pnpm install
 pnpm dev                 # the game at http://localhost:5173
-                         #   ?dev            unlock every level
+                         #   ?dev            unlock every level and mode
+                         #   ?dev&play=w7-10[&mode=expert]   jump straight into a level
                          #   ?board&level=w1-04   the 2D debug board
 ```
 
@@ -27,10 +28,11 @@ pnpm dev                 # the game at http://localhost:5173
 
 ```
 apps/web            React app
-  src/scene           R3F scene: water shader, meadow, boat, characters, director (choreography), camera, post
+  src/scene           R3F scene: layout (banks, islands, docks, paths), water shader, environment, biomes,
+                      weather, boats, characters, director (choreography), camera, post
   src/state           Zustand stores: session (one play-through), progress, settings, quality tier
-  src/ui              Title, level map, HUD, overlays, DOM label layer, screen-reader announcer
-  src/audio           Procedural WebAudio SFX and music (no audio files)
+  src/ui              Title, world map + level card, HUD, overlays, rule cards, Time Attack, DOM labels, announcer
+  src/audio           Procedural WebAudio SFX and per-world music (no audio files)
   src/game.config.ts  Timings and scoring weights, all in one place
   src/debug           Phase 1 debug board (?board)
 packages/engine     Pure TS rules engine and BFS solver. No React, no three.js, no Node APIs
@@ -59,7 +61,14 @@ supabase            Phase 4
 
 ## Playing and accessibility
 
-- Tap a character to board or unboard; drag works too. Tap **Row** to cross. If the crossing is risky, the Row button turns amber and says who looks nervous. You can still row: you'll get to see what happens.
-- Keyboard: `1`–`9` board the Nth character on the boat's bank, `Enter`/`Space` rows, `U` undoes, `R` restarts, `H` gives a hint, `Esc` pauses.
+- Tap a character to board or unboard; drag works too. Tap **Row** to cross. On island levels, pick where to row with the destination buttons above Row. With two boats, tap a boat (or use the boat picker) to choose which one you load.
+- Modes are chosen per play on the level card:
+  - **Chill**: no timer and unlimited undo. A risky crossing turns the Row button amber and says who looks nervous. You can still row and see what happens.
+  - **Classic**: a soft par-time timer (only the speed bonus depends on it). Each undo costs a star.
+  - **Expert**: a hard countdown of par time × 1.5, no warnings and no undo. It unlocks per world once every level there is cleared in Classic.
+- The timer ring around Pause shifts from green to red. In the last 10 seconds it throbs with a heartbeat and the percussion layer kicks in.
+- **Time Attack** (after 5 solved levels): 5 random solved levels against one clock. Time left over becomes bonus points.
+- Worlds open when the previous world's boss is beaten. Rule cards appear the first time a mechanic shows up and can be re-read from the pause menu.
+- Keyboard: `1`–`9` board the Nth character at the active boat, `Enter`/`Space` rows, arrow keys pick the destination, `B` switches boats, `U` undoes, `R` restarts, `H` gives a hint, `Esc` pauses.
 - A polite live region narrates every action, so screen readers follow along.
-- Settings: reduced motion, left-handed layout, always show weights, rule reminders, music and SFX volume, haptics, and graphics quality (Auto steps down when FPS drops).
+- Settings: default mode, reduced motion, left-handed layout, always show weights, rule reminders, music and SFX volume, haptics, and graphics quality (Auto steps down when FPS drops).

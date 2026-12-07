@@ -1,0 +1,102 @@
+{
+  "$schema": "../../schema/level.schema.json",
+  "id": "w3-05",
+  "world": 3,
+  "index": 5,
+  "title": "The Ferryman's Riddle",
+  "intro": "The famous one: three villagers, three witches, a boat for two.",
+  "par": 11,
+  "entities": [
+    {
+      "id": "ada",
+      "kind": "villager",
+      "name": "Ada",
+      "tags": [
+        "human"
+      ],
+      "emoji": "👩‍🦰",
+      "weightKg": 60,
+      "canRow": true
+    },
+    {
+      "id": "bram",
+      "kind": "villager",
+      "name": "Bram",
+      "tags": [
+        "human"
+      ],
+      "emoji": "🧔",
+      "weightKg": 60,
+      "canRow": true
+    },
+    {
+      "id": "cleo",
+      "kind": "villager",
+      "name": "Cleo",
+      "tags": [
+        "human"
+      ],
+      "emoji": "👩",
+      "weightKg": 60,
+      "canRow": true
+    },
+    {
+      "id": "hazel",
+      "kind": "witch",
+      "name": "Hazel",
+      "tags": [
+        "witch"
+      ],
+      "emoji": "🧙‍♀️",
+      "weightKg": 55,
+      "canRow": true
+    },
+    {
+      "id": "morwen",
+      "kind": "witch",
+      "name": "Morwen",
+      "tags": [
+        "witch"
+      ],
+      "emoji": "🧙‍♀️",
+      "weightKg": 55,
+      "canRow": true
+    },
+    {
+      "id": "nettle",
+      "kind": "witch",
+      "name": "Nettle",
+      "tags": [
+        "witch"
+      ],
+      "emoji": "🧙‍♀️",
+      "weightKg": 55,
+      "canRow": true
+    }
+  ],
+  "boats": [
+    {
+      "id": "boat",
+      "seats": 2,
+      "requiresRower": true,
+      "location": "left"
+    }
+  ],
+  "constraints": [
+    {
+      "type": "outnumber",
+      "victims": {
+        "tags": [
+          "human"
+        ]
+      },
+      "aggressors": {
+        "tags": [
+          "witch"
+        ]
+      },
+      "message": "When witches outnumber the villagers, poof: frogs!",
+      "effect": "frog"
+    }
+  ]
+}

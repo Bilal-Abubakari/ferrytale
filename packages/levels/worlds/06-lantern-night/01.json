@@ -1,0 +1,74 @@
+{
+  "$schema": "../../schema/level.schema.json",
+  "id": "w6-01",
+  "world": 6,
+  "index": 1,
+  "title": "Three Friends, One Lantern",
+  "intro": "The boat needs the lantern, and it lasts 7 minutes. The slowest rower sets the pace.",
+  "par": 3,
+  "entities": [
+    {
+      "id": "lumi",
+      "kind": "friend",
+      "name": "Lumi",
+      "tags": [
+        "person"
+      ],
+      "crossTimeSec": 60,
+      "emoji": "🧒",
+      "weightKg": 55,
+      "canRow": true
+    },
+    {
+      "id": "ollie",
+      "kind": "friend",
+      "name": "Ollie",
+      "tags": [
+        "person"
+      ],
+      "crossTimeSec": 120,
+      "emoji": "👦",
+      "weightKg": 55,
+      "canRow": true
+    },
+    {
+      "id": "juniper",
+      "kind": "friend",
+      "name": "Juniper",
+      "tags": [
+        "person"
+      ],
+      "crossTimeSec": 240,
+      "emoji": "👧",
+      "weightKg": 55,
+      "canRow": true
+    }
+  ],
+  "boats": [
+    {
+      "id": "boat",
+      "seats": 2,
+      "requiresRower": true,
+      "location": "left",
+      "skin": "lantern"
+    }
+  ],
+  "constraints": [
+    {
+      "type": "timeBudget",
+      "budgetSec": 420,
+      "message": "The lantern only lasts 7 minutes. It burned out mid-river!",
+      "effect": "lanternOut"
+    }
+  ],
+  "flags": [
+    "tutorial",
+    "new-mechanic"
+  ],
+  "ruleCard": "time",
+  "coach": [
+    "Each crossing takes as long as the slowest person aboard.",
+    "Someone fast should bring the lantern back.",
+    "Keep an eye on the minutes left."
+  ]
+}

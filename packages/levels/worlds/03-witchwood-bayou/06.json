@@ -1,0 +1,117 @@
+{
+  "$schema": "../../schema/level.schema.json",
+  "id": "w3-06",
+  "world": 3,
+  "index": 6,
+  "title": "The Big Broom",
+  "intro": "A roomy punt for three. Only Hazel knows how to steer it.",
+  "par": 5,
+  "flags": [
+    "breather"
+  ],
+  "entities": [
+    {
+      "id": "ada",
+      "kind": "villager",
+      "name": "Ada",
+      "tags": [
+        "human"
+      ],
+      "emoji": "👩‍🦰",
+      "weightKg": 60,
+      "canRow": true
+    },
+    {
+      "id": "bram",
+      "kind": "villager",
+      "name": "Bram",
+      "tags": [
+        "human"
+      ],
+      "emoji": "🧔",
+      "weightKg": 60,
+      "canRow": true
+    },
+    {
+      "id": "cleo",
+      "kind": "villager",
+      "name": "Cleo",
+      "tags": [
+        "human"
+      ],
+      "emoji": "👩",
+      "weightKg": 60,
+      "canRow": true
+    },
+    {
+      "id": "dov",
+      "kind": "villager",
+      "name": "Dov",
+      "tags": [
+        "human"
+      ],
+      "emoji": "👨‍🦱",
+      "weightKg": 60,
+      "canRow": true
+    },
+    {
+      "id": "hazel",
+      "kind": "witch",
+      "name": "Hazel",
+      "tags": [
+        "witch"
+      ],
+      "emoji": "🧙‍♀️",
+      "weightKg": 55,
+      "canRow": true
+    },
+    {
+      "id": "morwen",
+      "kind": "witch",
+      "name": "Morwen",
+      "tags": [
+        "witch"
+      ],
+      "emoji": "🧙‍♀️",
+      "weightKg": 55,
+      "canRow": false
+    },
+    {
+      "id": "nettle",
+      "kind": "witch",
+      "name": "Nettle",
+      "tags": [
+        "witch"
+      ],
+      "emoji": "🧙‍♀️",
+      "weightKg": 55,
+      "canRow": false
+    }
+  ],
+  "boats": [
+    {
+      "id": "boat",
+      "seats": 3,
+      "requiresRower": true,
+      "location": "left",
+      "skin": "wide"
+    }
+  ],
+  "constraints": [
+    {
+      "type": "outnumber",
+      "victims": {
+        "tags": [
+          "human"
+        ]
+      },
+      "aggressors": {
+        "tags": [
+          "witch"
+        ]
+      },
+      "message": "When witches outnumber the villagers, poof: frogs!",
+      "effect": "frog"
+    }
+  ]
+}

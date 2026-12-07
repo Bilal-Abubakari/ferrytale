@@ -1,0 +1,145 @@
+{
+  "$schema": "../../schema/level.schema.json",
+  "id": "w7-05",
+  "world": 7,
+  "index": 5,
+  "title": "One-Way Channels",
+  "intro": "The storm has made some channels one-way. Read the arrows!",
+  "par": 11,
+  "locations": [
+    "left",
+    "isle1",
+    "isle2",
+    "right"
+  ],
+  "routes": [
+    {
+      "from": "left",
+      "to": "isle1"
+    },
+    {
+      "from": "left",
+      "to": "isle2"
+    },
+    {
+      "from": "isle1",
+      "to": "right"
+    },
+    {
+      "from": "isle2",
+      "to": "right"
+    },
+    {
+      "from": "isle1",
+      "to": "isle2"
+    }
+  ],
+  "places": {
+    "isle1": {
+      "name": "Gull Rock",
+      "emoji": "🪨"
+    },
+    "isle2": {
+      "name": "Palm Key",
+      "emoji": "🌴"
+    }
+  },
+  "entities": [
+    {
+      "id": "farmer",
+      "kind": "farmer",
+      "name": "Farmer Fern",
+      "tags": [
+        "human"
+      ],
+      "emoji": "🧑‍🌾",
+      "weightKg": 75,
+      "canRow": true
+    },
+    {
+      "id": "wolf",
+      "kind": "wolf",
+      "emoji": "🐺",
+      "weightKg": 40,
+      "canRow": false,
+      "tags": []
+    },
+    {
+      "id": "goat",
+      "kind": "goat",
+      "emoji": "🐐",
+      "weightKg": 30,
+      "canRow": false,
+      "tags": []
+    },
+    {
+      "id": "cabbage",
+      "kind": "cabbage",
+      "emoji": "🥬",
+      "weightKg": 2,
+      "canRow": false,
+      "tags": []
+    }
+  ],
+  "boats": [
+    {
+      "id": "boat",
+      "seats": 2,
+      "requiresRower": true,
+      "location": "left",
+      "skin": "storm"
+    }
+  ],
+  "constraints": [
+    {
+      "type": "unattendedPair",
+      "a": {
+        "ids": [
+          "wolf"
+        ]
+      },
+      "b": {
+        "ids": [
+          "goat"
+        ]
+      },
+      "guardian": {
+        "ids": [
+          "farmer"
+        ]
+      },
+      "message": "The wolf chases the goat when nobody is watching!",
+      "effect": "chase"
+    },
+    {
+      "type": "unattendedPair",
+      "a": {
+        "ids": [
+          "goat"
+        ]
+      },
+      "b": {
+        "ids": [
+          "cabbage"
+        ]
+      },
+      "guardian": {
+        "ids": [
+          "farmer"
+        ]
+      },
+      "message": "Left alone, the goat munches the cabbage.",
+      "effect": "munch"
+    },
+    {
+      "type": "oneWay",
+      "from": "isle1",
+      "to": "right"
+    },
+    {
+      "type": "oneWay",
+      "from": "right",
+      "to": "isle2"
+    }
+  ]
+}

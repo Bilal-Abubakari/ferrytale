@@ -1,0 +1,152 @@
+{
+  "$schema": "../../schema/level.schema.json",
+  "id": "w7-10",
+  "world": 7,
+  "index": 10,
+  "title": "Eye of the Storm",
+  "intro": "Two islands, a wild current, and a coven. Only a villager aboard can steer through the current to Gull Rock.",
+  "par": 18,
+  "flags": [
+    "boss"
+  ],
+  "locations": [
+    "left",
+    "isle1",
+    "isle2",
+    "right"
+  ],
+  "routes": [
+    {
+      "from": "left",
+      "to": "isle1"
+    },
+    {
+      "from": "left",
+      "to": "isle2"
+    },
+    {
+      "from": "isle1",
+      "to": "right"
+    },
+    {
+      "from": "isle2",
+      "to": "right"
+    },
+    {
+      "from": "isle1",
+      "to": "isle2"
+    }
+  ],
+  "places": {
+    "isle1": {
+      "name": "Gull Rock",
+      "emoji": "🪨"
+    },
+    "isle2": {
+      "name": "Palm Key",
+      "emoji": "🌴"
+    }
+  },
+  "entities": [
+    {
+      "id": "ada",
+      "kind": "villager",
+      "name": "Ada",
+      "tags": [
+        "human"
+      ],
+      "emoji": "👩‍🦰",
+      "weightKg": 60,
+      "canRow": true
+    },
+    {
+      "id": "bram",
+      "kind": "villager",
+      "name": "Bram",
+      "tags": [
+        "human"
+      ],
+      "emoji": "🧔",
+      "weightKg": 60,
+      "canRow": true
+    },
+    {
+      "id": "cleo",
+      "kind": "villager",
+      "name": "Cleo",
+      "tags": [
+        "human"
+      ],
+      "emoji": "👩",
+      "weightKg": 60,
+      "canRow": true
+    },
+    {
+      "id": "hazel",
+      "kind": "witch",
+      "name": "Hazel",
+      "tags": [
+        "witch"
+      ],
+      "emoji": "🧙‍♀️",
+      "weightKg": 55,
+      "canRow": true
+    },
+    {
+      "id": "morwen",
+      "kind": "witch",
+      "name": "Morwen",
+      "tags": [
+        "witch"
+      ],
+      "emoji": "🧙‍♀️",
+      "weightKg": 55,
+      "canRow": true
+    },
+    {
+      "id": "nettle",
+      "kind": "witch",
+      "name": "Nettle",
+      "tags": [
+        "witch"
+      ],
+      "emoji": "🧙‍♀️",
+      "weightKg": 55,
+      "canRow": true
+    }
+  ],
+  "boats": [
+    {
+      "id": "boat",
+      "seats": 2,
+      "requiresRower": true,
+      "location": "left",
+      "skin": "storm"
+    }
+  ],
+  "constraints": [
+    {
+      "type": "outnumber",
+      "victims": {
+        "tags": [
+          "human"
+        ]
+      },
+      "aggressors": {
+        "tags": [
+          "witch"
+        ]
+      },
+      "message": "When witches outnumber the villagers, poof: frogs!",
+      "effect": "frog"
+    },
+    {
+      "type": "current",
+      "from": "left",
+      "to": "isle1",
+      "driftTo": "isle2",
+      "unlessTag": "human",
+      "message": "With no villager to steer, the current sweeps the boat to Palm Key!"
+    }
+  ]
+}

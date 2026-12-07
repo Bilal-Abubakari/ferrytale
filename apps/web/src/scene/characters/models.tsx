@@ -81,15 +81,28 @@ const Capsule = ({ p = [0, 0, 0], r = [0, 0, 0], a, c }: { p?: [number, number, 
 
 // ---------- people ----------
 
+type Hat =
+  | 'straw' | 'cap' | 'none' | 'captain' | 'bun' | 'witch' | 'crown' | 'tiara' | 'helmet' | 'jester' | 'police'
+  | 'beanie' | 'safari' | 'top' | 'sunhat' | 'hennin' | 'feather' | 'bonnet' | 'flower' | 'sou';
+
 interface PersonLook {
   skin: string;
   shirt: string;
   pants: string;
   hair: string;
-  hat?: 'straw' | 'cap' | 'none' | 'captain' | 'bun';
+  hat?: Hat;
   hatColor?: string;
   beard?: boolean;
   burlap?: boolean;
+  /** Long skirt / robe colour. */
+  dress?: string;
+  robe?: boolean;
+  cape?: string;
+  stripes?: string;
+  mask?: boolean;
+  badge?: boolean;
+  hold?: 'lantern' | 'broom' | 'scepter';
+  nose?: string;
 }
 
 function person(look: PersonLook, scale = 1): ModelInfo {
@@ -112,19 +125,144 @@ function person(look: PersonLook, scale = 1): ModelInfo {
         <group ref={rig.armR} position={[0.27, 0.66, 0]}>
           <Capsule p={[0, -0.14, 0]} r={[0, 0, -0.15]} a={[0.06, 0.18]} c={look.shirt} />
           <Sphere p={[0.03, -0.3, 0]} s={0.06} c={look.skin} />
+          {look.hold === 'lantern' && (
+            <group position={[0.05, -0.34, 0.06]}>
+              <Cyl p={[0, -0.04, 0]} a={[0.008, 0.008, 0.1, 4]} c="#3b2a20" />
+              <mesh position={[0, -0.14, 0]} material={toon('#ffe7a3', { emissive: '#ffae2e', rim: 0 })}>
+                <sphereGeometry args={[0.075, 10, 8]} />
+              </mesh>
+              <Cyl p={[0, -0.07, 0]} a={[0.05, 0.06, 0.03, 8]} c="#3b2a20" />
+            </group>
+          )}
+          {look.hold === 'broom' && (
+            <group position={[0.04, -0.3, 0.04]} rotation={[0.25, 0, 0.1]}>
+              <Cyl p={[0, 0.05, 0]} a={[0.018, 0.018, 0.95, 5]} c="#8a5a3b" />
+              <Cone p={[0, -0.48, 0]} a={[0.09, 0.22, 8]} c="#d9b45e" />
+            </group>
+          )}
+          {look.hold === 'scepter' && (
+            <group position={[0.04, -0.3, 0.04]}>
+              <Cyl p={[0, 0.12, 0]} a={[0.015, 0.015, 0.45, 5]} c="#ffd166" />
+              <mesh position={[0, 0.37, 0]} material={toon('#ff5a7a', { emissive: '#5a0010' })}>
+                <icosahedronGeometry args={[0.05, 0]} />
+              </mesh>
+            </group>
+          )}
         </group>
+        {look.dress && <Cone p={[0, look.robe ? 0.3 : 0.27, 0]} a={[look.robe ? 0.34 : 0.3, look.robe ? 0.6 : 0.44, 14]} c={look.dress} />}
+        {look.cape && <Sphere p={[0, 0.5, -0.17]} s={[0.27, 0.38, 0.07]} c={look.cape} />}
+        {look.stripes &&
+          [0.4, 0.52, 0.64].map((y) => <Cyl key={y} p={[0, y, 0]} a={[0.218, 0.218, 0.035, 14]} c={look.stripes!} />)}
+        {look.badge && <Sphere p={[-0.1, 0.62, 0.2]} s={0.035} c="#ffd166" />}
         <group ref={rig.head} position={[0, 0.95, 0]}>
           <Sphere s={[0.27, 0.26, 0.25]} c={look.burlap ? '#d9b47a' : look.skin} />
-          <Sphere p={[0, -0.03, 0.24]} s={0.045} c={look.burlap ? '#c49a5e' : '#f2a58a'} />
+          <Sphere p={[0, -0.03, 0.24]} s={look.nose ? [0.045, 0.045, 0.08] : 0.045} c={look.nose ?? (look.burlap ? '#c49a5e' : '#f2a58a')} />
           {!look.burlap && (
             <>
               <Sphere p={[-0.17, -0.06, 0.17]} s={[0.05, 0.03, 0.02]} c="#ff9aa2" castShadow={false} />
               <Sphere p={[0.17, -0.06, 0.17]} s={[0.05, 0.03, 0.02]} c="#ff9aa2" castShadow={false} />
             </>
           )}
-          <Eyes rig={rig} y={0.04} z={0.205} gap={0.085} size={0.055} />
+          {look.mask && (
+            <mesh position={[0, 0.04, 0]} rotation-x={Math.PI / 2} material={toon('#24323b')}>
+              <torusGeometry args={[0.245, 0.045, 6, 20]} />
+            </mesh>
+          )}
+          <Eyes rig={rig} y={0.04} z={look.mask ? 0.24 : 0.205} gap={0.085} size={0.055} />
           {look.beard && <Sphere p={[0, -0.14, 0.13]} s={[0.17, 0.11, 0.12]} c={look.hair} />}
-          {look.hat !== 'straw' && look.hat !== 'captain' && <Sphere p={[0, 0.08, -0.03]} s={[0.28, 0.22, 0.25]} c={look.hair} />}
+          {!['straw', 'captain', 'helmet', 'beanie', 'safari', 'sou'].includes(look.hat ?? '') && <Sphere p={[0, 0.08, -0.03]} s={[0.28, 0.22, 0.25]} c={look.hair} />}
+          {look.hat === 'witch' && (
+            <group position={[0, 0.2, -0.02]} rotation={[-0.15, 0, 0.12]}>
+              <Cyl a={[0.42, 0.42, 0.025, 18]} c={look.hatColor ?? '#4a2d6b'} />
+              <Cone p={[0, 0.3, -0.03]} r={[-0.25, 0, 0]} a={[0.22, 0.62, 12]} c={look.hatColor ?? '#4a2d6b'} />
+              <Cyl p={[0, 0.04, 0]} a={[0.225, 0.23, 0.05, 14]} c="#c6f56b" />
+            </group>
+          )}
+          {(look.hat === 'crown' || look.hat === 'tiara') && (
+            <group position={[0, 0.22, -0.01]}>
+              {look.hat === 'crown' && <Cyl a={[0.17, 0.16, 0.1, 10]} c="#ffd166" />}
+              {[0, 1, 2, 3, 4].map((i) => {
+                const a = (i / 5) * Math.PI * 2;
+                return look.hat === 'crown' ? (
+                  <Cone key={i} p={[Math.sin(a) * 0.15, 0.09, Math.cos(a) * 0.15]} a={[0.035, 0.09, 4]} c="#ffd166" />
+                ) : null;
+              })}
+              {look.hat === 'tiara' && <Cone p={[0, 0.02, 0.15]} a={[0.05, 0.1, 4]} c="#ffd166" />}
+              {look.hat === 'tiara' && (
+                <mesh position={[0, -0.02, 0.06]} rotation-x={Math.PI / 2 - 0.4} material={toon('#ffd166')}>
+                  <torusGeometry args={[0.16, 0.015, 6, 16, Math.PI]} />
+                </mesh>
+              )}
+              <Sphere p={[0, look.hat === 'crown' ? 0.02 : 0.03, 0.17]} s={0.03} c="#ff5a7a" />
+            </group>
+          )}
+          {look.hat === 'helmet' && (
+            <group position={[0, 0.04, 0]}>
+              <Sphere s={[0.3, 0.29, 0.29]} c="#c9d1d9" />
+              <Cyl p={[0, 0.04, 0.2]} r={[Math.PI / 2, 0, 0]} a={[0.2, 0.2, 0.06, 12]} c="#aeb8c2" />
+              <Cone p={[0, 0.36, -0.04]} r={[-0.5, 0, 0]} a={[0.06, 0.24, 6]} c={look.hatColor ?? '#e5484d'} />
+            </group>
+          )}
+          {look.hat === 'jester' && (
+            <group position={[0, 0.17, 0]}>
+              <Sphere s={[0.29, 0.14, 0.27]} c="#e5484d" />
+              <Cone p={[-0.2, 0.14, 0]} r={[0, 0, 1.0]} a={[0.09, 0.32, 8]} c="#e5484d" />
+              <Cone p={[0.2, 0.14, 0]} r={[0, 0, -1.0]} a={[0.09, 0.32, 8]} c="#ffcf3f" />
+              <Sphere p={[-0.36, 0.27, 0]} s={0.05} c="#ffcf3f" />
+              <Sphere p={[0.36, 0.27, 0]} s={0.05} c="#e5484d" />
+            </group>
+          )}
+          {look.hat === 'police' && (
+            <group position={[0, 0.16, 0]} rotation={[-0.08, 0, 0]}>
+              <Cyl a={[0.24, 0.26, 0.14, 14]} c="#1f2a44" />
+              <Cyl p={[0, 0.08, 0.02]} a={[0.29, 0.28, 0.05, 14]} c="#1f2a44" />
+              <Cyl p={[0, -0.05, 0.2]} r={[0.4, 0, 0]} a={[0.15, 0.15, 0.02, 12]} c="#24323b" />
+              <Sphere p={[0, 0.03, 0.25]} s={0.035} c="#ffd166" />
+            </group>
+          )}
+          {look.hat === 'beanie' && <Sphere p={[0, 0.1, -0.02]} s={[0.29, 0.22, 0.28]} c={look.hatColor ?? '#24323b'} />}
+          {look.hat === 'safari' && (
+            <group position={[0, 0.14, 0]}>
+              <Sphere s={[0.29, 0.2, 0.28]} c={look.hatColor ?? '#d9c08a'} />
+              <Cyl p={[0, -0.03, 0]} a={[0.4, 0.4, 0.025, 18]} c={look.hatColor ?? '#d9c08a'} />
+            </group>
+          )}
+          {look.hat === 'sou' && (
+            <group position={[0, 0.14, -0.02]} rotation={[-0.2, 0, 0]}>
+              <Sphere s={[0.29, 0.2, 0.28]} c="#ffcf3f" />
+              <Cyl p={[0, -0.06, -0.05]} r={[-0.3, 0, 0]} a={[0.36, 0.36, 0.025, 18]} c="#ffcf3f" />
+            </group>
+          )}
+          {look.hat === 'top' && (
+            <group position={[0, 0.2, 0]}>
+              <Cyl a={[0.3, 0.3, 0.02, 16]} c={look.hatColor ?? '#24323b'} />
+              <Cyl p={[0, 0.15, 0]} a={[0.17, 0.17, 0.3, 14]} c={look.hatColor ?? '#24323b'} />
+              <Cyl p={[0, 0.04, 0]} a={[0.175, 0.175, 0.05, 14]} c="#b8344a" />
+            </group>
+          )}
+          {look.hat === 'sunhat' && (
+            <group position={[0, 0.19, 0]} rotation={[-0.1, 0, -0.08]}>
+              <Cyl a={[0.46, 0.46, 0.02, 18]} c={look.hatColor ?? '#fff3d6'} />
+              <Sphere p={[0, 0.05, 0]} s={[0.21, 0.12, 0.21]} c={look.hatColor ?? '#fff3d6'} />
+              <Sphere p={[0.18, 0.06, 0.12]} s={0.06} c="#ff7a59" />
+            </group>
+          )}
+          {look.hat === 'hennin' && <Cone p={[0, 0.38, -0.08]} r={[-0.45, 0, 0]} a={[0.15, 0.6, 12]} c={look.hatColor ?? '#5fb85a'} />}
+          {look.hat === 'feather' && (
+            <group position={[0, 0.2, 0]}>
+              <Sphere s={[0.27, 0.1, 0.26]} c={look.hatColor ?? '#2f5d8a'} />
+              <mesh position={[0.12, 0.14, -0.06]} rotation-z={-0.5} scale={[0.04, 0.16, 0.02]} material={toon('#ffd166')}>
+                <sphereGeometry args={[1, 8, 6]} />
+              </mesh>
+            </group>
+          )}
+          {look.hat === 'bonnet' && (
+            <group position={[0, 0.12, -0.04]}>
+              <Sphere s={[0.31, 0.25, 0.27]} c={look.hatColor ?? '#ffd1e0'} />
+              <Sphere p={[0, -0.22, 0.12]} s={[0.04, 0.04, 0.02]} c="#ff7a9a" />
+            </group>
+          )}
+          {look.hat === 'flower' && <Sphere p={[0.18, 0.17, 0.08]} s={0.06} c={look.hatColor ?? '#ff7a9a'} />}
           {look.hat === 'bun' && <Sphere p={[0, 0.25, -0.12]} s={0.1} c={look.hair} />}
           {look.hat === 'straw' && (
             <group position={[0, 0.17, 0]} rotation={[-0.12, 0, 0.06]}>
@@ -318,7 +456,110 @@ const scarecrow: ModelInfo = {
   ),
 };
 
+const banana: ModelInfo = {
+  height: 0.6,
+  radius: 0.25,
+  scale: 1,
+  render: (rig) => (
+    <group ref={rig.head}>
+      {[-0.12, 0, 0.12].map((x, i) => (
+        <Capsule key={i} p={[x, 0.24 + (i === 1 ? 0.04 : 0), 0]} r={[0, 0, (i - 1) * 0.35]} a={[0.065, 0.26]} c={i === 1 ? '#ffd447' : '#ffdf6b'} />
+      ))}
+      <Cyl p={[0, 0.48, 0]} a={[0.03, 0.04, 0.08, 6]} c="#7a5a2a" />
+      <Eyes rig={rig} y={0.28} z={0.07} gap={0.045} size={0.035} />
+    </group>
+  ),
+};
+
+/** What villagers turn into when the witches win. Ribbit. */
+export const FROG: ModelInfo = {
+  height: 0.6,
+  radius: 0.3,
+  scale: 1,
+  render: (rig) => (
+    <group scale={1.1}>
+      <Sphere p={[0, 0.2, 0]} s={[0.3, 0.2, 0.3]} c="#6cc24a" />
+      <Sphere p={[0, 0.16, 0.12]} s={[0.22, 0.12, 0.2]} c="#c8ef9f" />
+      {[-1, 1].map((sx) => (
+        <group key={sx}>
+          <Sphere p={[sx * 0.24, 0.07, 0.15]} s={[0.1, 0.06, 0.12]} c="#58a83a" />
+          <Sphere p={[sx * 0.28, 0.08, -0.12]} s={[0.12, 0.09, 0.16]} c="#58a83a" />
+          <Sphere p={[sx * 0.12, 0.38, 0.12]} s={0.09} c="#6cc24a" />
+        </group>
+      ))}
+      <group ref={rig.head}>
+        <Eyes rig={rig} y={0.39} z={0.18} gap={0.12} size={0.06} />
+      </group>
+      <mesh position={[0, 0.17, 0.29]} rotation-x={Math.PI / 2} material={toon('#3f7a2a')}>
+        <torusGeometry args={[0.1, 0.012, 4, 12, Math.PI]} />
+      </mesh>
+    </group>
+  ),
+};
+
+const witch = (robe: string, hat: string, hold: PersonLook['hold'] = 'broom') =>
+  person({ skin: '#cdebb0', shirt: robe, pants: robe, hair: '#4a2d6b', hat: 'witch', hatColor: hat, dress: robe, robe: true, hold, nose: '#a8d68a' });
+const villager = (shirt: string, hair: string, opts: Partial<PersonLook> = {}) =>
+  person({ skin: '#f5c9a6', shirt, pants: '#5b4a3a', hair, hat: 'none', ...opts });
+const friend = (shirt: string, hair: string, opts: Partial<PersonLook> = {}, scale = 1) =>
+  person({ skin: '#f0c5a0', shirt, pants: '#2f3b55', hair, hat: 'none', hold: 'lantern', ...opts }, scale);
+
+/** Per-character looks within a kind (keyed by entity id). */
+const VARIANTS: Record<string, ModelInfo> = {
+  // Witchwood villagers
+  ada: villager('#7fb7a6', '#c46a2e', { hat: 'bun', hold: 'lantern' }),
+  bram: villager('#8a6a4a', '#4a3020', { beard: true, hat: 'cap', hatColor: '#5b6d42' }),
+  cleo: villager('#d98a5a', '#2b2b2b', { dress: '#a65a3a', hat: 'flower' }),
+  dov: villager('#5b7fa3', '#3b2a20', { hat: 'beanie', hatColor: '#9b6a3a' }),
+  esme: person({ skin: '#f0c5a0', shirt: '#8a7ab8', pants: '#5b4a3a', hair: '#e8e8e8', hat: 'bun', dress: '#6b5a9a' }, 0.92),
+  // witches
+  hazel: witch('#5b3f7a', '#3d2a5c'),
+  morwen: witch('#2f6b6b', '#1f4a4a'),
+  nettle: witch('#7a3f5b', '#4a2338', 'lantern'),
+  thistle: witch('#4a5c2f', '#2f3b1f'),
+  bramble: witch('#6b4a2f', '#3b2a1a', 'lantern'),
+  // Lantern Night friends
+  lumi: friend('#ffb347', '#c46a2e', { hat: 'bun' }, 0.72),
+  ollie: friend('#5fb85a', '#3b2a20', { hat: 'cap', hatColor: '#2f5d8a' }, 0.78),
+  rowan: friend('#d96fa3', '#4a3020'),
+  juniper: friend('#8fd3f4', '#a0522d', { hat: 'bun', dress: '#5b7fa3' }, 0.8),
+  basil: friend('#6b8f4a', '#4a3020', { beard: true }),
+  clover: friend('#c9a0dc', '#2b2b2b', { hat: 'flower', dress: '#8a6ab8' }),
+  wynn: friend('#e0634d', '#3b2a20', { hat: 'sunhat', hatColor: '#ffe7a3' }),
+  sage: friend('#7fb7a6', '#5b4a3a', { hat: 'beanie', hatColor: '#5b7fa3' }),
+  ivy: friend('#5fb85a', '#c46a2e', { dress: '#3f8f3a' }),
+  moss: friend('#6b5a4a', '#e8e8e8', { beard: true, hat: 'cap', hatColor: '#5b4a3a' }, 0.95),
+  elm: friend('#8fa37a', '#e8e8e8', { beard: true, hat: 'top', hatColor: '#3d4f6b' }, 0.95),
+  bo: friend('#a37a5b', '#d8d8d8', { beard: true, hat: 'beanie', hatColor: '#8a2a2a' }, 0.93),
+  wisp: friend('#b8a0d8', '#f0f0f0', { hat: 'bun', dress: '#7a6a9a' }, 0.9),
+};
+
 const MODELS: Record<string, ModelInfo> = {
+  villager: villager('#7fb7a6', '#4a3020'),
+  witch: witch('#5b3f7a', '#3d2a5c'),
+  friend: friend('#ffb347', '#4a3020'),
+  // Castle Couples
+  king: person({ skin: '#f0c5a0', shirt: '#b8344a', pants: '#3d2a5c', hair: '#8a5a2a', hat: 'crown', beard: true, cape: '#7a1f33', hold: 'scepter' }),
+  queen: person({ skin: '#f5c9a6', shirt: '#7a4ab8', pants: '#5b3f7a', hair: '#c46a2e', hat: 'crown', dress: '#6b3fa0', cape: '#b8344a' }),
+  prince: person({ skin: '#e8b48f', shirt: '#2f5d8a', pants: '#f4efe6', hair: '#3b2a20', hat: 'crown', cape: '#1f3a5c' }, 0.92),
+  princess: person({ skin: '#f5c9a6', shirt: '#ff9ac1', pants: '#d96fa3', hair: '#ffd166', hat: 'tiara', dress: '#ff8ab8' }, 0.9),
+  knight: person({ skin: '#e8b48f', shirt: '#aeb8c2', pants: '#7d8a96', hair: '#4a3020', hat: 'helmet', hatColor: '#e5484d', cape: '#2f5d8a' }),
+  lady: person({ skin: '#f5c9a6', shirt: '#5fb85a', pants: '#3f8f3a', hair: '#7a4a2a', hat: 'hennin', hatColor: '#9ad46e', dress: '#4aa36b' }),
+  duke: person({ skin: '#f0c5a0', shirt: '#24323b', pants: '#5b6d78', hair: '#4a3020', hat: 'top', hatColor: '#24323b' }),
+  duchess: person({ skin: '#f5c9a6', shirt: '#ffb347', pants: '#e08a2a', hair: '#3b2a20', hat: 'sunhat', hatColor: '#fff3d6', dress: '#ff9f4a' }),
+  baron: person({ skin: '#e8b48f', shirt: '#2f5d8a', pants: '#24323b', hair: '#8a5a2a', hat: 'feather', hatColor: '#2f5d8a', beard: true }),
+  baroness: person({ skin: '#f5c9a6', shirt: '#d96fa3', pants: '#a65a8a', hair: '#e7c55a', hat: 'bonnet', hatColor: '#ffd1e0', dress: '#e88ab8' }),
+  jester: person({ skin: '#f5c9a6', shirt: '#ffcf3f', pants: '#e5484d', hair: '#7a4a2a', hat: 'jester', stripes: '#e5484d' }, 0.9),
+  // Family Rapids
+  dad: person({ skin: '#c98d5e', shirt: '#c9b27a', pants: '#6b5a3a', hair: '#24201c', hat: 'safari', beard: true }),
+  mum: person({ skin: '#c98d5e', shirt: '#ff7a59', pants: '#5b4a8a', hair: '#24201c', hat: 'sunhat', hatColor: '#ffe7a3', dress: '#e85a3a' }),
+  son: person({ skin: '#b87a4f', shirt: '#3fa7c4', pants: '#5b6d42', hair: '#24201c', hat: 'cap', hatColor: '#ffb627' }, 0.72),
+  girl: person({ skin: '#b87a4f', shirt: '#ffcf3f', pants: '#d96fa3', hair: '#24201c', hat: 'bun', dress: '#ff9ac1' }, 0.7),
+  police: person({ skin: '#e8b48f', shirt: '#2f4f8f', pants: '#1f2a44', hair: '#3b2a20', hat: 'police', badge: true }),
+  thief: person({ skin: '#f0c5a0', shirt: '#f4f1ea', pants: '#24323b', hair: '#24323b', hat: 'beanie', hatColor: '#24323b', stripes: '#24323b', mask: true }),
+  grandma: person({ skin: '#c98d5e', shirt: '#9a6ab8', pants: '#5b4a3a', hair: '#e8e8e8', hat: 'bun', dress: '#7a4a9a' }, 0.92),
+  monkey: beast({ body: '#8a5a3b', belly: '#e8c59a', ears: 'round', snout: 0.02, tail: 'thin', nose: '#4a2d1f' }, 0.75),
+  banana,
   farmer: person({ skin: '#f5c9a6', shirt: '#e0634d', pants: '#3f6fb5', hair: '#7a4a2a', hat: 'straw' }),
   kid: person({ skin: '#e8b48f', shirt: '#ffcf3f', pants: '#4aa36b', hair: '#3b2a20', hat: 'cap', hatColor: '#e0634d' }, 0.74),
   father: person({ skin: '#e8b48f', shirt: '#2f5d8a', pants: '#2b3a4f', hair: '#4a3020', hat: 'captain', beard: true }),
@@ -342,12 +583,12 @@ const MODELS: Record<string, ModelInfo> = {
 
 const FALLBACK = person({ skin: '#f5c9a6', shirt: '#8fd3f4', pants: '#5b6d78', hair: '#555555', hat: 'none' });
 
-export function modelFor(kind: string): ModelInfo {
-  return MODELS[kind] ?? FALLBACK;
+export function modelFor(kind: string, id?: string): ModelInfo {
+  return (id && VARIANTS[id]) || MODELS[kind] || FALLBACK;
 }
 
 /** Kinds whose arms are wings (flap instead of swing). */
 export const WINGED = new Set(['crow', 'chicken', 'gull']);
 /** Kinds without legs (hop as a whole). */
-export const HOPPERS = new Set(['cabbage', 'corn', 'cheese']);
+export const HOPPERS = new Set(['cabbage', 'corn', 'cheese', 'banana']);
 

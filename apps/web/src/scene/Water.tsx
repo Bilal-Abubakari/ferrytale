@@ -2,15 +2,16 @@ import { useFrame } from '@react-three/fiber';
 import { useMemo } from 'react';
 import * as THREE from 'three';
 import type { WorldLook } from '../theme/tokens';
-import { SHORE_GLSL } from './layout';
+import { LAND_GLSL, landUniforms, river } from './layout';
 import { runtime } from './runtime';
 
 const vertex = /* glsl */ `
 uniform float uTime;
+uniform float uChop;
 varying vec3 vWorld;
 void main() {
   vec4 world = modelMatrix * vec4(position, 1.0);
-  float w = sin(world.x * 0.8 + uTime * 1.1) * 0.025 + sin(world.z * 1.3 - uTime * 0.9 + world.x * 0.3) * 0.02;
+  float w = (sin(world.x * 0.8 + uTime * 1.1) * 0.025 + sin(world.z * 1.3 - uTime * 0.9 + world.x * 0.3) * 0.02) * uChop;
   world.y += w;
   vWorld = world.xyz;
   gl_Position = projectionMatrix * viewMatrix * world;
@@ -26,10 +27,17 @@ uniform vec3 uSky;
 uniform vec3 uSunDir;
 uniform vec3 uBoat;
 uniform vec2 uBoatVel;
+uniform vec3 uBoat2;
+uniform vec2 uBoatVel2;
 uniform vec4 uRipples[8];
 uniform float uDetail;
+uniform float uChop;
+uniform float uFlow;
+uniform float uFoamAmt;
+uniform float uCaustic;
+uniform float uGlint;
 varying vec3 vWorld;
-${SHORE_GLSL}
+${LAND_GLSL}
 
 float hash(vec2 p) { return fract(sin(dot(p, vec2(127.1, 311.7))) * 43758.5453); }
 float noise(vec2 p) {
@@ -38,10 +46,27 @@ float noise(vec2 p) {
   return mix(mix(hash(i), hash(i + vec2(1, 0)), u.x), mix(hash(i + vec2(0, 1)), hash(i + vec2(1, 1)), u.x), u.y);
 }
 float heightField(vec2 p) {
-  float h = noise(p * 1.6 + vec2(uTime * 0.25, uTime * 0.1)) * 0.5;
-  h += noise(p * 3.1 - vec2(uTime * 0.18, -uTime * 0.22)) * 0.3;
-  if (uDetail > 0.5) h += noise(p * 7.0 + vec2(uTime * 0.6, 0.0)) * 0.12;
-  return h;
+  vec2 flow = vec2(uTime * uFlow, 0.0);
+  float h = noise(p * 1.6 - flow + vec2(uTime * 0.25, uTime * 0.1)) * 0.5;
+  h += noise(p * 3.1 - flow * 1.4 - vec2(uTime * 0.18, -uTime * 0.22)) * 0.3;
+  if (uDetail > 0.5) h += noise(p * 7.0 - flow * 2.0 + vec2(uTime * 0.6, 0.0)) * 0.12;
+  return h * uChop;
+}
+float wake(vec2 p, vec3 boat, vec2 vel) {
+  float speed = length(vel);
+  vec2 d = p - boat.xz;
+  float foam = 0.0;
+  if (speed > 0.02) {
+    vec2 dir = vel / speed;
+    float along = dot(d, -dir);
+    float lat = dot(d, vec2(-dir.y, dir.x));
+    float vline = exp(-pow((abs(lat) - along * 0.42 - 0.5) / (0.07 + along * 0.05), 2.0)) * exp(-along * 0.7) * step(0.0, along);
+    float churn = exp(-pow(lat / 0.35, 2.0)) * exp(-along * 1.6) * step(-0.1, along) * (0.5 + 0.5 * noise(p * 9.0 + uTime * 4.0));
+    foam = (vline * 0.9 + churn * 0.6) * clamp(speed * 0.8, 0.0, 1.0);
+  }
+  float r = length(d);
+  float ring = exp(-pow((r - 1.25) / 0.16, 2.0)) * (0.35 + 0.65 * noise(p * 7.0 + uTime * 2.0));
+  return max(foam, ring * 0.45);
 }
 float caustic(vec2 p) {
   float t = uTime * 0.6;
@@ -59,37 +84,31 @@ void main() {
   vec3 v = normalize(cameraPosition - vWorld);
   float fres = pow(1.0 - max(dot(n, v), 0.0), 3.0);
 
-  // depth from the shoreline (positive inside the river)
-  float s = shoreZ(p.x) - abs(p.y);
+  // depth from the nearest shore, banks and islands alike (positive inside the river)
+  float s = -landDistance(p);
   float depth = smoothstep(0.0, 2.3, s);
   vec3 col = mix(uShallow, uDeep, depth);
   // riverbed caustics show through the shallows
-  col += vec3(0.9, 1.0, 0.95) * caustic(p + n.xz * 0.6) * (1.0 - depth) * 0.22;
+  col += vec3(0.9, 1.0, 0.95) * caustic(p + n.xz * 0.6 - vec2(uTime * uFlow * 0.5, 0.0)) * (1.0 - depth) * 0.22 * uCaustic;
   // sky reflection + sun glint
   col = mix(col, uSky, fres * 0.55);
   vec3 r = reflect(-uSunDir, n);
-  col += vec3(1.0, 0.95, 0.85) * pow(max(dot(r, v), 0.0), 120.0) * 0.9;
+  col += vec3(1.0, 0.95, 0.85) * pow(max(dot(r, v), 0.0), 120.0) * 0.9 * uGlint;
+  // current streaks: long foam lines drifting downstream
+  float streak = smoothstep(0.82, 0.98, noise(vec2(p.x * 0.35 - uTime * uFlow * 0.9, p.y * 3.2))) * smoothstep(0.6, 1.6, s) * clamp(uFlow, 0.0, 1.0);
 
   // shoreline foam: a soft edge plus lapping bands
   float wob = noise(p * 2.5 + uTime * 0.3);
   float edge = 1.0 - smoothstep(0.02, 0.22 + wob * 0.12, s);
   float bands = smoothstep(0.75, 0.95, sin(s * 10.0 - uTime * 1.6 + wob * 2.0)) * (1.0 - smoothstep(0.0, 0.75, s)) * smoothstep(0.4, 0.7, wob + 0.25);
-  float foam = max(edge, bands * 0.7);
+  float foam = max(edge, bands * 0.7) * uFoamAmt;
+  foam = max(foam, streak * 0.45);
+  // chop whitecaps in rough water
+  foam = max(foam, smoothstep(0.78, 0.95, h0 / max(uChop, 0.001)) * clamp(uChop - 1.2, 0.0, 1.0) * 0.5);
 
-  // boat wake: a V of foam trailing the boat, plus a hull ring
-  float speed = length(uBoatVel);
-  vec2 d = p - uBoat.xz;
-  if (speed > 0.02) {
-    vec2 dir = uBoatVel / speed;
-    float along = dot(d, -dir);
-    float lat = dot(d, vec2(-dir.y, dir.x));
-    float vline = exp(-pow((abs(lat) - along * 0.42 - 0.5) / (0.07 + along * 0.05), 2.0)) * exp(-along * 0.7) * step(0.0, along);
-    float churn = exp(-pow(lat / 0.35, 2.0)) * exp(-along * 1.6) * step(-0.1, along) * (0.5 + 0.5 * noise(p * 9.0 + uTime * 4.0));
-    foam = max(foam, (vline * 0.9 + churn * 0.6) * clamp(speed * 0.8, 0.0, 1.0));
-  }
-  vec2 hull = d / vec2(1.6, 0.62);
-  float ring = exp(-pow((length(hull) - 1.0) / 0.12, 2.0)) * (0.35 + 0.65 * noise(p * 7.0 + uTime * 2.0));
-  foam = max(foam, ring * 0.55);
+  // boat wakes
+  foam = max(foam, wake(p, uBoat, uBoatVel));
+  foam = max(foam, wake(p, uBoat2, uBoatVel2));
 
   // ripples (splashes, boarding, arrivals)
   for (int i = 0; i < 8; i++) {
@@ -121,13 +140,22 @@ export function Water({ look, detail }: { look: WorldLook; detail: 'low' | 'high
           uFoam: { value: new THREE.Color(look.foam) },
           uSky: { value: new THREE.Color(look.skyTop) },
           uSunDir: { value: new THREE.Vector3(0.4, 0.8, 0.45).normalize() },
-          uBoat: { value: runtime.boatPos },
-          uBoatVel: { value: runtime.boatVel },
+          uBoat: { value: runtime.wakes[0]!.pos },
+          uBoatVel: { value: runtime.wakes[0]!.vel },
+          uBoat2: { value: runtime.wakes[1]!.pos },
+          uBoatVel2: { value: runtime.wakes[1]!.vel },
           uRipples: { value: runtime.ripples },
           uDetail: { value: detail === 'high' ? 1 : 0 },
+          uChop: { value: look.water.chop },
+          uFlow: { value: look.water.flow },
+          uFoamAmt: { value: look.water.foam },
+          uCaustic: { value: look.water.caustic },
+          uGlint: { value: look.water.glint },
+          ...landUniforms(),
         },
       }),
-    [look, detail],
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+    [look, detail, river.key],
   );
   useFrame((state) => {
     material.uniforms.uTime!.value = state.clock.elapsedTime;
@@ -135,7 +163,7 @@ export function Water({ look, detail }: { look: WorldLook; detail: 'low' | 'high
   const segs = detail === 'high' ? 160 : 60;
   return (
     <mesh rotation-x={-Math.PI / 2} position={[0, 0, 0]} material={material} receiveShadow>
-      <planeGeometry args={[70, 8.6, segs, 20]} />
+      <planeGeometry args={[70, river.half * 2 + 2.6, segs, Math.round(river.half * 6)]} />
     </mesh>
   );
 }

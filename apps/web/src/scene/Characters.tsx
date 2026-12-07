@@ -13,13 +13,15 @@ export function Characters() {
   const history = useSession((s) => s.history);
   const info = useBoatInfo();
 
+  const chill = useSession((s) => s.mode === 'chill' && !s.run);
   const worried = useMemo(() => {
     const set = new Set<string>();
-    if (phase === 'planning' && info?.preview?.kind === 'failed') {
+    // only Chill previews trouble; Classic and Expert let you find out
+    if (chill && phase === 'planning' && info?.preview?.kind === 'failed') {
       for (const f of info.preview.failures) for (const id of f.involved) if (!crew.includes(id) || f.code === 'overweight') set.add(id);
     }
     return set;
-  }, [phase, info?.preview, crew]);
+  }, [chill, phase, info?.preview, crew]);
   const worriedRef = useRef(worried);
   worriedRef.current = worried;
 

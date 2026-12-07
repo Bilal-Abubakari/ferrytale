@@ -1,6 +1,6 @@
 import { useEffect, useMemo, useRef } from 'react';
 import * as THREE from 'three';
-import { runtime } from '../scene/runtime';
+import { boatRuntime, runtime } from '../scene/runtime';
 import { currentState, useBoatInfo, useSession } from '../state/session';
 import { useSettings } from '../state/settings';
 
@@ -21,13 +21,15 @@ export function WorldLabels() {
   const info = useBoatInfo();
   const refs = useRef(new Map<string, HTMLDivElement>());
 
+  const chill = useSession((s) => s.mode === 'chill' && !s.run);
   const worried = useMemo(() => {
     const set = new Set<string>();
-    if (phase === 'planning' && info?.preview?.kind === 'failed') {
+    // only Chill previews trouble; Classic and Expert let you find out
+    if (chill && phase === 'planning' && info?.preview?.kind === 'failed') {
       for (const f of info.preview.failures) for (const id of f.involved) if (!crew.includes(id) || f.code === 'overweight') set.add(id);
     }
     return set;
-  }, [phase, info?.preview, crew]);
+  }, [chill, phase, info?.preview, crew]);
 
   useEffect(() => {
     let raf = 0;
@@ -37,7 +39,11 @@ export function WorldLabels() {
       if (!cam) return;
       const { width, height } = runtime.viewport;
       refs.current.forEach((el, key) => {
-        const p = key === '__boat' ? v.copy(runtime.boatPos).setY(runtime.boatPos.y + 1.45) : runtime.heads.get(key);
+        let p: THREE.Vector3 | undefined;
+        if (key === '__boat') {
+          const b = boatRuntime(useSession.getState().activeBoat).pos;
+          p = v.copy(b).setY(b.y + 1.45);
+        } else p = runtime.heads.get(key);
         if (!p) return;
         v.copy(p).project(cam);
         const x = (v.x * 0.5 + 0.5) * width;
@@ -53,6 +59,7 @@ export function WorldLabels() {
   if (!level || history.length === 0) return null;
   const state = currentState({ history });
   const weightsMatter = showWeights || level.boats.some((b) => b.maxWeightKg !== undefined);
+  const timed = level.constraints.some((c) => c.type === 'timeBudget');
   const setRef = (key: string) => (el: HTMLDivElement | null) => {
     if (el) refs.current.set(key, el);
     else refs.current.delete(key);
@@ -71,6 +78,9 @@ export function WorldLabels() {
             {isWorried && <div className="emote animate-pop">❗</div>}
             {isHinted && !isWorried && <div className="emote animate-bounce-soft">👇</div>}
             {weight && <div className="rounded-full bg-white/90 px-2 py-0.5 text-[11px] font-bold shadow-sm">{e.weightKg} kg</div>}
+            {timed && e.crossTimeSec !== undefined && (phase === 'planning' || phase === 'crossing') && (
+              <div className="rounded-full bg-ink/80 px-2 py-0.5 text-[11px] font-bold text-sun shadow-sm">⏱ {Math.round(e.crossTimeSec / 60)} min</div>
+            )}
           </div>
         );
       })}
