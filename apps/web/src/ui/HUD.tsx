@@ -322,7 +322,7 @@ export function HUD({ onExit, onPlay }: { onExit(): void; onPlay(id: string): vo
                     key={b.id}
                     role="radio"
                     aria-checked={on}
-                    className={`rounded-xl px-2.5 py-1 text-[13px] font-bold ${on ? 'bg-water text-white' : 'text-ink'}`}
+                    className={`rounded-xl px-2.5 py-1 text-[13px] font-bold ${on ? 'bg-water text-ink' : 'text-ink'}`}
                     onClick={() => {
                       audio.play('tap');
                       session.selectBoat(b.id);
@@ -344,7 +344,7 @@ export function HUD({ onExit, onPlay }: { onExit(): void; onPlay(id: string): vo
                     key={d}
                     role="radio"
                     aria-checked={on}
-                    className={`rounded-xl px-2.5 py-1 text-[13px] font-bold ${on ? 'bg-leaf text-white' : 'text-ink'}`}
+                    className={`rounded-xl px-2.5 py-1 text-[13px] font-bold ${on ? 'bg-leaf text-ink' : 'text-ink'}`}
                     onClick={() => {
                       audio.play('tap');
                       session.setDest(d);

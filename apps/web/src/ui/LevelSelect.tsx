@@ -43,10 +43,10 @@ export function LevelSelect({ onPick, onBack, onRun }: { onPick(id: string, mode
             audio.play('tap');
             onRun();
           }}
-          aria-label={canRun ? `Time Attack. Best run ${bestRun}` : `Time Attack unlocks after solving ${gameConfig.timeAttack.minSolved} levels`}
         >
           ⏱ Time Attack
           <span className="ml-1 text-xs font-semibold opacity-75">{canRun ? (bestRun ? `best ${bestRun.toLocaleString()}` : '5 levels') : `${solved}/${gameConfig.timeAttack.minSolved}`}</span>
+          {!canRun && <span className="sr-only">: unlocks after solving {gameConfig.timeAttack.minSolved} levels</span>}
         </button>
         <span className="chip text-base" aria-label={`${total} stars collected`}>
           ⭐ {total}

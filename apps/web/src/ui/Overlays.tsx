@@ -204,7 +204,7 @@ export function WinOverlay({
         </div>
       )}
       {win.improved && (
-        <motion.div className="mt-2 inline-block rounded-full bg-leaf px-3 py-1 text-sm font-bold text-white" initial={{ scale: 0 }} animate={{ scale: 1 }} transition={{ delay: 1.8 }}>
+        <motion.div className="mt-2 inline-block rounded-full bg-leaf px-3 py-1 text-sm font-bold text-ink" initial={{ scale: 0 }} animate={{ scale: 1 }} transition={{ delay: 1.8 }}>
           New best!
         </motion.div>
       )}

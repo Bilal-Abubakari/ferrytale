@@ -5,7 +5,7 @@
  */
 import { create } from 'zustand';
 import { usePwa } from '../pwa';
-import { supabase } from './cloud';
+import { cloudEnabled, sb } from './cloud';
 
 const VAPID = import.meta.env.VITE_VAPID_PUBLIC_KEY as string | undefined;
 const KEY = 'ferrytale.reminder';
@@ -13,7 +13,7 @@ const KEY = 'ferrytale.reminder';
 export type PushSupport = 'ok' | 'unsupported' | 'needs-install' | 'blocked' | 'offline';
 
 export function pushSupport(): PushSupport {
-  if (!supabase || !VAPID) return 'offline';
+  if (!cloudEnabled || !VAPID) return 'offline';
   if (!('serviceWorker' in navigator) || !('PushManager' in window) || !('Notification' in window)) {
     return usePwa.getState().iosHint ? 'needs-install' : 'unsupported';
   }
@@ -43,7 +43,8 @@ const b64ToBytes = (b64: string) => {
 };
 
 async function call(body: object) {
-  const { error } = await supabase!.functions.invoke('push-subscribe', { body: body as Record<string, unknown> });
+  const supabase = (await sb())!;
+  const { error } = await supabase.functions.invoke('push-subscribe', { body: body as Record<string, unknown> });
   if (error) {
     let msg = error.message;
     try {

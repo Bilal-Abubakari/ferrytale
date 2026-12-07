@@ -4,7 +4,7 @@
 @theme {
   --font-display: 'Fredoka Variable', 'Fredoka', ui-rounded, system-ui, sans-serif;
   --color-ink: #24323b;
-  --color-ink-soft: #5b6d78;
+  --color-ink-soft: #46555f;
   --color-paper: #fffaf0;
   --color-cream: #fff3d6;
   --color-sun: #ffc94a;
@@ -12,6 +12,8 @@
   --color-leaf: #5fb85a;
   --color-sky: #8fd3f4;
   --color-water: #3fa7c4;
+  /* water as text on paper (4.8:1) */
+  --color-water-deep: #1f6f8a;
   --color-danger: #e5484d;
   --color-warn: #f5a524;
   --color-star: #ffcf3f;
@@ -42,9 +44,9 @@ canvas { touch-action: none; }
   .btn:disabled { opacity: 0.5; }
   .btn-cream { @apply bg-paper text-ink; }
   .btn-sun { @apply bg-sun text-ink; }
-  .btn-water { @apply bg-water text-white; }
-  .btn-leaf { @apply bg-leaf text-white; }
-  .btn-coral { @apply bg-coral text-white; }
+  .btn-water { @apply bg-water text-ink; }
+  .btn-leaf { @apply bg-leaf text-ink; }
+  .btn-coral { @apply bg-coral text-ink; }
   .btn-icon { @apply bg-paper text-ink px-0 text-2xl; width: 56px; }
 
   .panel { @apply rounded-[28px] bg-paper p-6 text-center shadow-2xl; }

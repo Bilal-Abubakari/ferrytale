@@ -5,7 +5,7 @@
  * email (magic link) or Google later keeps the same account and progress.
  */
 import type { Move } from '@ferrytale/engine';
-import { createClient, type SupabaseClient } from '@supabase/supabase-js';
+import type { SupabaseClient } from '@supabase/supabase-js';
 import { create } from 'zustand';
 import { mergeProgress, progressData, useProgress } from '../state/progress';
 import { useSettings } from '../state/settings';
@@ -14,7 +14,15 @@ const URL = import.meta.env.VITE_SUPABASE_URL as string | undefined;
 const ANON = import.meta.env.VITE_SUPABASE_ANON_KEY as string | undefined;
 
 export const cloudEnabled = !!(URL && ANON) && !new URLSearchParams(location.search).has('offline');
-export const supabase: SupabaseClient | null = cloudEnabled ? createClient(URL!, ANON!, { auth: { persistSession: true, autoRefreshToken: true, storageKey: 'ferrytale.auth' } }) : null;
+let client: Promise<SupabaseClient | null> | null = null;
+/** The Supabase client, loaded on first use so it stays off the game's critical path. */
+export function sb(): Promise<SupabaseClient | null> {
+  if (!cloudEnabled) return Promise.resolve(null);
+  client ??= import('@supabase/supabase-js').then(({ createClient }) =>
+    createClient(URL!, ANON!, { auth: { persistSession: true, autoRefreshToken: true, storageKey: 'ferrytale.auth' } }),
+  );
+  return client;
+}
 
 export interface Profile {
   display_name: string;
@@ -40,12 +48,14 @@ const SETTINGS_KEYS = ['musicVolume', 'sfxVolume', 'haptics', 'quality', 'liteMo
 const settingsData = () => Object.fromEntries(SETTINGS_KEYS.map((k) => [k, useSettings.getState()[k]]));
 
 async function uid(): Promise<string | null> {
+  const supabase = await sb();
   if (!supabase) return null;
   const { data } = await supabase.auth.getSession();
   return data.session?.user.id ?? null;
 }
 
 export async function refreshProfile(): Promise<Profile | null> {
+  const supabase = await sb();
   if (!supabase) return null;
   const { data, error } = await supabase.rpc('my_profile');
   if (error) return null;
@@ -58,6 +68,7 @@ export async function refreshProfile(): Promise<Profile | null> {
 
 /** Pull the cloud save, merge with this device (never losing progress), push the result. */
 export async function syncNow(): Promise<void> {
+  const supabase = await sb();
   if (!supabase) return;
   const id = await uid();
   if (!id) return;
@@ -91,6 +102,7 @@ let settingsDirty = false;
 
 /** Start the online layer: anonymous sign-in, first sync, background sync on change. */
 export async function initCloud(): Promise<void> {
+  const supabase = await sb();
   if (!supabase) return;
   try {
     const { data } = await supabase.auth.getSession();
@@ -122,6 +134,7 @@ export async function initCloud(): Promise<void> {
 
 /** Link an email to the (anonymous) account with a magic link. Progress stays. */
 export async function linkEmail(email: string): Promise<void> {
+  const supabase = await sb();
   if (!supabase) throw new Error('Online features are off.');
   const { data } = await supabase.auth.getUser();
   const redirect = location.origin + location.pathname;
@@ -136,6 +149,7 @@ export async function linkEmail(email: string): Promise<void> {
 
 /** Sign in on another device with an email already linked to an account. */
 export async function signInEmail(email: string): Promise<void> {
+  const supabase = await sb();
   if (!supabase) throw new Error('Online features are off.');
   const { error } = await supabase.auth.signInWithOtp({ email, options: { emailRedirectTo: location.origin + location.pathname, shouldCreateUser: false } });
   if (error) throw error;
@@ -143,12 +157,14 @@ export async function signInEmail(email: string): Promise<void> {
 
 export const googleEnabled = import.meta.env.VITE_GOOGLE_SIGN_IN === 'true';
 export async function linkGoogle(): Promise<void> {
+  const supabase = await sb();
   if (!supabase) throw new Error('Online features are off.');
   const { error } = await supabase.auth.linkIdentity({ provider: 'google', options: { redirectTo: location.origin + location.pathname } });
   if (error) throw error;
 }
 
 export async function signOut(): Promise<void> {
+  const supabase = await sb();
   if (!supabase) return;
   await supabase.auth.signOut();
   localStorage.removeItem('ferrytale.synced');
@@ -157,6 +173,7 @@ export async function signOut(): Promise<void> {
 }
 
 export async function rename(name: string): Promise<string> {
+  const supabase = await sb();
   if (!supabase) throw new Error('Online features are off.');
   const { data, error } = await supabase.rpc('set_display_name', { new_name: name });
   if (error) throw new Error(error.message);
@@ -165,6 +182,7 @@ export async function rename(name: string): Promise<string> {
 }
 
 export async function addFriend(code: string): Promise<string> {
+  const supabase = await sb();
   if (!supabase) throw new Error('Online features are off.');
   const { data, error } = await supabase.rpc('add_friend', { code });
   if (error) throw new Error(error.message);
@@ -173,6 +191,7 @@ export async function addFriend(code: string): Promise<string> {
 }
 
 export async function myFriends(): Promise<{ display_name: string; friend_code: string; streak_current: number }[]> {
+  const supabase = await sb();
   if (!supabase) return [];
   const { data } = await supabase.rpc('my_friends');
   return (data ?? []) as { display_name: string; friend_code: string; streak_current: number }[];
@@ -180,6 +199,7 @@ export async function myFriends(): Promise<{ display_name: string; friend_code: 
 
 /** "Delete my data": the account, scores, daily results, friends and events, then local data. */
 export async function deleteMyData(): Promise<void> {
+  const supabase = await sb();
   if (supabase && (await uid())) {
     const { error } = await supabase.rpc('delete_my_data');
     if (error) throw new Error(error.message);
@@ -199,6 +219,7 @@ export async function deleteMyData(): Promise<void> {
 // ---------------------------------------------------------------- scores
 
 async function invoke<T>(fn: string, body: object): Promise<T> {
+  const supabase = await sb();
   if (!supabase) throw new Error('offline');
   const { data, error } = await supabase.functions.invoke(fn, { body: body as Record<string, unknown> });
   if (error) {
@@ -227,6 +248,7 @@ const queue = (): ScoreSubmission[] => JSON.parse(localStorage.getItem(QUEUE_KEY
 
 /** Submit a win; queued and retried later when offline. */
 export async function submitScore(s: ScoreSubmission): Promise<{ stars: number; score: number } | null> {
+  const supabase = await sb();
   if (!supabase) return null;
   try {
     return await invoke<{ stars: number; score: number }>('submit-score', s);
@@ -239,6 +261,7 @@ export async function submitScore(s: ScoreSubmission): Promise<{ stars: number; 
 }
 
 export async function flushScores(): Promise<void> {
+  const supabase = await sb();
   const q = queue();
   if (!q.length || !supabase) return;
   localStorage.removeItem(QUEUE_KEY);
@@ -263,6 +286,7 @@ export interface DailyResponse {
   freezes: number;
 }
 export async function submitDaily(s: DailySubmission): Promise<DailyResponse | null> {
+  const supabase = await sb();
   if (!supabase) return null;
   const res = await invoke<DailyResponse>('submit-daily', s);
   useProgress.getState().setStreak({ current: res.streak, best: res.streakBest, freezes: res.freezes, lastDay: s.day });
@@ -298,6 +322,7 @@ export interface DailyRow {
 }
 
 async function rpc<T>(fn: string, args: Record<string, unknown>): Promise<T[]> {
+  const supabase = await sb();
   if (!supabase) return [];
   const { data, error } = await supabase.rpc(fn, args);
   if (error) throw new Error(error.message);
@@ -322,7 +347,8 @@ export function track(name: EventName, levelId?: string, props: Record<string, u
   if (events.length >= 20) flushEvents();
 }
 
-export function flushEvents(): void {
+export async function flushEvents(): Promise<void> {
+  const supabase = await sb();
   if (!supabase || !events.length || !navigator.onLine) return;
   const batch = events.splice(0, 50);
   localStorage.setItem(EVENTS_KEY, JSON.stringify(events));

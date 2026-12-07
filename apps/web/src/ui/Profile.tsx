@@ -44,8 +44,8 @@ function Achievements() {
         {ACHIEVEMENTS.map((a) => {
           const on = !!got[a.id];
           return (
-            <li key={a.id} className={`rounded-2xl p-3 text-center ${on ? 'bg-sun/25' : 'bg-ink/5 opacity-60'}`} aria-label={`${a.title}${on ? ', unlocked' : ', locked'}. ${a.desc}`}>
-              <div className={`text-3xl ${on ? '' : 'grayscale'}`}>{on ? a.icon : '🔒'}</div>
+            <li key={a.id} className={`rounded-2xl p-3 text-center ${on ? 'bg-sun/25' : 'bg-ink/5 text-ink-soft'}`} aria-label={`${a.title}${on ? ', unlocked' : ', locked'}. ${a.desc}`}>
+              <div className={`text-3xl ${on ? '' : 'opacity-60 grayscale'}`}>{on ? a.icon : '🔒'}</div>
               <div className="mt-1 text-[14px] leading-tight font-bold">{a.title}</div>
               <div className="mt-0.5 text-[12px] leading-tight text-ink-soft">{a.desc}</div>
             </li>
@@ -217,7 +217,7 @@ function Account() {
             >
               Continue with Google{googleEnabled ? '' : ' (coming soon)'}
             </button>
-            <button className="mt-2 w-full text-sm text-water underline" onClick={() => mail.includes('@') && mailOp.run(async () => (await signInEmail(mail), 'Check your inbox to sign in.'))}>
+            <button className="mt-2 w-full text-sm text-water-deep underline" onClick={() => mail.includes('@') && mailOp.run(async () => (await signInEmail(mail), 'Check your inbox to sign in.'))}>
               Already linked an email on another device? Enter it above, then tap here.
             </button>
           </>

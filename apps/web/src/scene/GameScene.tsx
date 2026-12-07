@@ -1,5 +1,5 @@
-import { Canvas, useFrame } from '@react-three/fiber';
-import { lazy, Suspense, useEffect, useRef } from 'react';
+import { Canvas, useFrame, useThree } from '@react-three/fiber';
+import { lazy, Suspense, useEffect, useLayoutEffect, useRef } from 'react';
 import { gameConfig } from '../game.config';
 import { useQuality, tierSpec, useTier } from '../state/quality';
 import { useSession } from '../state/session';
@@ -38,6 +38,36 @@ function FpsSampler() {
       a.time = 0;
     }
   });
+  return null;
+}
+
+/**
+ * Compile every shader before drawing (and again when the world changes), so
+ * the first frames don't stall the main thread. With KHR_parallel_shader_compile
+ * the work happens off the main thread; elsewhere it at least happens up front.
+ */
+function WarmUp({ worldKey }: { worldKey: string }) {
+  const gl = useThree((s) => s.gl);
+  const scene = useThree((s) => s.scene);
+  const camera = useThree((s) => s.camera);
+  const setFrameloop = useThree((s) => s.setFrameloop);
+  useLayoutEffect(() => {
+    let live = true;
+    setFrameloop('never');
+    const resume = () => live && setFrameloop('always');
+    // give lazily mounted meshes one tick to appear, then compile
+    const t = setTimeout(() => {
+      (gl.compileAsync ? gl.compileAsync(scene, camera) : Promise.resolve(gl.compile(scene, camera))).then(resume, resume);
+    }, 0);
+    // never hold the scene back for long
+    const failsafe = setTimeout(resume, 2500);
+    return () => {
+      live = false;
+      clearTimeout(t);
+      clearTimeout(failsafe);
+      setFrameloop('always');
+    };
+  }, [worldKey, gl, scene, camera, setFrameloop]);
   return null;
 }
 
@@ -98,6 +128,7 @@ function World({ mode }: { mode: 'menu' | 'play' }) {
       <CameraRig mode={mode} />
       <SyncClock />
       <FpsSampler />
+      <WarmUp worldKey={`${lk}|${tier}`} />
       {spec.post !== 'none' && (
         <Suspense fallback={null}>
           <Effects spec={spec} look={look} menu={mode === 'menu'} />
@@ -119,7 +150,9 @@ export default function GameScene({ mode, onReady }: { mode: 'menu' | 'play'; on
       gl={{ antialias: spec.antialias && spec.post === 'none', powerPreference: 'high-performance', stencil: false }}
       camera={{ fov: 38, position: [0, 14, 12] }}
       onPointerMissed={() => (document.body.style.cursor = '')}
+      role="img"
       aria-label="River scene"
+      style={{ background: 'linear-gradient(#bfe6f5, #f6efe2)' }}
     >
       <Suspense fallback={null}>
         <World mode={mode} />

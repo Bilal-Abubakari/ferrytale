@@ -21,6 +21,7 @@ export default defineConfig({
             { name: 'post', test: /node_modules[\\/].*(postprocessing|n8ao)/, priority: 50 },
             { name: 'three', test: /node_modules[\\/]\.pnpm[\\/]three@/, priority: 40 },
             { name: 'r3f', test: /node_modules[\\/].*@react-three[\\/](fiber|drei)/, priority: 30 },
+            { name: 'supabase', test: /node_modules[\\/].*@supabase[\\/]/, priority: 25 },
             { name: 'motion', test: /node_modules[\\/].*(framer-motion|motion-dom|motion-utils)/, priority: 20 },
             { name: 'react', test: /node_modules[\\/].*[\\/](react|react-dom|scheduler)[\\/]/, priority: 10 },
             { name: 'levels-data', test: /generated[\\/]levels/, priority: 10 },

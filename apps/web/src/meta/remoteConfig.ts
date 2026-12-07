@@ -4,7 +4,7 @@
  * cached for the next launch.
  */
 import { create } from 'zustand';
-import { supabase } from './cloud';
+import { sb } from './cloud';
 
 export const CONFIG_DEFAULTS = {
   /** Free hints refilled at 00:00 UTC. */
@@ -28,6 +28,7 @@ const cached = (): Partial<RemoteConfig> => {
 export const useRemoteConfig = create<RemoteConfig>(() => ({ ...CONFIG_DEFAULTS, ...cached() }));
 
 export async function loadRemoteConfig(): Promise<void> {
+  const supabase = await sb();
   if (!supabase) return;
   const { data, error } = await supabase.from('remote_config').select('key, value');
   if (error || !data) return;
