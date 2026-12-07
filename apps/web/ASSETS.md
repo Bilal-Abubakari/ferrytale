@@ -4,4 +4,8 @@ Every third-party asset has to be listed here before it ships.
 
 | Asset | Source | Author | Licence | Notes |
 |---|---|---|---|---|
-| _none yet_ | | | | Phase 1 uses only system emoji as placeholders on the debug board |
+| Fredoka (variable) | `@fontsource-variable/fredoka` (npm) | Milena Brandão, Hafontia | SIL Open Font License 1.1 | Bundled by Vite; licence ships in the package |
+| 3D characters, boat, scenery | Built in code from three.js primitives (`src/scene`) | Ferrytale | Project's own | No model files |
+| Water, sky, terrain shaders | Written for this project (`src/scene/Water.tsx`, `Meadow.tsx`) | Ferrytale | Project's own | |
+| Sound effects and music | Synthesised at runtime with WebAudio (`src/audio/audio.ts`) | Ferrytale | Project's own | No audio files |
+| UI icons | System emoji | OS vendor | Rendered by the user's OS | Nothing bundled |

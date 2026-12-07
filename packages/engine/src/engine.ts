@@ -134,6 +134,7 @@ export function toFailure(c: CompiledLevel, boat: number, f: CoreFailure): Failu
     message,
   };
   if (constraint?.id) failure.constraintId = constraint.id;
+  if (constraint) failure.constraintIndex = c.def.constraints.indexOf(constraint);
   return failure;
 }
 

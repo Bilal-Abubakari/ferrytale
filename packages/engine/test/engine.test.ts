@@ -155,6 +155,7 @@ describe('unattendedPair', () => {
   it('uses the constraint effect override and reports several failures', () => {
     const o = applyMove(lvl, createInitialState(lvl), mv(['farmer']));
     expect(o.kind === 'failed' && o.failures.map((f) => f.effect)).toEqual(['chase', 'munch']);
+    expect(o.kind === 'failed' && o.failures.map((f) => f.constraintIndex)).toEqual([0, 1]);
   });
 
   it('is fine when the guardian is present', () => {

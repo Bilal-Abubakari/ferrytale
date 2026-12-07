@@ -8,7 +8,7 @@ const tapChar = (page: Page, name: RegExp) => page.getByRole('button', { name })
 const row = (page: Page, to: string) => page.getByRole('button', { name: new RegExp(`^Row to ${to}`) }).click();
 
 test('complete World 1-1 with 3 stars', async ({ page }) => {
-  await page.goto('/?level=w1-01');
+  await page.goto('/?board&level=w1-01');
   await expect(page.getByRole('heading', { name: /First Crossing/ })).toBeVisible();
   await snap(page, 'w1-01-start');
   await tapChar(page, /^goat/);
@@ -27,7 +27,7 @@ test('complete World 1-1 with 3 stars', async ({ page }) => {
 });
 
 test('fail a level, then undo and retry', async ({ page }) => {
-  await page.goto('/?level=w1-04');
+  await page.goto('/?board&level=w1-04');
   await tapChar(page, /^Farmer Fern/);
   await tapChar(page, /^cabbage/);
   // Chill-mode preview warns before the unsafe launch.
@@ -44,7 +44,7 @@ test('fail a level, then undo and retry', async ({ page }) => {
 });
 
 test('weight gauge turns red before an overweight launch', async ({ page }) => {
-  await page.goto('/?level=w2-01');
+  await page.goto('/?board&level=w2-01');
   await tapChar(page, /^Captain Hugo/);
   await tapChar(page, /^Pip/);
   await expect(page.locator('.boat')).toHaveClass(/bad/);
@@ -55,7 +55,9 @@ test('weight gauge turns red before an overweight launch', async ({ page }) => {
 });
 
 test('keyboard play', async ({ page }) => {
-  await page.goto('/?level=w1-01');
+  await page.goto('/?board&level=w1-01');
+  await expect(page.getByRole('button', { name: /^goat/ })).toBeVisible();
+  await page.locator('body').click({ position: { x: 2, y: 2 } });
   await page.keyboard.press('1'); // farmer
   await page.keyboard.press('3'); // goat (2nd remaining = wolf, list shifts) — goat is entity #3 on the bank
   await page.keyboard.press('Enter');

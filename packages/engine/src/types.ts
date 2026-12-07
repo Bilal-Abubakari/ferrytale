@@ -222,6 +222,8 @@ export interface Failure {
   /** 'overweight' | 'timeBudget' | a group constraint type. */
   code: 'overweight' | 'timeBudget' | GroupConstraint['type'];
   constraintId?: string;
+  /** Index into level.constraints of the rule that broke (absent for overweight). */
+  constraintIndex?: number;
   /** Location where it happened, or 'boat'. */
   location: LocationId | 'boat';
   /** Entity ids involved, for the 3D reaction. */

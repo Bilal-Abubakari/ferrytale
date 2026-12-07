@@ -13,14 +13,24 @@
   "dependencies": {
     "@ferrytale/engine": "workspace:*",
     "@ferrytale/levels": "workspace:*",
-    "react": "18",
-    "react-dom": "18",
+    "@fontsource-variable/fredoka": "^5.3.1",
+    "@react-spring/three": "^10.1.2",
+    "@react-three/fiber": "^9.8.2",
+    "@react-three/postprocessing": "^3.2.2",
+    "framer-motion": "^15.0.1",
+    "postprocessing": "^6.39.6",
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1",
+    "three": "^0.187.0",
     "zustand": "^5.1.0"
   },
   "devDependencies": {
-    "@types/react": "18",
-    "@types/react-dom": "18",
+    "@tailwindcss/vite": "^4.3.5",
+    "@types/react": "^19.3.3",
+    "@types/react-dom": "^19.3.0",
+    "@types/three": "^0.187.0",
     "@vitejs/plugin-react": "^6.3.1",
+    "tailwindcss": "^4.3.5",
     "vite": "^8.4.1"
   }
 }

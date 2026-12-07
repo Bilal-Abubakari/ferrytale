@@ -2,14 +2,16 @@
 
 *Every crossing tells a story.* A cozy 3D river-crossing puzzle PWA.
 
-**Status: Phase 1 (Foundation).** This phase has the rules engine, the solver, the level pipeline, Worlds 1–2 and a 2D debug board.
+**Status: Phase 2 (3D vertical slice).** Meadow Ferry is playable in 3D: toon characters, a custom water shader, failure choreography, a win celebration, procedural audio and the full HUD. Worlds 1–2 are playable, with World 2 shown in meadow colours until Phase 3. Screenshots are in `docs/phase-2/`.
 
 ## Quick start
 
 ```bash
-corepack enable          # gives you pnpm 9 (see packageManager in package.json)
+corepack enable          # gives you pnpm 12 (needs corepack ≥ 0.37: npm i -g corepack@latest)
 pnpm install
-pnpm dev                 # debug board at http://localhost:5173  (?level=w1-04 to jump)
+pnpm dev                 # the game at http://localhost:5173
+                         #   ?dev            unlock every level
+                         #   ?board&level=w1-04   the 2D debug board
 ```
 
 | Command | What it does |
@@ -24,7 +26,13 @@ pnpm dev                 # debug board at http://localhost:5173  (?level=w1-04 t
 ## Layout
 
 ```
-apps/web            React app (Phase 1: the 2D debug board)
+apps/web            React app
+  src/scene           R3F scene: water shader, meadow, boat, characters, director (choreography), camera, post
+  src/state           Zustand stores: session (one play-through), progress, settings, quality tier
+  src/ui              Title, level map, HUD, overlays, DOM label layer, screen-reader announcer
+  src/audio           Procedural WebAudio SFX and music (no audio files)
+  src/game.config.ts  Timings and scoring weights, all in one place
+  src/debug           Phase 1 debug board (?board)
 packages/engine     Pure TS rules engine and BFS solver. No React, no three.js, no Node APIs
 packages/levels     Level JSON, Zod schema, validator, generated bundle and solutions
 supabase            Phase 4
@@ -48,3 +56,10 @@ supabase            Phase 4
 2. Set `id` (`w2-11`), `world`, `index`, `title`, `intro`, `entities`, `boats` and `constraints`. Rules are data. See `packages/engine/src/types.ts` for every constraint type.
 3. Put any number in `par` and run `pnpm validate:levels`. It tells you the real optimum and the difficulty stats. Fix `par`, rerun, and commit the JSON together with `generated/`.
 4. Flags: `tutorial`, `new-mechanic` (needs a `ruleCard`), `breather` (exempt from the ordering warning), `boss` (should be the hardest level in its world).
+
+## Playing and accessibility
+
+- Tap a character to board or unboard; drag works too. Tap **Row** to cross. If the crossing is risky, the Row button turns amber and says who looks nervous. You can still row: you'll get to see what happens.
+- Keyboard: `1`–`9` board the Nth character on the boat's bank, `Enter`/`Space` rows, `U` undoes, `R` restarts, `H` gives a hint, `Esc` pauses.
+- A polite live region narrates every action, so screen readers follow along.
+- Settings: reduced motion, left-handed layout, always show weights, rule reminders, music and SFX volume, haptics, and graphics quality (Auto steps down when FPS drops).
