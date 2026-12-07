@@ -8,7 +8,7 @@ import { useMemo, useRef } from 'react';
 import * as THREE from 'three';
 import { audio } from '../audio/audio';
 import { useSettings } from '../state/settings';
-import { river } from './layout';
+import { landDistance, river } from './layout';
 import { rng } from './props';
 import { runtime } from './runtime';
 
@@ -111,45 +111,68 @@ function SkyLanterns({ count = 26 }: { count?: number }) {
   );
 }
 
-/** Rain streaks + lightning flashes that briefly light the scene. */
+// drops stay behind the near bank: anything closer to the lens reads as white planks
+const RAIN_AREA = { x: 34, top: 14 };
+const rainZ = () => -(river.half + 12) + Math.random() * (2 * river.half + 15);
+const RING_GEO = new THREE.RingGeometry(0.8, 1, 16).rotateX(-Math.PI / 2);
+
+/** Rain streaks (instanced slanted quads with real thickness) + splash rings + lightning. */
 function Rain({ count = 900, reduced }: { count?: number; reduced: boolean }) {
-  const geom = useMemo(() => {
+  const drops = useMemo(() => {
     const r = rng(77);
-    const pos = new Float32Array(count * 6);
-    for (let i = 0; i < count; i++) {
-      const x = (r() - 0.5) * 36;
-      const y = r() * 16;
-      const z = (r() - 0.5) * 30;
-      pos.set([x, y, z, x - 0.12, y - 0.55, z], i * 6);
-    }
-    const g = new THREE.BufferGeometry();
-    g.setAttribute('position', new THREE.BufferAttribute(pos, 3));
-    return g;
+    const d = new Float32Array(count * 4); // x, y, z, speed
+    for (let i = 0; i < count; i++) d.set([(r() - 0.5) * RAIN_AREA.x, r() * RAIN_AREA.top, -(river.half + 12) + r() * (2 * river.half + 15), 13 + r() * 5], i * 4);
+    return d;
   }, [count]);
-  const lines = useRef<THREE.LineSegments>(null);
+  const streaks = useRef<THREE.InstancedMesh>(null);
+  const rings = useRef<THREE.InstancedMesh>(null);
+  const RINGS = 48;
+  const ringState = useMemo(() => ({ data: new Float32Array(RINGS * 3).fill(-1), cursor: 0 }), []); // x, z, age (-1 = free)
+  // one slanted, stretched transform shared by every drop; only the translation changes per frame
+  const base = useMemo(() => new THREE.Matrix4().compose(new THREE.Vector3(), new THREE.Quaternion().setFromEuler(new THREE.Euler(0, 0, 0.2)), new THREE.Vector3(0.022, 0.75, 0.022)), []);
+  const tmp = useMemo(() => new THREE.Matrix4(), []);
   const light = useRef<THREE.DirectionalLight>(null);
   const { scene } = useThree();
   const baseFog = useMemo(() => (scene.fog instanceof THREE.Fog ? scene.fog.color.clone() : new THREE.Color()), [scene]);
   const flash = useRef({ next: 4 + Math.random() * 6, t: 0 });
-  useFrame(({ clock }, dt) => {
-    const p = geom.attributes.position as THREE.BufferAttribute;
-    const arr = p.array as Float32Array;
-    const fall = dt * 15;
+  useFrame(({ clock }, rawDt) => {
+    const dt = Math.min(rawDt, 0.05);
+    const m = streaks.current;
+    if (!m) return;
+    const arr = m.instanceMatrix.array as Float32Array;
+    const rs = ringState;
     for (let i = 0; i < count; i++) {
-      const o = i * 6;
-      arr[o + 1]! -= fall;
-      arr[o + 4]! -= fall;
-      arr[o]! -= fall * 0.2;
-      arr[o + 3]! -= fall * 0.2;
-      if (arr[o + 4]! < 0) {
-        const y = 14 + Math.random() * 2;
-        arr[o + 1] = y;
-        arr[o + 4] = y - 0.55;
-        arr[o] = (Math.random() - 0.5) * 36 + 2;
-        arr[o + 3] = arr[o]! - 0.12;
+      const o = i * 4;
+      const v = drops[o + 3]!;
+      drops[o + 1]! -= v * dt;
+      drops[o]! -= v * dt * 0.2;
+      if (drops[o + 1]! < 0) {
+        // landed: maybe leave a ring on the water, then respawn at the top
+        if (i % 6 === 0 && landDistance(drops[o]!, drops[o + 2]!) < -0.2) {
+          const k = rs.cursor++ % RINGS;
+          rs.data.set([drops[o]!, drops[o + 2]!, 0], k * 3);
+        }
+        drops[o] = (Math.random() - 0.5) * RAIN_AREA.x + 2;
+        drops[o + 1] = RAIN_AREA.top - Math.random() * 2;
+        drops[o + 2] = rainZ();
       }
+      tmp.copy(base).setPosition(drops[o]!, drops[o + 1]! + 0.45, drops[o + 2]!);
+      tmp.toArray(arr, i * 16);
     }
-    p.needsUpdate = true;
+    m.instanceMatrix.needsUpdate = true;
+    const rm = rings.current;
+    if (rm) {
+      const ra = rm.instanceMatrix.array as Float32Array;
+      for (let k = 0; k < RINGS; k++) {
+        const age = rs.data[k * 3 + 2]!;
+        const alive = age >= 0 && age < 0.45;
+        if (alive) rs.data[k * 3 + 2] = age + dt;
+        const sc = alive ? 0.05 + age * 0.7 : 0;
+        tmp.makeScale(sc, 1, sc).setPosition(rs.data[k * 3]!, 0.07, rs.data[k * 3 + 1]!);
+        tmp.toArray(ra, k * 16);
+      }
+      rm.instanceMatrix.needsUpdate = true;
+    }
     // lightning
     if (reduced) return;
     const f = flash.current;
@@ -167,9 +190,14 @@ function Rain({ count = 900, reduced }: { count?: number; reduced: boolean }) {
   });
   return (
     <>
-      <lineSegments ref={lines} geometry={geom} frustumCulled={false}>
-        <lineBasicMaterial color="#cfe0ea" transparent opacity={0.45} depthWrite={false} />
-      </lineSegments>
+      <instancedMesh ref={streaks} args={[undefined, undefined, count]} frustumCulled={false}>
+        <boxGeometry args={[1, 1, 1]} />
+        <meshBasicMaterial color="#eef6fa" transparent opacity={0.42} depthWrite={false} />
+      </instancedMesh>
+      <instancedMesh ref={rings} args={[undefined, undefined, RINGS]} frustumCulled={false}>
+        <primitive object={RING_GEO} attach="geometry" />
+        <meshBasicMaterial color="#f4fbff" transparent opacity={0.5} depthWrite={false} side={THREE.DoubleSide} />
+      </instancedMesh>
       <directionalLight ref={light} position={[-6, 18, -10]} intensity={0} color="#e8f0ff" />
     </>
   );
@@ -208,7 +236,7 @@ export function Weather({ world, density }: { world: number; density: number }) 
     case 7:
       return (
         <group key={key}>
-          <Rain count={n(900)} reduced={reduced} />
+          <Rain count={n(1100)} reduced={reduced} />
           <Mist color="#c6ced6" count={n(10)} opacity={0.22} />
         </group>
       );

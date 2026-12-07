@@ -66,6 +66,51 @@ export function Sky({ look }: { look: WorldLook }) {
   );
 }
 
+/** Where the moon's reflection sits: left of the boat lane, inside both portrait and desktop framing. */
+const MOON_X = -2.5;
+
+/**
+ * The camera looks down at the river and never sees the sky, so the moon shows
+ * up the way it does on real water at night: a soft reflected disc on the far
+ * side and a path of glitter across the ripples.
+ */
+function MoonPath() {
+  const mat = useMemo(
+    () =>
+      new THREE.ShaderMaterial({
+        transparent: true,
+        depthWrite: false,
+        blending: THREE.AdditiveBlending,
+        uniforms: { uTime: { value: 0 } },
+        vertexShader: `varying vec2 vUv; void main(){ vUv = uv; gl_Position = projectionMatrix * modelViewMatrix * vec4(position,1.0); }`,
+        fragmentShader: `uniform float uTime; varying vec2 vUv;
+          float h(vec2 p){ return fract(sin(dot(p, vec2(127.1, 311.7))) * 43758.5453); }
+          float n(vec2 p){ vec2 i = floor(p), f = fract(p); f = f * f * (3.0 - 2.0 * f);
+            return mix(mix(h(i), h(i + vec2(1, 0)), f.x), mix(h(i + vec2(0, 1)), h(i + vec2(1, 1)), f.x), f.y); }
+          void main(){
+            float across = exp(-pow((vUv.x - 0.5) / 0.2, 2.0));
+            float fade = smoothstep(0.0, 0.25, vUv.y) * smoothstep(1.0, 0.9, vUv.y);
+            // soft glints stretched across the ripples, drifting slowly
+            float g = smoothstep(0.55, 0.85, n(vec2(vUv.x * 7.0, vUv.y * 26.0 - uTime * 0.7)));
+            float path = (0.1 + g * 0.6) * across * fade;
+            // the reflected moon itself, near the far bank, wobbling on the water
+            vec2 d = (vUv - vec2(0.5 + sin(uTime * 1.3 + vUv.y * 30.0) * 0.012, 0.82)) / vec2(0.3, 0.07);
+            float disc = smoothstep(1.0, 0.7, length(d)) * (0.75 + 0.25 * n(vec2(vUv.y * 60.0, uTime * 2.0)));
+            float halo = exp(-dot(d, d) * 0.35) * 0.2;
+            float a = clamp(path + disc * 0.8 + halo, 0.0, 1.0);
+            gl_FragColor = vec4(vec3(1.0, 0.95, 0.8) * a, a);
+          }`,
+      }),
+    [],
+  );
+  useFrame(({ clock }) => (mat.uniforms.uTime!.value = clock.elapsedTime));
+  return (
+    <mesh position={[MOON_X, 0.09, 0]} rotation-x={-Math.PI / 2} material={mat} renderOrder={2}>
+      <planeGeometry args={[2.4, river.half * 2 - 0.4]} />
+    </mesh>
+  );
+}
+
 function NightSky() {
   const stars = useMemo(() => {
     const r = rng(101);
@@ -85,16 +130,7 @@ function NightSky() {
       <points geometry={stars}>
         <pointsMaterial color="#fff6dc" size={0.7} sizeAttenuation={false} fog={false} depthWrite={false} />
       </points>
-      <group position={[-18, 22, -60]}>
-        <mesh>
-          <sphereGeometry args={[3.4, 24, 16]} />
-          <meshBasicMaterial color="#fff4d0" fog={false} toneMapped={false} />
-        </mesh>
-        <mesh scale={1.7}>
-          <sphereGeometry args={[3.4, 24, 16]} />
-          <meshBasicMaterial color="#9fb4ff" transparent opacity={0.12} fog={false} depthWrite={false} />
-        </mesh>
-      </group>
+      <MoonPath />
     </>
   );
 }
