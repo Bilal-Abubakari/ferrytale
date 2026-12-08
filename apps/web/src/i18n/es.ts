@@ -284,6 +284,7 @@ export const pack: LocalePack = {
     "privacy.p6": "Las puntuaciones se comprueban en nuestro servidor repitiendo tus movimientos, para que las clasificaciones sean justas.",
     "privacy.p7": "Si activas los recordatorios diarios, guardamos la dirección push de este dispositivo hasta que los desactives.",
     "privacy.p8": "¿Sin conexión? Todo se queda en tu dispositivo hasta que vuelvas a estar en línea.",
+    "privacy.full": "Leer la política de privacidad completa (en inglés)",
     "privacy.delete": "Borrar mis datos",
     "privacy.deleteHelp": "Esto borra para siempre tu cuenta, progreso, puntuaciones, rachas, amigos y eventos, en este dispositivo y en nuestro servidor. No se puede deshacer.",
     "privacy.sure": "¿Seguro? Todo desaparecerá.",

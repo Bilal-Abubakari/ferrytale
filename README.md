@@ -2,9 +2,15 @@
 
 *Every crossing tells a story.* A cozy 3D river-crossing puzzle PWA.
 
-**Status: Phase 6 (quality).**
+**Status: Phase 7 (launch-ready).** All seven phases are built. Going live needs only the owner's accounts and keys. **[docs/LAUNCH.md](docs/LAUNCH.md)** lists each one and walks through the deploy.
 
-Phase 6 polishes performance, accessibility and reach:
+Phase 7 prepares the launch:
+- **Vercel:** `vercel.json` sets the build, the SPA fallback, long-lived caching for hashed assets, and `no-cache` for the service worker and the HTML. It also sets security headers: a strict CSP, HSTS, no framing, `nosniff` and a Permissions-Policy. `vite preview` serves the same headers, and the production-build e2e tests check that the game runs with zero CSP violations.
+- **Supabase:** a manual-only *Deploy Supabase* workflow (migrations and functions), remote-config defaults shipped as a migration, and branded sign-in and link-email templates.
+- **Public pages:** `/privacy` (needed for the Google OAuth consent screen), `robots.txt`, and social share cards (`og.jpg`, a real 1200×630 render of the title screen).
+- **CI:** locale packs are checked against their tables, and actions are on their latest majors.
+
+**Phase 6 (quality)** polishes performance, accessibility and reach:
 - **Performance:** the 3D scene compiles its shaders before the first frame, and the online layer (Supabase) loads lazily after the game. On a throttled mid-range phone profile, Lighthouse performance went from 64 to 77, Total Blocking Time from 8.8 s to 1.0 s, and Time to Interactive from 11.6 s to 4.4 s.
 - **Accessibility:** automated axe audits (WCAG 2.2 AA) run on every screen and overlay on three devices, and they pass with no violations. Every colour pair meets contrast, and every control has a name. Lighthouse accessibility is 100.
 - **Languages:** English, French and Spanish, covering the whole UI, all 70 levels, the rule cards, achievements and the generated Daily Puzzles. The game follows the device language, or the player picks one in Settings (it syncs with the rest of the settings). Push reminders arrive in the chosen language.
@@ -76,11 +82,19 @@ apps/web            React app
   src/ui              Title, world map + level card, HUD, overlays, rule cards, Time Attack, DOM labels, announcer
   src/audio           Procedural WebAudio SFX and per-world music (no audio files)
   src/game.config.ts  Timings and scoring weights, all in one place
-  src/meta            Online layer (cloud.ts), remote config, achievements, cosmetics
+  src/meta            Online layer (cloud.ts), remote config, achievements, cosmetics, push reminders
+  src/i18n            Typed English source, lazy French and Spanish packs
+  src/lib/monitor.ts  Crash and Web Vitals reporting
+  src/pwa.ts          Service worker registration, install prompt, updates
+  build/              Service worker generator (precache list per build)
+  public/             Manifest, icons, privacy policy, share card
   src/debug           Phase 1 debug board (?board)
 packages/engine     Pure TS rules engine, BFS solver, scoring and the seeded puzzle generator (daily puzzles). No React, no three.js, no Node APIs
 packages/levels     Level JSON, Zod schema, validator, generated bundle and solutions
-supabase            Migrations (tables, RLS, leaderboard RPCs), seed (remote config), Edge Functions, backend tests
+supabase            Migrations (tables, RLS, leaderboard RPCs), seed (remote config), Edge Functions, email templates, backend tests
+scripts/            Edge Function engine bundle, locale pack builder (scripts/locales)
+docs/LAUNCH.md      Accounts, keys and deploy steps
+vercel.json         Hosting: build, caching and security headers
 ```
 
 ## The engine in one minute

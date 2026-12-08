@@ -320,6 +320,7 @@ export const en = {
   "privacy.p6": "Scores are checked on our server by replaying your moves, so the leaderboards stay fair.",
   "privacy.p7": "If you turn on daily reminders, we keep this device’s push address until you turn them off.",
   "privacy.p8": "Offline? Everything stays on your device until you’re back online.",
+  "privacy.full": 'Read the full privacy policy',
   "privacy.delete": "Delete my data",
   "privacy.deleteHelp": "This permanently deletes your account, progress, scores, streaks, friends and events, on this device and on our server. It can’t be undone.",
   "privacy.sure": "Are you sure? Everything will be gone.",

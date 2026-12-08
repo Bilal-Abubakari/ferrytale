@@ -252,6 +252,9 @@ export function Privacy() {
           <li key={k}>{t(k)}</li>
         ))}
       </ul>
+      <a className="mt-2 inline-block text-water-deep underline" href="/privacy" target="_blank" rel="noopener">
+        {t('privacy.full')}
+      </a>
       <h3 className="mt-5 text-lg font-bold">{t('privacy.delete')}</h3>
       <p className="text-ink-soft">{t('privacy.deleteHelp')}</p>
       {!confirm ? (

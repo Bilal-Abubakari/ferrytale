@@ -1,0 +1,39 @@
+name: Deploy Supabase
+# Manual only: Actions → Deploy Supabase → Run workflow.
+# Applies new migrations and deploys the Edge Functions to the hosted project.
+# Needs repository secrets SUPABASE_ACCESS_TOKEN, SUPABASE_PROJECT_REF and
+# SUPABASE_DB_PASSWORD. Function secrets (VAPID keys, CRON_SECRET,
+# ALLOWED_ORIGINS) are set once with `supabase secrets set` (see docs/LAUNCH.md).
+on:
+  workflow_dispatch:
+    inputs:
+      what:
+        description: What to deploy
+        type: choice
+        options: [everything, migrations, functions]
+        default: everything
+
+concurrency:
+  group: deploy-supabase
+  cancel-in-progress: false
+
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    environment: production
+    env:
+      SUPABASE_ACCESS_TOKEN: ${{ secrets.SUPABASE_ACCESS_TOKEN }}
+      SUPABASE_DB_PASSWORD: ${{ secrets.SUPABASE_DB_PASSWORD }}
+    steps:
+      - uses: actions/checkout@v7
+      - uses: pnpm/action-setup@v6
+      - uses: actions/setup-node@v7
+        with: { node-version-file: .nvmrc, cache: pnpm }
+      - run: pnpm install --frozen-lockfile
+      # never deploy a stale copy of the engine
+      - run: node scripts/build-functions.mjs --check
+      - run: npx supabase link --project-ref "${{ secrets.SUPABASE_PROJECT_REF }}"
+      - if: inputs.what != 'functions'
+        run: npx supabase db push
+      - if: inputs.what != 'migrations'
+        run: npx supabase functions deploy --project-ref "${{ secrets.SUPABASE_PROJECT_REF }}"

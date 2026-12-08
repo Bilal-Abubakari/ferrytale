@@ -12,9 +12,9 @@ jobs:
   check:
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v4
-      - uses: pnpm/action-setup@v4
-      - uses: actions/setup-node@v4
+      - uses: actions/checkout@v7
+      - uses: pnpm/action-setup@v6
+      - uses: actions/setup-node@v7
         with: { node-version-file: .nvmrc, cache: pnpm }
       - run: pnpm install --frozen-lockfile
       - run: pnpm typecheck
@@ -24,10 +24,12 @@ jobs:
       - run: pnpm --filter @ferrytale/levels validate --check
       # The Edge Functions' copy of the engine and levels must match the sources.
       - run: node scripts/build-functions.mjs --check
+      # French and Spanish packs must match their translation tables (and cover every key).
+      - run: python3 scripts/locales/build.py && git diff --exit-code apps/web/src/i18n
       - run: pnpm --filter @ferrytale/web build
       - run: pnpm --filter @ferrytale/web exec playwright install --with-deps chromium webkit
       - run: pnpm --filter @ferrytale/web e2e
-      - uses: actions/upload-artifact@v4
+      - uses: actions/upload-artifact@v7
         if: failure()
         with: { name: playwright-report, path: apps/web/test-results, retention-days: 7 }
 
@@ -36,9 +38,9 @@ jobs:
     # against a throwaway local Supabase stack (no secrets involved).
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v4
-      - uses: pnpm/action-setup@v4
-      - uses: actions/setup-node@v4
+      - uses: actions/checkout@v7
+      - uses: pnpm/action-setup@v6
+      - uses: actions/setup-node@v7
         with: { node-version-file: .nvmrc, cache: pnpm }
       - run: pnpm install --frozen-lockfile
       - run: npx supabase start -x studio,imgproxy,vector,logflare,supavisor

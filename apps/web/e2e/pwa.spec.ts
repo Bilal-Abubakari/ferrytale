@@ -54,3 +54,20 @@ test('shortcut links open the right screen', async ({ page }) => {
   await page.goto('/?open=daily');
   await expect(page.getByRole('dialog', { name: 'Daily puzzle' })).toBeVisible({ timeout: 15_000 });
 });
+
+test('production headers: CSP allows the whole game, with no violations', async ({ page }) => {
+  const violations: string[] = [];
+  page.on('console', (m) => {
+    if (/Content Security Policy|Refused to/i.test(m.text())) violations.push(m.text());
+  });
+  const res = await page.goto('/?lang=fr');
+  expect(res!.headers()['content-security-policy']).toContain("frame-ancestors 'none'");
+  expect(res!.headers()['x-content-type-options']).toBe('nosniff');
+  await page.getByRole('button', { name: /Jouer/ }).click();
+  await page.getByRole('button', { name: /^Niveau 1 :/ }).first().click();
+  await page.getByRole('dialog').getByRole('button', { name: /^Jouer/ }).click();
+  await expect(page.getByTestId('hud')).toHaveAttribute('data-phase', 'planning', { timeout: 30_000 });
+  // let the online layer, monitoring and the service worker settle
+  await page.waitForTimeout(2500);
+  expect(violations).toEqual([]);
+});

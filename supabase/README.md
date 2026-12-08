@@ -37,6 +37,9 @@ The online layer for Ferrytale: accounts, cloud save, leaderboards, the Daily Pu
 - `functions/_shared/http.ts`: CORS, auth, rate limiting and input checks.
 - `tests/backend.test.ts`: `pnpm test:backend` (needs `supabase start` and `supabase functions serve`).
 
-## Going live (Phase 7)
+## Going live
 
-Create a hosted project, then run `supabase link` and `supabase db push`. Deploy the functions, and set `ALLOWED_ORIGINS` and SMTP. To turn on Google, add the OAuth client to `config.jsonc`, then set `VITE_GOOGLE_SIGN_IN=true`.
+See [`docs/LAUNCH.md`](../docs/LAUNCH.md) for the full checklist. It covers:
+- the hosted project, auth settings, SMTP and email templates;
+- `db push`, function secrets and the deploy workflow;
+- the hourly reminder schedule and a post-deploy smoke test.

@@ -1,7 +1,8 @@
 import tailwindcss from '@tailwindcss/vite';
 import react from '@vitejs/plugin-react';
 import { execSync } from 'node:child_process';
-import { defineConfig } from 'vite';
+import { readFileSync } from 'node:fs';
+import { defineConfig, loadEnv } from 'vite';
 import { serviceWorker } from './build/sw-plugin.ts';
 
 /** Release id for crash reports: the deploy's commit, else the local one, else 'dev'. */
@@ -15,9 +16,33 @@ const release = (() => {
   }
 })();
 
-export default defineConfig({
+/**
+ * `vite preview` serves the production headers from vercel.json (CSP included),
+ * so the PWA e2e tests run under the real policy. The local Supabase origin is
+ * added to connect-src, since production only allows *.supabase.co.
+ */
+function productionHeaders(mode: string): Record<string, string> {
+  const vercel = JSON.parse(readFileSync(new URL('../../vercel.json', import.meta.url), 'utf8')) as { headers: { source: string; headers: { key: string; value: string }[] }[] };
+  const all = Object.fromEntries(vercel.headers.find((h) => h.source === '/(.*)')!.headers.map((h) => [h.key, h.value]));
+  const sb = loadEnv(mode, process.cwd(), 'VITE_').VITE_SUPABASE_URL;
+  if (sb) {
+    const u = new URL(sb);
+    all['Content-Security-Policy'] = all['Content-Security-Policy']!.replace('connect-src', `connect-src ${u.origin} ${u.origin.replace(/^http/, 'ws')}`);
+  }
+  // local preview is plain http
+  all['Content-Security-Policy'] = all['Content-Security-Policy']!.replace('; upgrade-insecure-requests', '');
+  delete all['Strict-Transport-Security'];
+  return all;
+}
+
+/** Absolute site URL for social cards: SITE_URL, else Vercel's production domain, else relative. */
+const siteUrl = (process.env.SITE_URL ?? (process.env.VERCEL_PROJECT_PRODUCTION_URL ? `https://${process.env.VERCEL_PROJECT_PRODUCTION_URL}` : '')).replace(/\/$/, '');
+const siteUrlPlugin = { name: 'site-url', transformIndexHtml: (html: string) => html.replaceAll('%SITE_URL%', siteUrl) };
+
+export default defineConfig(({ mode }) => ({
+  preview: { headers: productionHeaders(mode) },
   define: { 'import.meta.env.VITE_RELEASE': JSON.stringify(release) },
-  plugins: [react(), tailwindcss(), serviceWorker()],
+  plugins: [react(), tailwindcss(), serviceWorker(), siteUrlPlugin],
   server: { host: true },
   build: {
     target: 'es2022',
@@ -43,4 +68,4 @@ export default defineConfig({
       },
     },
   },
-});
+}));

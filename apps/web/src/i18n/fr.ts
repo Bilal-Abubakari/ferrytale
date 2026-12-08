@@ -284,6 +284,7 @@ export const pack: LocalePack = {
     "privacy.p6": "Les scores sont vérifiés sur notre serveur en rejouant vos coups, pour des classements équitables.",
     "privacy.p7": "Si vous activez les rappels quotidiens, nous gardons l’adresse push de cet appareil jusqu’à ce que vous les désactiviez.",
     "privacy.p8": "Hors ligne ? Tout reste sur votre appareil jusqu’à votre retour en ligne.",
+    "privacy.full": "Lire la politique de confidentialité complète (en anglais)",
     "privacy.delete": "Supprimer mes données",
     "privacy.deleteHelp": "Cela supprime définitivement votre compte, votre progression, vos scores, séries, amis et événements, sur cet appareil et sur notre serveur. C’est irréversible.",
     "privacy.sure": "Vous êtes sûr ? Tout disparaîtra.",

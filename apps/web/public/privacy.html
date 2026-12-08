@@ -1,0 +1,63 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Privacy · Ferrytale</title>
+    <meta name="description" content="How Ferrytale handles your data: no ads, no trackers, and a Delete my data button." />
+    <link rel="icon" href="/icons/icon.svg" type="image/svg+xml" />
+    <style>
+      body { margin: 0; background: #fffaf0; color: #24323b; font: 17px/1.6 ui-rounded, system-ui, -apple-system, 'Segoe UI', sans-serif; }
+      main { max-width: 40rem; margin: 0 auto; padding: 2.5rem 1.25rem 4rem; }
+      h1 { font-size: 2rem; margin: 0 0 0.25rem; }
+      h2 { font-size: 1.2rem; margin: 2rem 0 0.5rem; }
+      a { color: #1f6f8a; }
+      .muted { color: #46555f; }
+      code { background: #24323b10; padding: 0 0.3em; border-radius: 0.3em; }
+    </style>
+  </head>
+  <body>
+    <main>
+      <p><a href="/">⛵ Back to the game</a></p>
+      <h1>Privacy, in plain words</h1>
+      <p class="muted">Last updated: 8 December 2026</p>
+
+      <h2>The short version</h2>
+      <ul>
+        <li>No ads, no trackers, no selling data. Ever.</li>
+        <li>You start as a guest with a random captain name. We don’t ask for your name, age or location.</li>
+        <li>You can delete everything at any time from <strong>Profile → Privacy → Delete my data</strong>.</li>
+      </ul>
+
+      <h2>What we store, and why</h2>
+      <ul>
+        <li><strong>Your guest account:</strong> a random id and a captain name, so your progress can sync. Other players only ever see the captain name.</li>
+        <li><strong>Email, only if you link one:</strong> used to sign you in with a magic link. Never shown to other players, never used for marketing.</li>
+        <li><strong>Game data:</strong> progress, settings, scores, Daily Puzzle results, streak, friend list and leaderboard name, so they sync across devices and power the leaderboards.</li>
+        <li><strong>Gameplay events:</strong> level started, won or failed, hint used and where you stopped. We use them to tune the puzzles.</li>
+        <li><strong>Crash and speed reports:</strong> an error message, where in the code it happened, and loading-speed numbers. Web addresses are stripped of anything after a <code>?</code> or <code>#</code>.</li>
+        <li><strong>Reminders, only if you turn them on:</strong> this device’s push address, your chosen hour, time zone offset and language, until you turn them off.</li>
+      </ul>
+      <p>Events and reports are tied to your guest id, never to an email, and are deleted with your account.</p>
+
+      <h2>Fair play</h2>
+      <p>Scores are checked on our server by replaying your moves with the game’s own rules, so the leaderboards stay fair.</p>
+
+      <h2>Where it lives</h2>
+      <p>Data is stored with our database provider, Supabase. The game is served by Vercel. If crash reporting is enabled, error reports also go to our error-monitoring service. These providers process data only on our behalf.</p>
+
+      <h2>Offline and on your device</h2>
+      <p>The game saves to your device’s local storage and works offline. Nothing leaves your device while you’re offline; it syncs when you’re back.</p>
+
+      <h2>Children</h2>
+      <p>Ferrytale is designed to be safe for all ages: there is no chat, no free-text messages between players, and names are filtered.</p>
+
+      <h2>Your choices</h2>
+      <ul>
+        <li><strong>Delete my data</strong> (Profile → Privacy) permanently removes your account and everything attached to it, on your device and on our server.</li>
+        <li>Turn reminders off at any time in Settings or on the Daily screen.</li>
+        <li>Questions or requests: open an issue at <a href="https://github.com/Bilal-Abubakari/ferrytale/issues">github.com/Bilal-Abubakari/ferrytale</a>.</li>
+      </ul>
+    </main>
+  </body>
+</html>
