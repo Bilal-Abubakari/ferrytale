@@ -39,9 +39,25 @@ function productionHeaders(mode: string): Record<string, string> {
 const siteUrl = (process.env.SITE_URL ?? (process.env.VERCEL_PROJECT_PRODUCTION_URL ? `https://${process.env.VERCEL_PROJECT_PRODUCTION_URL}` : '')).replace(/\/$/, '');
 const siteUrlPlugin = { name: 'site-url', transformIndexHtml: (html: string) => html.replaceAll('%SITE_URL%', siteUrl) };
 
+/**
+ * Vercel's Supabase integration sets its own variable names. Map only the two
+ * public ones (URL and anon/publishable key) into the client; the service role
+ * key and database URLs it also sets are never read here.
+ */
+function supabasePublicEnv(mode: string): Record<string, string> {
+  const env = loadEnv(mode, process.cwd(), '');
+  const pick = (...names: string[]) => names.map((n) => env[n]).find((v) => v);
+  const url = pick('VITE_SUPABASE_URL', 'NEXT_PUBLIC_SUPABASE_URL', 'SUPABASE_URL');
+  const key = pick('VITE_SUPABASE_ANON_KEY', 'NEXT_PUBLIC_SUPABASE_ANON_KEY', 'SUPABASE_ANON_KEY', 'NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY', 'SUPABASE_PUBLISHABLE_KEY');
+  const out: Record<string, string> = {};
+  if (url) out['import.meta.env.VITE_SUPABASE_URL'] = JSON.stringify(url);
+  if (key) out['import.meta.env.VITE_SUPABASE_ANON_KEY'] = JSON.stringify(key);
+  return out;
+}
+
 export default defineConfig(({ mode }) => ({
   preview: { headers: productionHeaders(mode) },
-  define: { 'import.meta.env.VITE_RELEASE': JSON.stringify(release) },
+  define: { 'import.meta.env.VITE_RELEASE': JSON.stringify(release), ...supabasePublicEnv(mode) },
   plugins: [react(), tailwindcss(), serviceWorker(), siteUrlPlugin],
   server: { host: true },
   build: {

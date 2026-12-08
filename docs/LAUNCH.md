@@ -7,7 +7,7 @@ Everything in the repo is ready to deploy. What's left needs accounts and keys t
 | # | What | Where to get it | Where it goes | Required? |
 |---|---|---|---|---|
 | 1 | **Supabase project** (free tier is fine to start) | supabase.com → New project. Pick a region near your players. | Its **project ref** and **database password** go in GitHub secrets (step 3) | Yes, for online features |
-| 2 | **Supabase access token** | supabase.com → Account → Access tokens | GitHub secret `SUPABASE_ACCESS_TOKEN` | Yes, for the deploy workflow (or run the CLI yourself) |
+| 2 | **Supabase access token** | supabase.com/dashboard/account/tokens (or just run `npx supabase login`, which signs in through the browser) | GitHub secret `SUPABASE_ACCESS_TOKEN` | Yes, for the deploy workflow (or run the CLI yourself) |
 | 3 | **Supabase URL and anon / publishable key** | Project → Settings → API | Vercel env `VITE_SUPABASE_URL`, `VITE_SUPABASE_ANON_KEY` | Yes |
 | 4 | **Supabase service role key** | Created automatically | Nowhere. Edge Functions receive it from Supabase, so never copy it anywhere | n/a |
 | 5 | **SMTP provider** (Resend, Postmark, SES, …) and a sending address | Your provider | Supabase → Auth → SMTP settings | Yes, for magic links (the built-in mailer only sends a few emails an hour, to team members) |
@@ -71,8 +71,8 @@ Remote config defaults (`hints_per_day` and the others) come with the migrations
 
    | Variable | Value |
    |---|---|
-   | `VITE_SUPABASE_URL` | item 3 |
-   | `VITE_SUPABASE_ANON_KEY` | item 3 |
+   | `VITE_SUPABASE_URL` | item 3. Not needed if you added Supabase through Vercel's Supabase integration: the build also reads its `NEXT_PUBLIC_SUPABASE_URL` / `SUPABASE_URL` |
+   | `VITE_SUPABASE_ANON_KEY` | item 3. Same: the integration's `NEXT_PUBLIC_SUPABASE_ANON_KEY` (or publishable key) works. Its service role key is never read by the build |
    | `VITE_VAPID_PUBLIC_KEY` | item 6 (public half) |
    | `VITE_GOOGLE_SIGN_IN` | `false` (or `true` with item 11) |
    | `VITE_SENTRY_DSN` | item 12, optional |
