@@ -105,7 +105,7 @@ test('world map: later worlds are fogged, Time Attack waits for 5 solved levels'
   await page.goto('/');
   await page.getByRole('button', { name: /Play/ }).click();
   await expect(page.getByLabel('World 3: Witchwood Bayou. Locked')).toBeVisible();
-  await expect(page.getByRole('button', { name: /Time Attack unlocks after solving 5 levels/ })).toBeVisible();
+  await expect(page.getByRole('button', { name: /Time Attack.*unlocks after solving 5 levels/ })).toBeVisible();
   await page.getByRole('button', { name: /^Level 1: / }).first().click();
   // Expert stays locked until the world is cleared in Classic
   await expect(page.getByRole('radio', { name: /^Expert\. Locked/ })).toBeVisible();

@@ -1,5 +1,7 @@
 import { useEffect, useRef, useState } from 'react';
-import { currentState, useSession } from '../state/session';
+import { currentState, placeName, useSession } from '../state/session';
+import { t } from '../i18n/i18n';
+import { failureMessage } from './failures';
 
 /** Screen-reader narration of state changes ("Goat boarded. Boat: 1 of 2 seats."). */
 export function Announcer() {
@@ -16,14 +18,14 @@ export function Announcer() {
         let msg = '';
         const added = s.crew.find((c) => !p.crew.includes(c));
         const removed = p.crew.find((c) => !s.crew.includes(c));
-        if (s.phase === 'planning' && added) msg = `${name(added)} boarded. Boat: ${s.crew.length} of ${seats} seats.`;
-        else if (s.phase === 'planning' && removed && p.phase === 'planning') msg = `${name(removed)} stepped off. Boat: ${s.crew.length} of ${seats} seats.`;
+        if (s.phase === 'planning' && added) msg = t('sr.boarded', { who: name(added), n: s.crew.length, seats });
+        else if (s.phase === 'planning' && removed && p.phase === 'planning') msg = t('sr.off', { who: name(removed), n: s.crew.length, seats });
         else if (s.phase !== p.phase) {
           const st = currentState(s);
-          if (s.phase === 'crossing') msg = `Rowing to the ${s.crossing?.to === 'right' ? 'far' : 'near'} bank.`;
-          else if (s.phase === 'planning' && p.phase === 'arriving') msg = `Arrived. Move ${st.moves}.`;
-          else if (s.phase === 'failed') msg = `Oh no. ${s.failures?.[0]?.message ?? ''} Retry or undo.`;
-          else if (s.phase === 'won') msg = `Everyone made it across in ${st.moves} moves!`;
+          if (s.phase === 'crossing') msg = t('sr.rowing', { place: placeName(level, s.crossing?.to ?? 'right') });
+          else if (s.phase === 'planning' && p.phase === 'arriving') msg = t('sr.arrived', { n: st.moves });
+          else if (s.phase === 'failed') msg = t('sr.failed', { why: s.failures?.[0] ? failureMessage(level, s.failures[0]) : '' });
+          else if (s.phase === 'won') msg = t('sr.won', { n: st.moves });
         }
         p.crew = s.crew;
         p.phase = s.phase;

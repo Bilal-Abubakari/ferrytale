@@ -1,9 +1,11 @@
+import { t, useT } from '../i18n/i18n';
 import { disableReminder, enableReminder, hourLabel, pushSupport, useReminder } from '../meta/push';
 
 /** "Remind me every day at …" with an hour picker. */
 export function ReminderControl({ compact = false }: { compact?: boolean }) {
   const { hour, busy, error } = useReminder();
   const support = pushSupport();
+  useT();
   if (support === 'offline' || support === 'unsupported') return null;
   return (
     <div className={`rounded-2xl bg-water/10 p-3 text-left ${compact ? 'text-sm' : ''}`}>
@@ -12,7 +14,7 @@ export function ReminderControl({ compact = false }: { compact?: boolean }) {
           🔔
         </span>
         <label htmlFor="remind-hour" className="flex-1 font-semibold">
-          {hour === null ? 'Daily reminder' : 'Reminding you daily at'}
+          {hour === null ? t('remind.label') : t('remind.on')}
         </label>
         <select
           id="remind-hour"
@@ -30,7 +32,7 @@ export function ReminderControl({ compact = false }: { compact?: boolean }) {
         <button
           role="switch"
           aria-checked={hour !== null}
-          aria-label="Daily reminder"
+          aria-label={t('remind.label')}
           disabled={busy}
           onClick={() => {
             if (hour !== null) disableReminder();
@@ -41,8 +43,8 @@ export function ReminderControl({ compact = false }: { compact?: boolean }) {
           <span className={`absolute top-1 h-6 w-6 rounded-full bg-white shadow transition-all ${hour !== null ? 'left-7' : 'left-1'}`} />
         </button>
       </div>
-      {support === 'needs-install' && hour === null && <p className="mt-1 text-xs text-ink-soft">On iPhone and iPad, install the game to your Home Screen to get reminders.</p>}
-      {support === 'blocked' && <p className="mt-1 text-xs text-ink-soft">Notifications are blocked for this site in your browser settings.</p>}
+      {support === 'needs-install' && hour === null && <p className="mt-1 text-xs text-ink-soft">{t('remind.needsInstall')}</p>}
+      {support === 'blocked' && <p className="mt-1 text-xs text-ink-soft">{t('remind.blocked')}</p>}
       {error && (
         <p className="mt-1 text-xs" role="status">
           {error}

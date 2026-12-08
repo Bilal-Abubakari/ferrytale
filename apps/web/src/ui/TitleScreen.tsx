@@ -4,6 +4,7 @@ import { useCloud } from '../meta/cloud';
 import { useRemoteConfig } from '../meta/remoteConfig';
 import { useProgress } from '../state/progress';
 import { InstallButton } from './PwaBanners';
+import { useT } from '../i18n/i18n';
 
 const LETTERS = 'Ferrytale'.split('');
 
@@ -14,6 +15,7 @@ export function TitleScreen({ onPlay, onDaily, onBoards, onProfile, onPrivacy }:
   const doneToday = useProgress((s) => !!s.daily[utcDay()]);
   const streak = useProgress((s) => s.streak.current);
   const sync = useCloud((s) => s.status);
+  const t = useT();
   return (
     <motion.div
       className="safe-top safe-bottom absolute inset-0 flex flex-col items-center justify-between px-6"
@@ -47,7 +49,7 @@ export function TitleScreen({ onPlay, onDaily, onBoards, onProfile, onPrivacy }:
           animate={{ opacity: 1, y: 0 }}
           transition={{ delay: 0.7 }}
         >
-          Every crossing tells a story.
+          {t('title.tagline')}
         </motion.p>
       </div>
       <motion.div
@@ -57,29 +59,30 @@ export function TitleScreen({ onPlay, onDaily, onBoards, onProfile, onPrivacy }:
         transition={{ type: 'spring', stiffness: 260, damping: 16, delay: 0.9 }}
       >
         <button className="btn btn-sun animate-pulse-ring min-w-[220px] text-2xl" style={{ minHeight: 68 }} onClick={onPlay} autoFocus>
-          ⛵ Play
+          ⛵ {t('title.play')}
         </button>
         <div className="flex gap-2">
           {dailyOn && (
-            <button className="btn btn-cream relative" onClick={onDaily} aria-label={`Daily puzzle${doneToday ? ', solved today' : ''}. Streak ${streak}`}>
-              📅 Daily
+            <button className="btn btn-cream relative" onClick={onDaily} aria-label={t('title.dailyLabel', { solved: doneToday ? t('title.solvedToday') : '', n: streak })}>
+              📅 {t('title.daily')}
               {!doneToday && <span className="absolute -top-1 -right-1 h-3.5 w-3.5 rounded-full bg-coral ring-2 ring-paper" />}
               {streak > 0 && <span className="ml-1 text-sm">🔥{streak}</span>}
             </button>
           )}
           {boardsOn && (
-            <button className="btn btn-icon" onClick={onBoards} aria-label="Leaderboards">
+            <button className="btn btn-icon" onClick={onBoards} aria-label={t('title.leaderboards')}>
               🏆
             </button>
           )}
-          <button className="btn btn-icon" onClick={onProfile} aria-label="Profile, achievements and wardrobe">
+          <button className="btn btn-icon" onClick={onProfile} aria-label={t('title.profile')}>
             🧭
           </button>
         </div>
         {banner && <p className="chip">{banner}</p>}
         <InstallButton />
         <button className="text-sm font-semibold text-ink/70 underline" onClick={onPrivacy}>
-          Privacy{sync === 'online' ? ' · ☁️ synced' : ''}
+          {t('title.privacy')}
+          {sync === 'online' ? ` · ☁️ ${t('title.synced')}` : ''}
         </button>
       </motion.div>
     </motion.div>

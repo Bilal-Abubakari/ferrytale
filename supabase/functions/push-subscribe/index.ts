@@ -27,6 +27,7 @@ Deno.serve(
     if (typeof p256dh !== 'string' || typeof auth !== 'string' || p256dh.length > 200 || auth.length > 100) throw new HttpError(400, 'Bad keys.');
     const remind_hour = int(body.remindHour ?? 18, 0, 23, 'hour');
     const tz_offset_min = int(body.tzOffsetMin ?? 0, -840, 840, 'time zone');
+    const lang = ['en', 'fr', 'es'].includes(body.lang) ? body.lang : 'en';
     // one player may have a few devices, but cap it
     const { count } = await db.from('push_subscriptions').select('id', { count: 'exact', head: true }).eq('user_id', user.id);
     if ((count ?? 0) >= 5) {
@@ -35,7 +36,7 @@ Deno.serve(
     }
     const { error } = await db
       .from('push_subscriptions')
-      .upsert({ user_id: user.id, endpoint, p256dh, auth, remind_hour, tz_offset_min }, { onConflict: 'endpoint' });
+      .upsert({ user_id: user.id, endpoint, p256dh, auth, remind_hour, tz_offset_min, lang }, { onConflict: 'endpoint' });
     if (error) throw new HttpError(500, error.message);
     return json(req, { ok: true });
   }),

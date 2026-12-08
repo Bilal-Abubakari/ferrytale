@@ -6,6 +6,7 @@
 import { motion, type TargetAndTransition, type Transition } from 'framer-motion';
 import type { ReactNode } from 'react';
 import type { Level } from '../state/session';
+import { t } from '../i18n/i18n';
 
 const loop = (duration: number, extra: Transition = {}): Transition => ({ duration, repeat: Infinity, ease: 'easeInOut' as const, ...extra });
 
@@ -24,15 +25,15 @@ const E = ({ children, className = '', animate, transition }: { children: ReactN
 );
 
 export interface RuleCardDef {
-  title: string;
-  body: string;
+  title(): string;
+  body(): string;
   art(emoji: (id: string, fallback: string) => string): ReactNode;
 }
 
 export const RULE_CARDS: Record<string, RuleCardDef> = {
   pairs: {
-    title: "Some pairs can't be left alone",
-    body: 'When the farmer rows away, the wolf will chase the goat. Never leave a risky pair without a guardian.',
+    title: () => t('rule.pairs.title'),
+    body: () => t('rule.pairs.body'),
     art: (e) => (
       <Stage>
         <E className="top-8 left-8" animate={{ x: [0, 50, 0] }} transition={loop(2.4)}>
@@ -48,8 +49,8 @@ export const RULE_CARDS: Record<string, RuleCardDef> = {
     ),
   },
   weight: {
-    title: 'Mind the weight',
-    body: 'The boat only carries so many kilograms. Watch the ⚖️ gauge: it turns red before the boat sinks.',
+    title: () => t('rule.weight.title'),
+    body: () => t('rule.weight.body'),
     art: () => (
       <div className="mx-auto my-5 flex items-end justify-center gap-3 text-5xl" aria-hidden>
         <motion.span animate={{ y: [0, -8, 0] }} transition={loop(1.2)}>
@@ -63,8 +64,8 @@ export const RULE_CARDS: Record<string, RuleCardDef> = {
     ),
   },
   outnumber: {
-    title: "Don't let the witches outnumber",
-    body: 'Wherever villagers are, witches must never outnumber them, on either bank or in the boat. If they do… ribbit. A bank with no villagers at all is safe.',
+    title: () => t('rule.outnumber.title'),
+    body: () => t('rule.outnumber.body'),
     art: () => (
       <Stage>
         <E className="top-6 left-6">🧙‍♀️</E>
@@ -79,8 +80,8 @@ export const RULE_CARDS: Record<string, RuleCardDef> = {
     ),
   },
   couples: {
-    title: 'Jealous couples',
-    body: 'Nobody may be with another person’s partner unless their own partner is there too. Keep each pair together, or keep them apart from the others.',
+    title: () => t('rule.couples.title'),
+    body: () => t('rule.couples.body'),
     art: () => (
       <Stage>
         <E className="top-6 left-4">🤴</E>
@@ -97,8 +98,8 @@ export const RULE_CARDS: Record<string, RuleCardDef> = {
     ),
   },
   guardian: {
-    title: 'Someone has to watch them',
-    body: 'Some characters need a grown-up nearby. Leave the kids with a stranger, or the thief without the officer, and there’ll be trouble.',
+    title: () => t('rule.guardian.title'),
+    body: () => t('rule.guardian.body'),
     art: () => (
       <Stage>
         <E className="top-6 left-6">👮</E>
@@ -115,8 +116,8 @@ export const RULE_CARDS: Record<string, RuleCardDef> = {
     ),
   },
   time: {
-    title: 'The lantern is burning down',
-    body: 'Each crossing takes as long as the slowest person aboard. Get everyone across before the lantern runs out. Pair the slow walkers together!',
+    title: () => t('rule.time.title'),
+    body: () => t('rule.time.body'),
     art: () => (
       <div className="mx-auto my-5 flex items-center justify-center gap-4" aria-hidden>
         <motion.span className="text-5xl" animate={{ scale: [1, 1.1, 1], opacity: [1, 0.8, 1] }} transition={loop(1.2)}>
@@ -129,8 +130,8 @@ export const RULE_CARDS: Record<string, RuleCardDef> = {
     ),
   },
   islands: {
-    title: 'Islands in the river',
-    body: 'Some rivers have islands. Row to an island to drop someone off. Pick where to row with the destination buttons above the Row button.',
+    title: () => t('rule.islands.title'),
+    body: () => t('rule.islands.body'),
     art: () => (
       <Stage>
         <span className="absolute top-12 left-2 text-4xl">🏝️</span>
@@ -142,8 +143,8 @@ export const RULE_CARDS: Record<string, RuleCardDef> = {
     ),
   },
   currents: {
-    title: 'Watch the current',
-    body: 'A strong current can sweep the boat somewhere you didn’t aim for. Read where it flows (the foam streaks show it) and plan around the drift.',
+    title: () => t('rule.currents.title'),
+    body: () => t('rule.currents.body'),
     art: () => (
       <Stage>
         <motion.span className="absolute top-12 left-0 text-3xl tracking-widest text-water" animate={{ x: [0, 30] }} transition={{ duration: 1, repeat: Infinity, ease: 'linear' }}>
@@ -156,8 +157,8 @@ export const RULE_CARDS: Record<string, RuleCardDef> = {
     ),
   },
   twoBoats: {
-    title: 'Two boats',
-    body: 'Now there are two boats. Tap a boat (or press B) to choose which one you’re loading. Each one stays where you left it.',
+    title: () => t('rule.twoBoats.title'),
+    body: () => t('rule.twoBoats.body'),
     art: () => (
       <Stage>
         <E className="top-4 left-6 text-4xl" animate={{ y: [0, 30, 0] }} transition={loop(3)}>
@@ -170,8 +171,8 @@ export const RULE_CARDS: Record<string, RuleCardDef> = {
     ),
   },
   fuel: {
-    title: 'Limited fuel',
-    body: 'The motorboat burns fuel on every crossing. Watch the ⛽ counter: when it’s empty the boat can’t move.',
+    title: () => t('rule.fuel.title'),
+    body: () => t('rule.fuel.body'),
     art: () => (
       <div className="mx-auto my-5 flex items-center justify-center gap-3 text-5xl" aria-hidden>
         <span>⛽</span>
@@ -184,7 +185,7 @@ export const RULE_CARDS: Record<string, RuleCardDef> = {
 };
 
 export function ruleCardFor(card: string): RuleCardDef {
-  return RULE_CARDS[card] ?? { title: card, body: '', art: () => null };
+  return RULE_CARDS[card] ?? { title: () => card, body: () => '', art: () => null };
 }
 
 export const emojiLookup = (level: Level) => (id: string, fallback: string) =>

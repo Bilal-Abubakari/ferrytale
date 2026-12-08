@@ -1,6 +1,6 @@
 import { defineConfig, devices } from '@playwright/test';
 
-const game = /(game|meta|debug-board|a11y)\.spec\.ts/;
+const game = /(game|meta|debug-board|a11y|i18n)\.spec\.ts/;
 
 export default defineConfig({
   testDir: './e2e',

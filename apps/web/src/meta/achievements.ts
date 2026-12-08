@@ -5,6 +5,7 @@
  */
 import { levels } from '@ferrytale/levels';
 import { totalStars, useProgress, type LevelRecord, type Stats } from '../state/progress';
+import { tr } from '../i18n/i18n';
 
 export interface Achievement {
   id: string;
@@ -82,3 +83,12 @@ export function checkAchievements(): Achievement[] {
   };
   return ACHIEVEMENTS.filter((a) => !p.achievements[a.id] && a.test(ctx) && p.unlock(a.id));
 }
+
+export const achievementTitle = (id: string): string => {
+  const a = ACHIEVEMENTS.find((x) => x.id === id);
+  return a ? tr(`ach.${id}.title`, a.title) : id;
+};
+export const achievementDesc = (id: string): string => {
+  const a = ACHIEVEMENTS.find((x) => x.id === id);
+  return a ? tr(`ach.${id}.desc`, a.desc) : '';
+};

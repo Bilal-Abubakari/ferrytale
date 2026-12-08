@@ -1,5 +1,6 @@
 import { create } from 'zustand';
 import { persist } from 'zustand/middleware';
+import type { Locale } from '../i18n/i18n';
 import type { Mode } from './progress';
 
 export type QualitySetting = 'auto' | 'low' | 'medium' | 'high';
@@ -15,6 +16,8 @@ export interface Settings {
   showRuleReminders: boolean;
   leftHanded: boolean;
   defaultMode: Mode;
+  /** UI language; null = follow the device. */
+  language: Locale | null;
   set(patch: Partial<Omit<Settings, 'set'>>): void;
 }
 
@@ -34,6 +37,7 @@ export const useSettings = create<Settings>()(
       showRuleReminders: true,
       leftHanded: false,
       defaultMode: 'chill',
+      language: null,
       set: (patch) => set(patch),
     }),
     { name: 'ferrytale.settings', version: 1 },

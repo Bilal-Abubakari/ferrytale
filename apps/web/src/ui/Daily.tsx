@@ -11,14 +11,12 @@ import { useProgress, type DailyRecord } from '../state/progress';
 import { useSession, type Level } from '../state/session';
 import { ReminderControl } from './ReminderControl';
 import { fmtTime, OfflineNote, Sheet, Tabs } from './Sheet';
+import { t, useI18n, useT } from '../i18n/i18n';
 
-const ARCHETYPE_LABEL: Record<GeneratedLevel['archetype'], string> = {
-  meadow: '🌾 Barnyard rules',
-  harbor: '⚓ Weight limit',
-  bayou: '🧙‍♀️ Witches & villagers',
-  castle: '👑 Jealous couples',
-  lantern: '🏮 Lantern time',
-};
+const useI18nLocale = () => useI18n.getState().locale;
+
+const ARCHETYPE_ICON: Record<GeneratedLevel['archetype'], string> = { meadow: '🌾', harbor: '⚓', bayou: '🧙‍♀️', castle: '👑', lantern: '🏮' };
+const archetypeLabel = (a: GeneratedLevel['archetype']) => `${ARCHETYPE_ICON[a]} ${t(`daily.arch.${a}`)}`;
 
 const puzzleCache = new Map<string, GeneratedLevel>();
 export function todaysPuzzle(day = utcDay()): GeneratedLevel {
@@ -73,28 +71,31 @@ export function DailyScreen({ onPlay, onBack }: { onPlay(): void; onBack(): void
   const countdown = useCountdown();
   const [shared, setShared] = useState('');
   const cast = [...new Set(p.entities.map((e) => e.emoji))].join(' ');
+  useT();
   return (
-    <Sheet title={`Daily #${dailyNumber(day)}`} label="Daily puzzle" onBack={onBack}>
+    <Sheet title={t('daily.number', { n: dailyNumber(day) })} label={t('daily.label')} onBack={onBack}>
       <div className="text-center">
-        <p className="text-sm font-semibold text-ink-soft">{new Date(`${day}T12:00:00Z`).toLocaleDateString(undefined, { weekday: 'long', month: 'long', day: 'numeric', timeZone: 'UTC' })}</p>
-        <p className="mt-2 text-4xl tracking-wide" aria-label="Today's cast">
+        <p className="text-sm font-semibold text-ink-soft">{new Date(`${day}T12:00:00Z`).toLocaleDateString(useI18nLocale(), { weekday: 'long', month: 'long', day: 'numeric', timeZone: 'UTC' })}</p>
+        <p className="mt-2 text-4xl tracking-wide" aria-label={t('daily.cast')}>
           {cast}
         </p>
-        <p className="mt-2 font-semibold">{ARCHETYPE_LABEL[p.archetype]}</p>
+        <p className="mt-2 font-semibold">{archetypeLabel(p.archetype)}</p>
         <p className="text-sm text-ink-soft">
-          Par {p.par} moves · {p.boats[0]!.seats} seats
+          {t('daily.par', { n: p.par, seats: p.boats[0]!.seats })}
         </p>
         <div className="mt-3 flex justify-center gap-2">
-          <span className="chip" aria-label={`Streak ${streak.current} days`}>
-            🔥 {streak.current} day{streak.current === 1 ? '' : 's'}
+          <span className="chip" aria-label={t('daily.streak', { n: streak.current })}>
+            🔥 {t('daily.streakChip', { n: streak.current })}
           </span>
-          <span className="chip" title="Missing a day uses a freeze instead of breaking your streak. One free each week.">🧊 {streak.freezes} freeze</span>
-          <span className="chip">🏅 best {streak.best}</span>
+          <span className="chip" title={t('daily.freezeHelp')}>
+            🧊 {t('daily.freezeChip', { n: streak.freezes })}
+          </span>
+          <span className="chip">🏅 {t('daily.best', { n: streak.best })}</span>
         </div>
         {done ? (
           <div className="mt-4 rounded-2xl bg-leaf/10 p-3">
-            <p className="font-bold">Solved in {done.moves} moves · {fmtTime(done.timeMs)}</p>
-            <pre className="mt-2 font-sans text-xl leading-tight whitespace-pre-wrap" aria-label="Your result grid">
+            <p className="font-bold">{t('daily.solved', { n: done.moves, time: fmtTime(done.timeMs) })}</p>
+            <pre className="mt-2 font-sans text-xl leading-tight whitespace-pre-wrap" aria-label={t('daily.grid')}>
               {done.grid}
             </pre>
             <button
@@ -102,19 +103,19 @@ export function DailyScreen({ onPlay, onBack }: { onPlay(): void; onBack(): void
               onClick={async () => {
                 audio.play('tap');
                 const r = await share(shareText(day, done, streak.current));
-                setShared(r === 'copied' ? 'Copied! Paste it anywhere.' : r === 'shared' ? 'Shared!' : 'Could not share.');
+                setShared(r === 'copied' ? t('share.copied') : r === 'shared' ? t('share.shared') : t('share.failed'));
               }}
             >
-              📣 Share result
+              📣 {t('share.result')}
             </button>
             {shared && <p className="mt-1 text-sm text-ink-soft" role="status">{shared}</p>}
-            <p className="mt-2 text-sm text-ink-soft">Next puzzle in {countdown}</p>
+            <p className="mt-2 text-sm text-ink-soft">{t('daily.next', { time: countdown })}</p>
           </div>
         ) : (
-          <p className="mt-3 text-sm text-ink-soft">Everyone gets the same puzzle. Your first win counts for the leaderboard; failures and restarts show on your grid.</p>
+          <p className="mt-3 text-sm text-ink-soft">{t('daily.about')}</p>
         )}
         <button className={`btn mt-3 w-full text-xl ${done ? 'btn-cream' : 'btn-leaf'}`} style={{ minHeight: 60 }} onClick={onPlay} autoFocus>
-          {done ? '⟲ Play again (just for fun)' : '⛵ Play today’s puzzle'}
+          {done ? `⟲ ${t('daily.playAgain')}` : `⛵ ${t('daily.play')}`}
         </button>
         <div className="mt-3">
           <ReminderControl compact />
@@ -131,6 +132,7 @@ export function DailyBoard({ day }: { day: string }) {
   const [err, setErr] = useState('');
   const status = useCloud((s) => s.status);
   const mine = useProgress((s) => s.daily[day]);
+  useT();
   useEffect(() => {
     if (!cloudEnabled) return;
     setRows(null);
@@ -139,17 +141,17 @@ export function DailyBoard({ day }: { day: string }) {
       .catch((e) => setErr(String(e.message ?? e)));
   }, [day, friends, status, mine]);
   return (
-    <section className="mt-5" aria-label="Daily leaderboard">
-      <h3 className="mb-2 text-lg font-bold">Today’s captains</h3>
+    <section className="mt-5" aria-label={t('daily.captains')}>
+      <h3 className="mb-2 text-lg font-bold">{t('daily.captains')}</h3>
       {!cloudEnabled ? (
         <OfflineNote />
       ) : (
         <>
-          <Tabs tabs={[['all', 'Everyone'], ['friends', 'Friends']]} value={friends} onChange={setFriends} />
+          <Tabs tabs={[['all', t('board.everyone')], ['friends', t('board.friends')]]} value={friends} onChange={setFriends} />
           <BoardTable
-            empty={err || (rows === null ? 'Loading…' : friends === 'friends' ? 'No friends have solved it yet. Add some from your profile!' : 'Be the first to solve today’s puzzle!')}
+            empty={err || (rows === null ? t('common.loading') : friends === 'friends' ? t('daily.noFriends') : t('daily.beFirst'))}
             rows={(rows ?? []).map((r) => ({ rank: r.rank, name: r.display_name, me: r.is_me, cells: [`${r.moves}/${r.par}`, r.failures ? `💥${r.failures}` : '✨', fmtTime(r.time_ms)] }))}
-            headers={['Moves', 'Tries', 'Time']}
+            headers={[t('board.moves'), t('board.tries'), t('board.time')]}
           />
         </>
       )}
@@ -164,7 +166,7 @@ export function BoardTable({ rows, headers, empty }: { rows: { rank: number; nam
       <thead>
         <tr className="text-xs text-ink-soft uppercase">
           <th className="w-10 py-1">#</th>
-          <th className="py-1">Captain</th>
+          <th className="py-1">{t('board.captain')}</th>
           {headers.map((h) => (
             <th key={h} className="py-1 text-right">
               {h}
@@ -178,7 +180,7 @@ export function BoardTable({ rows, headers, empty }: { rows: { rank: number; nam
             <td className="rounded-l-lg py-1.5 pl-1">{r.rank <= 3 ? ['🥇', '🥈', '🥉'][r.rank - 1] : r.rank}</td>
             <td className="py-1.5">
               {r.name}
-              {r.me && ' (you)'}
+              {r.me && ` ${t('common.you')}`}
             </td>
             {r.cells.map((c, i) => (
               <td key={i} className={`py-1.5 text-right ${i === r.cells.length - 1 ? 'rounded-r-lg pr-1' : ''}`}>

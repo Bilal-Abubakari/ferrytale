@@ -1,6 +1,7 @@
 import { motion } from 'framer-motion';
 import type { ReactNode } from 'react';
 import { audio } from '../audio/audio';
+import { t, useT } from '../i18n/i18n';
 
 /** A full-height menu screen over the living backdrop: title, back button, scrolling body. */
 export function Sheet({ title, onBack, children, label }: { title: ReactNode; onBack(): void; children: ReactNode; label: string }) {
@@ -16,7 +17,7 @@ export function Sheet({ title, onBack, children, label }: { title: ReactNode; on
       <div className="mt-3 flex w-full max-w-lg items-center gap-2">
         <button
           className="btn btn-icon"
-          aria-label="Back"
+          aria-label={t('common.back')}
           onClick={() => {
             audio.play('tap');
             onBack();
@@ -59,5 +60,6 @@ export const fmtTime = (ms: number) => {
 };
 
 export function OfflineNote() {
-  return <p className="rounded-2xl bg-ink/5 p-3 text-sm text-ink-soft">Online features are off on this device right now. Your progress is saved here and will sync when you're back online.</p>;
+  useT();
+  return <p className="rounded-2xl bg-ink/5 p-3 text-sm text-ink-soft">{t('board.offline')}</p>;
 }

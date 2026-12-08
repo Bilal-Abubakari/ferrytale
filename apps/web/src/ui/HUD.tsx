@@ -10,6 +10,8 @@ import { useSettings } from '../state/settings';
 import { useRemoteConfig } from '../meta/remoteConfig';
 import { FailOverlay, MODE_ICON, MODE_LABEL, PauseMenu, RuleCard, WinOverlay } from './Overlays';
 import { RunOverlay } from './TimeAttack';
+import { failureMessage, invalidText } from './failures';
+import { coachText as coachLine, failureText, levelText, t, useI18n, useT } from '../i18n/i18n';
 
 const emojiOf = (level: Level, sel?: { ids?: string[]; kinds?: string[]; tags?: string[] }) =>
   level.entities
@@ -27,40 +29,40 @@ function ruleChips(level: Level, state: GameState, boatId: string): { icon: stri
   const boat = level.boats.find((b) => b.id === boatId) ?? level.boats[0]!;
   const bs = state.boats[boat.id]!;
   const out: { icon: string; label: string; tone?: 'warn' }[] = [];
-  out.push({ icon: `🪑${boat.seats}`, label: `${boat.seats} seats` });
-  if (boat.maxWeightKg) out.push({ icon: `⚖️${boat.maxWeightKg}kg`, label: `Boat holds ${boat.maxWeightKg} kilograms` });
+  out.push({ icon: `🪑${boat.seats}`, label: t('hud.seats', { n: boat.seats }) });
+  if (boat.maxWeightKg) out.push({ icon: `⚖️${boat.maxWeightKg}kg`, label: t('hud.weight', { kg: boat.maxWeightKg }) });
   if (boat.fuel !== undefined) {
     const left = boat.fuel - bs.fuelUsed;
-    out.push({ icon: `⛽${left}`, label: `${left} fuel left`, tone: left <= 1 ? 'warn' : undefined });
+    out.push({ icon: `⛽${left}`, label: t('hud.fuel', { n: left }), tone: left <= 1 ? 'warn' : undefined });
   }
   if (boat.maxTrips !== undefined) {
     const left = boat.maxTrips - bs.trips;
-    out.push({ icon: `🔁${left}`, label: `${left} trips left for this boat`, tone: left <= 1 ? 'warn' : undefined });
+    out.push({ icon: `🔁${left}`, label: t('hud.trips', { n: left }), tone: left <= 1 ? 'warn' : undefined });
   }
   const rowers = level.entities.filter((e) => e.canRow).map((e) => (e as { emoji?: string }).emoji).filter((v, i, a) => a.indexOf(v) === i).slice(0, 4).join('');
-  out.push({ icon: `🚣${rowers}`, label: 'Who can row' });
+  out.push({ icon: `🚣${rowers}`, label: t('hud.rowers') });
   level.constraints.forEach((c: Constraint) => {
     switch (c.type) {
       case 'unattendedPair':
-        out.push({ icon: `${emojiOf(level, c.a)}✕${emojiOf(level, c.b)}`, label: c.message ?? 'These two cannot be left alone' });
+        out.push({ icon: `${emojiOf(level, c.a)}✕${emojiOf(level, c.b)}`, label: c.message ? failureText(level.id, level.constraints.indexOf(c), c.message) : t('hud.pair') });
         break;
       case 'outnumber':
-        out.push({ icon: `${emojiOf(level, c.aggressors)}≯${emojiOf(level, c.victims)}`, label: 'Witches may never outnumber villagers' });
+        out.push({ icon: `${emojiOf(level, c.aggressors)}≯${emojiOf(level, c.victims)}`, label: t('hud.outnumber') });
         break;
       case 'jealousCouples':
-        out.push({ icon: '💑 stay close', label: 'Nobody may be with another’s partner unless their own is there' });
+        out.push({ icon: `💑 ${t('hud.stayClose')}`, label: t('hud.couples') });
         break;
       case 'guardianRequired':
-        out.push({ icon: `${emojiOf(level, c.subject)}👀${emojiOf(level, c.guardian)}`, label: c.message ?? 'Needs a guardian nearby' });
+        out.push({ icon: `${emojiOf(level, c.subject)}👀${emojiOf(level, c.guardian)}`, label: c.message ? failureText(level.id, level.constraints.indexOf(c), c.message) : t('hud.guardian') });
         break;
       case 'timeBudget': {
         const left = c.budgetSec - state.elapsedSec;
-        out.push({ icon: `🏮${mins(left)}m`, label: `${mins(left)} minutes of lantern left`, tone: left < c.budgetSec * 0.25 ? 'warn' : undefined });
+        out.push({ icon: `🏮${mins(left)}m`, label: t('hud.lantern', { n: mins(left) }), tone: left < c.budgetSec * 0.25 ? 'warn' : undefined });
         break;
       }
       case 'tripLimit': {
         const left = c.maxTrips - state.trips;
-        out.push({ icon: `🔁${left}`, label: `${left} crossings left`, tone: left <= 1 ? 'warn' : undefined });
+        out.push({ icon: `🔁${left}`, label: t('hud.crossings', { n: left }), tone: left <= 1 ? 'warn' : undefined });
         break;
       }
     }
@@ -129,6 +131,7 @@ function TimerRing({ children }: { children: ReactNode }) {
 }
 
 export function HUD({ onExit, onPlay }: { onExit(): void; onPlay(id: string): void }) {
+  useT();
   const level = useSession((s) => s.level)!;
   const history = useSession((s) => s.history);
   const phase = useSession((s) => s.phase);
@@ -150,15 +153,17 @@ export function HUD({ onExit, onPlay }: { onExit(): void; onPlay(id: string): vo
   const info = useBoatInfo();
   const state = currentState({ history });
   const par = parOf(level);
-  const t = starThresholds(level, par);
+  const thr = starThresholds(level, par);
   const tutorial = level.flags?.includes('tutorial') ?? false;
-  const chips = useMemo(() => ruleChips(level, state, activeBoat), [level, state, activeBoat]);
+  const locale = useI18n((x) => x.locale);
+  // eslint-disable-next-line react-hooks/exhaustive-deps -- locale re-translates the labels
+  const chips = useMemo(() => ruleChips(level, state, activeBoat), [level, state, activeBoat, locale]);
   const showRuleCard = !!level.ruleCard && !seen.includes(level.ruleCard) && !paused;
   const noUndo = mode === 'expert' || !!run;
   const multiBoat = level.boats.length > 1;
 
   // stars the player is still on track for (Classic: each undo costs a star)
-  let starsNow = state.moves <= t.three && hintsUsed === 0 ? 3 : state.moves <= t.two ? 2 : 1;
+  let starsNow = state.moves <= thr.three && hintsUsed === 0 ? 3 : state.moves <= thr.two ? 2 : 1;
   if (mode === 'classic' && !run) starsNow = Math.max(1, starsNow - undos);
 
   // tutorial: the next move is always shown
@@ -213,7 +218,8 @@ export function HUD({ onExit, onPlay }: { onExit(): void; onPlay(id: string): vo
   const canRow = phase === 'planning' && crew.length > 0 && !invalid;
   const rowMatchesHint = !!hint && hint.passengers.length === crew.length && hint.passengers.every((p) => crew.includes(p));
   const coachStep = !tutorial || !level.coach ? null : crew.length === 0 && state.moves === 0 ? 0 : state.moves === 0 ? 1 : 2;
-  const coachText = coachStep !== null ? level.coach![Math.min(coachStep, level.coach!.length - 1)] : null;
+  const coachIdx = coachStep !== null ? Math.min(coachStep, level.coach!.length - 1) : -1;
+  const coachText = coachIdx >= 0 ? coachLine(level.id, coachIdx, level.coach![coachIdx]!) : null;
   const dests = info?.dests ?? [];
   const to = info?.to;
   const showDests = dests.length > 1 && phase === 'planning';
@@ -224,7 +230,7 @@ export function HUD({ onExit, onPlay }: { onExit(): void; onPlay(id: string): vo
   const controls = (
     <div className={`flex gap-2 ${leftHanded ? 'flex-row-reverse' : ''}`}>
       <TimerRing>
-        <button className="btn-icon btn" onClick={() => session.setPaused(true)} aria-label="Pause">
+        <button className="btn-icon btn" onClick={() => session.setPaused(true)} aria-label={t('hud.pause')}>
           ⏸
         </button>
       </TimerRing>
@@ -233,13 +239,13 @@ export function HUD({ onExit, onPlay }: { onExit(): void; onPlay(id: string): vo
           className="btn-icon btn relative"
           onClick={session.undo}
           disabled={history.length <= 1 || phase === 'crossing' || phase === 'arriving'}
-          aria-label={mode === 'classic' ? 'Undo last move. Costs a star in Classic' : 'Undo last move'}
+          aria-label={mode === 'classic' ? t('hud.undoClassic') : t('fail.undo')}
         >
           ↶
           {mode === 'classic' && history.length > 1 && <span className="absolute -top-1 -right-1 rounded-full bg-sun px-1 text-[10px] leading-4 font-bold text-ink">−★</span>}
         </button>
       )}
-      <button className="btn-icon btn" onClick={session.restart} aria-label="Restart level">
+      <button className="btn-icon btn" onClick={session.restart} aria-label={t('hud.restart')}>
         ⟲
       </button>
       <HintButton disabled={phase !== 'planning'} onClick={session.askHint} />
@@ -251,11 +257,11 @@ export function HUD({ onExit, onPlay }: { onExit(): void; onPlay(id: string): vo
       {/* top: level + moves + stars */}
       <div className="safe-top pointer-events-auto absolute inset-x-0 top-0 flex flex-col items-center gap-2 px-3">
         <div className="chip gap-3 text-base">
-          <span title={run ? 'Time Attack' : MODE_LABEL[mode]} aria-label={run ? 'Time Attack' : `${MODE_LABEL[mode]} mode`}>
+          <span title={run ? t('map.timeAttack') : MODE_LABEL()[mode]} aria-label={run ? t('map.timeAttack') : t('hud.modeLabel', { mode: MODE_LABEL()[mode] })}>
             {run ? '⏱' : MODE_ICON[mode]}
           </span>
-          <span className="max-w-[40vw] truncate">{level.title}</span>
-          <span className="text-ink-soft" aria-label={`${state.moves} moves, par ${par}`}>
+          <span className="max-w-[40vw] truncate">{levelText(level, 'title')}</span>
+          <span className="text-ink-soft" aria-label={t('hud.movesPar', { n: state.moves, par })}>
             {state.moves}/{par}
           </span>
           {!run && (
@@ -270,7 +276,7 @@ export function HUD({ onExit, onPlay }: { onExit(): void; onPlay(id: string): vo
           )}
         </div>
         {showRules && (
-          <div className="flex flex-wrap justify-center gap-1.5" aria-label="Rules">
+          <div className="flex flex-wrap justify-center gap-1.5" aria-label={t('pause.rules')}>
             {chips.map((c, i) => (
               <span key={i} className={`chip px-2 py-1 text-[13px] ${c.tone === 'warn' ? 'bg-sun!' : ''}`} title={c.label} aria-label={c.label}>
                 {c.icon}
@@ -313,7 +319,7 @@ export function HUD({ onExit, onPlay }: { onExit(): void; onPlay(id: string): vo
         {controls}
         <div className={`flex flex-col gap-1.5 ${leftHanded ? 'items-start' : 'items-end'}`}>
           {multiBoat && phase === 'planning' && (
-            <div className="flex gap-1 rounded-2xl bg-white/85 p-1 shadow" role="radiogroup" aria-label="Choose a boat">
+            <div className="flex gap-1 rounded-2xl bg-white/85 p-1 shadow" role="radiogroup" aria-label={t('hud.chooseBoat')}>
               {level.boats.map((b) => {
                 const on = b.id === activeBoat;
                 const loc = state.boats[b.id]!.location;
@@ -327,7 +333,7 @@ export function HUD({ onExit, onPlay }: { onExit(): void; onPlay(id: string): vo
                       audio.play('tap');
                       session.selectBoat(b.id);
                     }}
-                    aria-label={`${b.id === 'boat' ? 'Main boat' : 'Raft'} at the ${placeName(level, loc)}`}
+                    aria-label={t('hud.boatAt', { boat: b.id === 'boat' ? t('hud.mainBoat') : t('hud.raft'), place: placeName(level, loc) })}
                   >
                     {(b as { skin?: string }).skin === 'raft' ? '🪵' : (b as { skin?: string }).skin === 'motor' ? '🚤' : '⛵'} {placeEmoji(level, loc)}
                   </button>
@@ -336,7 +342,7 @@ export function HUD({ onExit, onPlay }: { onExit(): void; onPlay(id: string): vo
             </div>
           )}
           {showDests && (
-            <div className="flex max-w-[64vw] flex-wrap justify-end gap-1 rounded-2xl bg-white/85 p-1 shadow" role="radiogroup" aria-label="Where to row">
+            <div className="flex max-w-[64vw] flex-wrap justify-end gap-1 rounded-2xl bg-white/85 p-1 shadow" role="radiogroup" aria-label={t('hud.whereTo')}>
               {dests.map((d) => {
                 const on = d === to;
                 return (
@@ -377,13 +383,13 @@ export function HUD({ onExit, onPlay }: { onExit(): void; onPlay(id: string): vo
               if (phase !== 'planning') return;
               if (crew.length === 0) {
                 audio.play('deny');
-                return session.say('Tap someone to put them in the boat.');
+                return session.say(t('hud.tapSomeone'));
               }
               session.row();
             }}
-            aria-label={`${warn ? 'Row anyway. Something looks risky' : 'Row'}${to ? ` to the ${placeName(level, to)}` : ''}`}
+            aria-label={`${warn ? t('hud.rowRisky') : t('hud.row')}${to ? ` ${t('hud.toPlace', { place: placeName(level, to) })}` : ''}`}
           >
-            {warn ? 'Row ⚠️' : 'Row ⛵'}
+            {warn ? `${t('hud.row')} ⚠️` : `${t('hud.row')} ⛵`}
           </motion.button>
         </div>
       </div>
@@ -411,20 +417,21 @@ export function HUD({ onExit, onPlay }: { onExit(): void; onPlay(id: string): vo
 
 
 function warnLine(level: Level, f: { code: string; involved: string[]; location: string }): string {
-  if (f.code === 'overweight') return 'The boat looks awfully low in the water…';
-  if (f.code === 'timeBudget') return 'The lantern won’t last that long…';
+  if (f.code === 'overweight') return t('hud.warnHeavy');
+  if (f.code === 'timeBudget') return t('hud.warnLantern');
   const names = f.involved.map((id) => level.entities.find((e) => e.id === id)).filter(Boolean);
   const victim = names[names.length - 1];
-  const who = victim?.name ?? (victim ? `The ${victim.kind}` : 'Someone');
-  return `${who} looks nervous…`;
+  const who = victim ? `${(victim as { emoji?: string }).emoji ?? ''} ${victim.name ?? ''}`.trim() : t('hud.someone');
+  return t('hud.nervous', { who });
 }
 
 /** The hint button shows how many free hints are left today. */
 function HintButton({ disabled, onClick }: { disabled: boolean; onClick: () => void }) {
+  useT();
   const perDay = useRemoteConfig((c) => c.hints_per_day);
   const left = useProgress((p) => (p.hints.day === new Date().toISOString().slice(0, 10) ? p.hints.left : perDay));
   return (
-    <button className="btn-icon btn relative" onClick={onClick} disabled={disabled} aria-label={`Hint. ${left} left today`}>
+    <button className="btn-icon btn relative" onClick={onClick} disabled={disabled} aria-label={t('hud.hint', { n: left })}>
       💡
       <span className={`absolute -top-1 -right-1 grid h-5 w-5 place-items-center rounded-full text-[11px] font-bold ${left > 0 ? 'bg-sun text-ink' : 'bg-ink/40 text-white'}`}>{left}</span>
     </button>

@@ -11,7 +11,8 @@ const Board = lazy(async () => {
   return { default: (await import('./debug/DebugBoard')).DebugBoard };
 });
 const App = lazy(async () => {
-  await import('./index.css');
+  const [{ initLocale }] = await Promise.all([import('./i18n/init'), import('./index.css')]);
+  await initLocale(params.get('lang'));
   return import('./ui/App');
 });
 

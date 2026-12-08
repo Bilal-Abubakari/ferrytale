@@ -4,14 +4,16 @@ import { useEffect, useState, type ReactNode } from 'react';
 import { audio } from '../audio/audio';
 import { useProgress, type Mode } from '../state/progress';
 
-export const MODE_LABEL: Record<Mode, string> = { chill: 'Chill', classic: 'Classic', expert: 'Expert' };
+export const MODE_LABEL = (): Record<Mode, string> => ({ chill: t('mode.chill'), classic: t('mode.classic'), expert: t('mode.expert') });
 export const MODE_ICON: Record<Mode, string> = { chill: '🌿', classic: '⭐', expert: '🔥' };
 import { useSession, type Level, type WinInfo } from '../state/session';
 import { useSettings, type QualitySetting } from '../state/settings';
 import { emojiLookup, ruleCardFor } from './RuleCards';
-import { ACHIEVEMENTS } from '../meta/achievements';
+import { ACHIEVEMENTS, achievementTitle } from '../meta/achievements';
 import { share, shareText } from './Daily';
 import { ReminderControl } from './ReminderControl';
+import { failureMessage } from './failures';
+import { levelText, LOCALES, t, useI18n, useT, type Locale } from '../i18n/i18n';
 
 function Backdrop({ children, label }: { children: ReactNode; label: string }) {
   return (
@@ -37,28 +39,30 @@ function Backdrop({ children, label }: { children: ReactNode; label: string }) {
   );
 }
 
-const FAIL_ART: Record<string, { emoji: string; title: string }> = {
-  chase: { emoji: '💨', title: 'Uh-oh, a chase!' },
-  munch: { emoji: '😋', title: 'Crunch!' },
-  peck: { emoji: '🪶', title: 'Peck peck!' },
-  bark: { emoji: '🗯️', title: 'Woof!' },
-  swoop: { emoji: '🪽', title: 'Swoosh!' },
-  sink: { emoji: '🛟', title: 'Glub glub!' },
-  frog: { emoji: '🐸', title: 'Ribbit!' },
-  lanternOut: { emoji: '🕯️', title: 'Lights out!' },
-  scold: { emoji: '👮', title: 'Hold on!' },
-  sulk: { emoji: '😤', title: 'Hmph!' },
-  timeout: { emoji: '⏰', title: "Time's up!" },
+const FAIL_ART: Record<string, string> = {
+  chase: '💨',
+  munch: '😋',
+  peck: '🪶',
+  bark: '🗯️',
+  swoop: '🪽',
+  sink: '🛟',
+  frog: '🐸',
+  lanternOut: '🕯️',
+  scold: '👮',
+  sulk: '😤',
+  timeout: '⏰',
 };
 
-export function FailOverlay({ failures, canUndo }: { failures: Failure[]; level: Level; canUndo: boolean }) {
+export function FailOverlay({ failures, level, canUndo }: { failures: Failure[]; level: Level; canUndo: boolean }) {
+  useT();
   const s = useSession.getState();
   const noUndo = useSession((x) => x.mode === 'expert' || !!x.run);
   const timedOut = failures[0]!.effect === 'timeout';
-  const art = FAIL_ART[failures[0]!.effect] ?? { emoji: '💥', title: 'Oops!' };
-  const messages = [...new Set(failures.map((f) => f.message))];
+  const effect = failures[0]!.effect;
+  const art = { emoji: FAIL_ART[effect] ?? '💥', title: FAIL_ART[effect] ? t(`fail.title.${effect}` as 'fail.title.chase') : t('fail.title.oops') };
+  const messages = [...new Set(failures.map((f) => failureMessage(level, f)))];
   return (
-    <Backdrop label="Crossing failed">
+    <Backdrop label={t('fail.label')}>
       <motion.div className="text-7xl" initial={{ rotate: -20, scale: 0 }} animate={{ rotate: 0, scale: 1 }} transition={{ type: 'spring', stiffness: 300, damping: 10 }}>
         {art.emoji}
       </motion.div>
@@ -70,11 +74,11 @@ export function FailOverlay({ failures, canUndo }: { failures: Failure[]; level:
       ))}
       <div className="mt-5 flex flex-col gap-2">
         <button className="btn btn-sun text-xl" style={{ minHeight: 60 }} onClick={s.restart} autoFocus>
-          ⟲ Retry
+          ⟲ {t('fail.retry')}
         </button>
         {canUndo && !timedOut && !noUndo && (
           <button className="btn btn-cream" onClick={s.undo}>
-            ↶ Undo last move
+            ↶ {t('fail.undo')}
           </button>
         )}
       </div>
@@ -106,6 +110,7 @@ export function WinOverlay({
   onLevels(): void;
   undos: number;
 }) {
+  useT();
   const [shown, setShown] = useState(0);
   const [shared, setShared] = useState('');
   const streak = useProgress((s) => s.streak.current);
@@ -123,14 +128,14 @@ export function WinOverlay({
     return () => timers.forEach(clearTimeout);
   }, [win.stars]);
   const rows: [string, number][] = [
-    ['Crossing', win.score.base],
-    ['Efficiency', win.score.efficiency],
-    ['Speed', win.score.time],
-    ['Hints', win.score.hints],
+    [t('win.crossing'), win.score.base],
+    [t('win.efficiency'), win.score.efficiency],
+    [t('win.speed'), win.score.time],
+    [t('win.hints'), win.score.hints],
   ];
   return (
-    <Backdrop label="Level complete">
-      <div className="flex justify-center gap-1" aria-label={`${win.stars} of 3 stars`}>
+    <Backdrop label={t('win.label')}>
+      <div className="flex justify-center gap-1" aria-label={t('win.starsOf', { n: win.stars })}>
         {[0, 1, 2].map((i) => (
           <motion.span
             key={i}
@@ -143,24 +148,24 @@ export function WinOverlay({
           </motion.span>
         ))}
       </div>
-      <h2 className="mt-1 text-3xl font-bold">Everyone made it!</h2>
+      <h2 className="mt-1 text-3xl font-bold">{t('win.title')}</h2>
       <p className="text-ink-soft">
-        {win.moves} moves · par {win.par}
-        {win.moves === win.par && ' · perfect!'}
+        {t('win.moves', { n: win.moves, par: win.par })}
+        {win.moves === win.par && ` · ${t('win.perfect')}`}
       </p>
       <table className="mx-auto mt-3 w-full max-w-[240px] text-left text-[15px]">
         <tbody>
           {rows.map(([k, v], i) => (
             <tr key={k}>
               <td className="py-0.5 text-ink-soft">{k}</td>
-              <td className={`py-0.5 text-right font-semibold ${v < 0 ? 'text-coral' : ''}`}>
+              <td className={`py-0.5 text-right font-semibold ${v < 0 ? 'text-coral-deep' : ''}`}>
                 {v < 0 ? '−' : '+'}
                 <CountUp to={Math.abs(v)} delay={0.3 + i * 0.25} />
               </td>
             </tr>
           ))}
           <tr className="border-t-2 border-ink/10">
-            <td className="pt-1 font-bold">Score</td>
+            <td className="pt-1 font-bold">{t('win.score')}</td>
             <td className="pt-1 text-right text-xl font-bold">
               <CountUp to={win.score.total} delay={1.3} />
             </td>
@@ -168,12 +173,12 @@ export function WinOverlay({
         </tbody>
       </table>
       {unlocked.length > 0 && (
-        <div className="mt-2 flex flex-wrap justify-center gap-1" aria-label="Achievements unlocked">
+        <div className="mt-2 flex flex-wrap justify-center gap-1" aria-label={t('win.achievements')}>
           {unlocked.map((id) => {
             const a = ACHIEVEMENTS.find((x) => x.id === id)!;
             return (
               <span key={id} className="chip bg-sun/40">
-                {a.icon} {a.title}
+                {a.icon} {achievementTitle(a.id)}
               </span>
             );
           })}
@@ -182,44 +187,45 @@ export function WinOverlay({
       {win.daily && (
         <div className="mt-3 rounded-2xl bg-ink/5 p-3">
           <p className="font-bold">
-            Daily #{win.daily.number}
-            {win.daily.server?.counted === false ? ' · practice run' : ''}
+            {t('daily.number', { n: win.daily.number })}
+            {win.daily.server?.counted === false ? ` · ${t('win.practice')}` : ''}
           </p>
-          <pre className="mt-1 font-sans text-lg leading-tight whitespace-pre-wrap" aria-label="Your result grid">
+          <pre className="mt-1 font-sans text-lg leading-tight whitespace-pre-wrap" aria-label={t('daily.grid')}>
             {win.daily.grid}
           </pre>
           <p className="mt-1 text-sm">
-            🔥 {win.daily.server?.streak ?? streak} day streak{win.daily.server?.usedFreeze ? ' · 🧊 a freeze saved it!' : ''}
+            🔥 {t('win.streak', { n: win.daily.server?.streak ?? streak })}
+            {win.daily.server?.usedFreeze ? ` · 🧊 ${t('win.freezeUsed')}` : ''}
           </p>
           <button
             className="btn btn-sun mt-2 w-full"
             onClick={async () => {
               const r = await share(shareText(win.daily!.day, { moves: win.moves, par: win.par, timeMs: win.timeSec * 1000, grid: win.daily!.grid }, win.daily!.server?.streak ?? streak));
-              setShared(r === 'copied' ? 'Copied!' : r === 'shared' ? 'Shared!' : 'Could not share.');
+              setShared(r === 'copied' ? t('share.copied') : r === 'shared' ? t('share.shared') : t('share.failed'));
             }}
           >
-            📣 Share
+            📣 {t('share.button')}
           </button>
           {shared && <p className="text-sm text-ink-soft" role="status">{shared}</p>}
         </div>
       )}
       {win.improved && (
         <motion.div className="mt-2 inline-block rounded-full bg-leaf px-3 py-1 text-sm font-bold text-ink" initial={{ scale: 0 }} animate={{ scale: 1 }} transition={{ delay: 1.8 }}>
-          New best!
+          {t('win.newBest')}
         </motion.div>
       )}
       <div className="mt-4 flex flex-col gap-2">
         {hasNext && (
           <button className="btn btn-leaf text-xl" style={{ minHeight: 60 }} onClick={onNext} autoFocus>
-            Next level ▶
+            {t('win.next')} ▶
           </button>
         )}
         <div className="grid grid-cols-2 gap-2">
           <button className="btn btn-cream" onClick={onReplay}>
-            ⟲ Replay
+            ⟲ {t('win.replay')}
           </button>
           <button className="btn btn-cream" onClick={onLevels}>
-            {win.daily ? '📅 Daily' : '🗺 Levels'}
+            {win.daily ? `📅 ${t('title.daily')}` : `🗺 ${t('win.levels')}`}
           </button>
         </div>
       </div>
@@ -284,19 +290,21 @@ export function PauseMenu({ level, onExit }: { level: Level; onExit(): void }) {
   const [tab, setTab] = useState<'menu' | 'settings'>('menu');
   const [card, setCard] = useState<string | null>(null);
   const resume = () => s.setPaused(false);
+  useT();
+  const locale = useI18n((x) => x.locale);
   const rules = rulesOf(level);
   if (card) return <RuleCard card={card} level={level} onClose={() => setCard(null)} />;
   return (
-    <Backdrop label="Paused">
+    <Backdrop label={t('pause.title')}>
       {tab === 'menu' ? (
         <>
-          <h2 className="text-3xl font-bold">Paused</h2>
+          <h2 className="text-3xl font-bold">{t('pause.title')}</h2>
           <p className="text-ink-soft">
-            {level.title} · {run ? 'Time Attack' : MODE_LABEL[mode]}
+            {levelText(level, 'title')} · {run ? t('map.timeAttack') : MODE_LABEL()[mode]}
           </p>
           <div className="mt-4 flex flex-col gap-2">
             <button className="btn btn-leaf text-xl" onClick={resume} autoFocus>
-              ▶ Resume
+              ▶ {t('pause.resume')}
             </button>
             <button
               className="btn btn-cream"
@@ -305,19 +313,19 @@ export function PauseMenu({ level, onExit }: { level: Level; onExit(): void }) {
                 s.restart();
               }}
             >
-              ⟲ Restart
+              ⟲ {t('pause.restart')}
             </button>
             {rules.length > 0 && (
-              <div className="flex flex-wrap justify-center gap-1.5" role="group" aria-label="Rules">
+              <div className="flex flex-wrap justify-center gap-1.5" role="group" aria-label={t('pause.rules')}>
                 {rules.map((r) => (
                   <button key={r} className="chip px-3 py-1.5 text-[14px]" onClick={() => setCard(r)}>
-                    📜 {ruleCardFor(r).title}
+                    📜 {ruleCardFor(r).title()}
                   </button>
                 ))}
               </div>
             )}
             <button className="btn btn-cream" onClick={() => setTab('settings')}>
-              ⚙️ Settings
+              ⚙️ {t('pause.settings')}
             </button>
             <button
               className="btn btn-cream"
@@ -326,48 +334,63 @@ export function PauseMenu({ level, onExit }: { level: Level; onExit(): void }) {
                 onExit();
               }}
             >
-              🗺 Levels
+              🗺 {t('win.levels')}
             </button>
           </div>
         </>
       ) : (
         <>
-          <h2 className="text-2xl font-bold">Settings</h2>
+          <h2 className="text-2xl font-bold">{t('pause.settings')}</h2>
           <div className="mt-3 flex flex-col divide-y divide-ink/10 text-[15px] font-semibold">
-            <Slider label="🎵 Music" value={st.musicVolume} onChange={(v) => st.set({ musicVolume: v })} />
-            <Slider label="🔊 Sounds" value={st.sfxVolume} onChange={(v) => st.set({ sfxVolume: v })} />
-            <Toggle label="📳 Haptics" value={st.haptics} onChange={(v) => st.set({ haptics: v })} />
-            <Toggle label="🌀 Reduced motion" value={st.reducedMotion} onChange={(v) => st.set({ reducedMotion: v })} />
-            <Toggle label="⚖️ Always show weights" value={st.showWeights} onChange={(v) => st.set({ showWeights: v })} />
-            <Toggle label="📋 Rule reminders" value={st.showRuleReminders} onChange={(v) => st.set({ showRuleReminders: v })} />
-            <Toggle label="🤚 Left-handed layout" value={st.leftHanded} onChange={(v) => st.set({ leftHanded: v })} />
-            <Toggle label="🪶 Lite mode" value={st.liteMode} onChange={(v) => st.set({ liteMode: v })} />
+            <Slider label={`🎵 ${t('settings.music')}`} value={st.musicVolume} onChange={(v) => st.set({ musicVolume: v })} />
+            <Slider label={`🔊 ${t('settings.sounds')}`} value={st.sfxVolume} onChange={(v) => st.set({ sfxVolume: v })} />
+            <Toggle label={`📳 ${t('settings.haptics')}`} value={st.haptics} onChange={(v) => st.set({ haptics: v })} />
+            <Toggle label={`🌀 ${t('settings.reducedMotion')}`} value={st.reducedMotion} onChange={(v) => st.set({ reducedMotion: v })} />
+            <Toggle label={`⚖️ ${t('settings.weights')}`} value={st.showWeights} onChange={(v) => st.set({ showWeights: v })} />
+            <Toggle label={`📋 ${t('settings.ruleReminders')}`} value={st.showRuleReminders} onChange={(v) => st.set({ showRuleReminders: v })} />
+            <Toggle label={`🤚 ${t('settings.leftHanded')}`} value={st.leftHanded} onChange={(v) => st.set({ leftHanded: v })} />
+            <Toggle label={`🪶 ${t('settings.lite')}`} value={st.liteMode} onChange={(v) => st.set({ liteMode: v })} />
             <ReminderControl compact />
             <label className="flex min-h-11 items-center justify-between gap-3 text-left">
-              <span>🎚 Default mode</span>
-              <select className="rounded-xl bg-white px-2 py-1" value={st.defaultMode} onChange={(e) => st.set({ defaultMode: e.target.value as Mode })} aria-label="Default difficulty mode">
-                <option value="chill">Chill</option>
-                <option value="classic">Classic</option>
-                <option value="expert">Expert</option>
+              <span>🌐 {t('settings.language')}</span>
+              <select
+                className="rounded-xl bg-white px-2 py-1"
+                value={locale}
+                onChange={(e) => st.set({ language: e.target.value as Locale })}
+                aria-label={t('settings.language')}
+              >
+                {LOCALES.map(([id, name]) => (
+                  <option key={id} value={id}>
+                    {name}
+                  </option>
+                ))}
               </select>
             </label>
             <label className="flex min-h-11 items-center justify-between gap-3 text-left">
-              <span>✨ Graphics</span>
+              <span>🎚 {t('settings.defaultMode')}</span>
+              <select className="rounded-xl bg-white px-2 py-1" value={st.defaultMode} onChange={(e) => st.set({ defaultMode: e.target.value as Mode })} aria-label={t('settings.defaultMode')}>
+                <option value="chill">{t('mode.chill')}</option>
+                <option value="classic">{t('mode.classic')}</option>
+                <option value="expert">{t('mode.expert')}</option>
+              </select>
+            </label>
+            <label className="flex min-h-11 items-center justify-between gap-3 text-left">
+              <span>✨ {t('settings.graphics')}</span>
               <select
                 className="rounded-xl bg-white px-2 py-1"
                 value={st.quality}
                 onChange={(e) => st.set({ quality: e.target.value as QualitySetting })}
-                aria-label="Graphics quality"
+                aria-label={t('settings.graphics')}
               >
-                <option value="auto">Auto</option>
-                <option value="low">Low</option>
-                <option value="medium">Medium</option>
-                <option value="high">High</option>
+                <option value="auto">{t('settings.auto')}</option>
+                <option value="low">{t('settings.low')}</option>
+                <option value="medium">{t('settings.medium')}</option>
+                <option value="high">{t('settings.high')}</option>
               </select>
             </label>
           </div>
           <button className="btn btn-leaf mt-4 w-full" onClick={() => setTab('menu')}>
-            Done
+            {t('settings.done')}
           </button>
         </>
       )}
@@ -378,19 +401,20 @@ export function PauseMenu({ level, onExit }: { level: Level; onExit(): void }) {
 /** One-screen animated explanation the first time a mechanic appears. */
 export function RuleCard({ card, level, onClose }: { card: string; level: Level; onClose?(): void }) {
   const def = ruleCardFor(card);
+  useT();
   const done = () => {
     audio.play('tap');
     useProgress.getState().markRuleCard(card);
     onClose?.();
   };
   return (
-    <Backdrop label="New rule">
-      <p className="text-sm font-bold tracking-wider text-coral uppercase">{onClose ? 'Rule' : 'New rule'}</p>
-      <h2 className="text-2xl font-bold">{def.title}</h2>
+    <Backdrop label={t('rule.new')}>
+      <p className="text-sm font-bold tracking-wider text-coral-deep uppercase">{onClose ? t('rule.rule') : t('rule.new')}</p>
+      <h2 className="text-2xl font-bold">{def.title()}</h2>
       {def.art(emojiLookup(level))}
-      <p className="text-lg leading-snug text-ink/85">{def.body}</p>
+      <p className="text-lg leading-snug text-ink/85">{def.body()}</p>
       <button className="btn btn-sun mt-5 w-full text-xl" onClick={done} autoFocus>
-        Got it!
+        {t('rule.gotIt')}
       </button>
     </Backdrop>
   );

@@ -8,6 +8,7 @@ import { parTimeFor, type Level } from '../state/session';
 import { useSettings } from '../state/settings';
 import { MODE_ICON, MODE_LABEL } from './Overlays';
 import { solvedIds } from './TimeAttack';
+import { levelText, useT, worldText } from '../i18n/i18n';
 
 const dev = new URLSearchParams(location.search).has('dev');
 
@@ -21,6 +22,7 @@ export function LevelSelect({ onPick, onBack, onRun }: { onPick(id: string, mode
   const total = levels.reduce((n, l) => n + (records[l.id]?.stars ?? 0), 0);
   const solved = solvedIds(records).length;
   const canRun = solved >= gameConfig.timeAttack.minSolved;
+  const t = useT();
   return (
     <motion.div
       className="safe-top safe-bottom absolute inset-0 flex flex-col"
@@ -29,7 +31,7 @@ export function LevelSelect({ onPick, onBack, onRun }: { onPick(id: string, mode
       exit={{ opacity: 0, y: 30 }}
     >
       <div className="flex items-center justify-between gap-2 px-4">
-        <button className="btn-icon btn" onClick={onBack} aria-label="Back">
+        <button className="btn-icon btn" onClick={onBack} aria-label={t('common.back')}>
           ←
         </button>
         <button
@@ -44,11 +46,11 @@ export function LevelSelect({ onPick, onBack, onRun }: { onPick(id: string, mode
             onRun();
           }}
         >
-          ⏱ Time Attack
-          <span className="ml-1 text-xs font-semibold opacity-75">{canRun ? (bestRun ? `best ${bestRun.toLocaleString()}` : '5 levels') : `${solved}/${gameConfig.timeAttack.minSolved}`}</span>
-          {!canRun && <span className="sr-only">: unlocks after solving {gameConfig.timeAttack.minSolved} levels</span>}
+          ⏱ {t('map.timeAttack')}
+          <span className="ml-1 text-xs font-semibold opacity-75">{canRun ? (bestRun ? t('map.best', { score: bestRun.toLocaleString() }) : t('map.levelsCount', { n: gameConfig.timeAttack.levels })) : `${solved}/${gameConfig.timeAttack.minSolved}`}</span>
+          {!canRun && <span className="sr-only">{t('map.timeAttackLocked', { n: gameConfig.timeAttack.minSolved })}</span>}
         </button>
-        <span className="chip text-base" aria-label={`${total} stars collected`}>
+        <span className="chip text-base" aria-label={t('map.starsCollected', { n: total })}>
           ⭐ {total}
         </span>
       </div>
@@ -64,14 +66,14 @@ export function LevelSelect({ onPick, onBack, onRun }: { onPick(id: string, mode
               <section
                 className="relative mx-auto max-w-md overflow-hidden rounded-[28px] p-4 shadow-xl"
                 style={{ background: open ? `linear-gradient(160deg, ${pal.sky}f0, #fffaf0f2 55%)` : '#cfd5da' }}
-                aria-label={`World ${w.world}: ${w.name}${open ? '' : '. Locked'}`}
+                aria-label={`${t('map.world', { n: w.world, name: worldText(w, 'name') })}${open ? '' : `. ${t('common.locked')}`}`}
               >
                 <div className="flex items-baseline justify-between gap-2">
                   <h2 className="text-2xl font-bold" style={{ color: open ? undefined : '#7d8a96' }}>
                     <span className="mr-1 inline-block rounded-full px-2 text-white" style={{ background: open ? pal.accent : '#9aa5ae' }}>
                       {w.world}
                     </span>
-                    {open ? w.name : '???'}
+                    {open ? worldText(w, 'name') : '???'}
                   </h2>
                   {open && (
                     <span className="text-sm font-bold whitespace-nowrap text-ink-soft">
@@ -79,10 +81,10 @@ export function LevelSelect({ onPick, onBack, onRun }: { onPick(id: string, mode
                     </span>
                   )}
                 </div>
-                <p className="text-sm text-ink-soft">{open ? `${w.biome} · ${w.mechanic}` : `Beat the boss of World ${w.world - 1} to clear the fog.`}</p>
+                <p className="text-sm text-ink-soft">{open ? `${worldText(w, 'biome')} · ${worldText(w, 'mechanic')}` : t('map.fog', { n: w.world - 1 })}</p>
                 {open ? (
                   <WorldPath
-                    world={ws.map((l) => ({ id: l.id, index: l.index, title: l.title, boss: l.flags?.includes('boss') ?? false, breather: l.flags?.includes('breather') ?? false }))}
+                    world={ws.map((l) => ({ id: l.id, index: l.index, title: levelText(l, 'title'), boss: l.flags?.includes('boss') ?? false, breather: l.flags?.includes('breather') ?? false }))}
                     records={records}
                     accent={pal.accent}
                     water={pal.water}
@@ -159,11 +161,6 @@ function FogSilhouette() {
   );
 }
 
-const MODE_INFO: Record<Mode, string> = {
-  chill: 'No timer · unlimited undo · warns before a bad crossing',
-  classic: 'Soft timer for the speed bonus · each undo costs a star',
-  expert: 'Hard countdown · no warnings · no undo',
-};
 
 function LevelCard({ level, onClose, onPlay }: { level: LevelEntry; onClose(): void; onPlay(mode: Mode): void }) {
   const records = useProgress((s) => s.levels);
@@ -174,7 +171,10 @@ function LevelCard({ level, onClose, onPlay }: { level: LevelEntry; onClose(): v
   const par = solutions[level.id]!.par;
   const parTime = parTimeFor(level as Level);
   const limit = Math.round(parTime * (level.timer?.expertMultiplier ?? gameConfig.expertMultiplier));
-  const tag = level.flags?.includes('boss') ? '👑 Boss' : level.flags?.includes('breather') ? '🍃 Breather' : level.flags?.includes('tutorial') ? '🎓 Tutorial' : null;
+  const t = useT();
+  const tag = level.flags?.includes('boss') ? `👑 ${t('card.boss')}` : level.flags?.includes('breather') ? `🍃 ${t('card.breather')}` : level.flags?.includes('tutorial') ? `🎓 ${t('card.tutorial')}` : null;
+  const title = levelText(level, 'title');
+  const intro = levelText(level, 'intro');
   return (
     <motion.div
       className="pointer-events-auto absolute inset-0 z-20 flex items-end justify-center bg-ink/35 backdrop-blur-[2px] sm:items-center"
@@ -184,7 +184,7 @@ function LevelCard({ level, onClose, onPlay }: { level: LevelEntry; onClose(): v
       onClick={onClose}
       role="dialog"
       aria-modal="true"
-      aria-label={`Level ${level.index}: ${level.title}`}
+      aria-label={t('card.label', { n: level.index, title })}
     >
       <motion.div
         className="panel safe-bottom w-full max-w-sm rounded-b-none sm:rounded-b-[28px]"
@@ -195,15 +195,16 @@ function LevelCard({ level, onClose, onPlay }: { level: LevelEntry; onClose(): v
         onClick={(e) => e.stopPropagation()}
       >
         <p className="text-sm font-bold tracking-wider text-ink-soft uppercase">
-          Level {level.world}-{level.index}
+          {t('card.level', { id: `${level.world}-${level.index}` })}
           {tag && <span className="ml-2 rounded-full bg-sun px-2 py-0.5 text-ink normal-case">{tag}</span>}
         </p>
-        <h2 className="text-3xl font-bold">{level.title}</h2>
-        {level.intro && <p className="mt-1 text-[15px] leading-snug text-ink/80">{level.intro}</p>}
+        <h2 className="text-3xl font-bold">{title}</h2>
+        {intro && <p className="mt-1 text-[15px] leading-snug text-ink/80">{intro}</p>}
         <p className="mt-2 text-sm text-ink-soft">
-          Par {par} moves{rec ? ` · best ${rec.bestMoves} · ${rec.bestScore.toLocaleString()} pts` : ''}
+          {t('card.par', { n: par })}
+          {rec ? ` · ${t('card.best', { moves: rec.bestMoves, score: rec.bestScore.toLocaleString() })}` : ''}
         </p>
-        <div className="mt-3 grid grid-cols-3 gap-1.5" role="radiogroup" aria-label="Difficulty">
+        <div className="mt-3 grid grid-cols-3 gap-1.5" role="radiogroup" aria-label={t('card.difficulty')}>
           {MODES.map((m) => {
             const locked = m === 'expert' && !expertOpen;
             const on = m === mode;
@@ -225,10 +226,10 @@ function LevelCard({ level, onClose, onPlay }: { level: LevelEntry; onClose(): v
                   audio.play('tap');
                   setMode(m);
                 }}
-                aria-label={`${MODE_LABEL[m]}${locked ? '. Locked: clear every level of this world in Classic first' : `. ${st} stars`}`}
+                aria-label={`${MODE_LABEL()[m]}. ${locked ? t('card.expertLockedShort') : t('common.stars', { n: st })}`}
               >
                 <span className="text-2xl">{locked ? '🔒' : MODE_ICON[m]}</span>
-                <span className="text-[15px]">{MODE_LABEL[m]}</span>
+                <span className="text-[15px]">{MODE_LABEL()[m]}</span>
                 <span className="text-xs tracking-tight text-star" aria-hidden>
                   {[1, 2, 3].map((n) => (n <= st ? '★' : '☆')).join('')}
                 </span>
@@ -237,15 +238,15 @@ function LevelCard({ level, onClose, onPlay }: { level: LevelEntry; onClose(): v
           })}
         </div>
         <p className="mt-2 min-h-10 text-[13px] leading-snug text-ink-soft">
-          {mode === 'expert' && !expertOpen ? 'Clear every level in this world on Classic to unlock Expert.' : MODE_INFO[mode]}
-          {mode === 'classic' && ` · par time ${fmtTime(parTime)}`}
-          {mode === 'expert' && expertOpen && ` · ${fmtTime(limit)} on the clock`}
+          {mode === 'expert' && !expertOpen ? t('card.expertLocked') : t(`mode.${mode}.info`)}
+          {mode === 'classic' && ` · ${t('card.parTime', { time: fmtTime(parTime) })}`}
+          {mode === 'expert' && expertOpen && ` · ${t('card.clock', { time: fmtTime(limit) })}`}
         </p>
         <div className="mt-3 grid grid-cols-[1fr_auto] gap-2">
           <button className="btn btn-leaf text-xl" style={{ minHeight: 60 }} onClick={() => onPlay(mode)} autoFocus>
-            Play {MODE_ICON[mode]}
+            {t('common.play')} {MODE_ICON[mode]}
           </button>
-          <button className="btn btn-cream" onClick={onClose} aria-label="Close">
+          <button className="btn btn-cream" onClick={onClose} aria-label={t('common.close')}>
             ✕
           </button>
         </div>
@@ -269,6 +270,7 @@ function WorldPath({
   accent: string;
   water: string;
 }) {
+  const t = useT();
   // A winding river path: nodes zig-zag across 5 columns.
   const rows = Math.ceil(world.length / 5);
   const H = rows * 38 + 6;
@@ -308,7 +310,7 @@ function WorldPath({
             transition={{ type: 'spring', stiffness: 400, damping: 18, delay: i * 0.04 }}
             whileTap={open ? { scale: 0.9 } : { x: [0, -4, 4, 0] }}
             onClick={() => (open ? onPick(l.id) : audio.play('deny'))}
-            aria-label={`Level ${l.index}: ${l.title}. ${open ? (rec ? `${rec.stars} stars` : 'Not played') : 'Locked'}`}
+            aria-label={`${t('card.label', { n: l.index, title: l.title })}. ${open ? (rec ? t('common.stars', { n: rec.stars }) : t('map.notPlayed')) : t('common.locked')}`}
           >
             <span
               className={`grid place-items-center rounded-full border-4 border-white font-bold shadow-lg ${

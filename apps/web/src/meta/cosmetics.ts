@@ -2,6 +2,8 @@
  * Cosmetics earned with stars (no purchases, no ads): boat paint, a flag on
  * the mast and a hat for the ferry's captain (the first human rower).
  */
+import { tr } from '../i18n/i18n';
+
 export interface Cosmetic {
   id: string;
   name: string;
@@ -53,3 +55,6 @@ export const HATS: HatItem[] = [
 ];
 
 export const SLOTS = { boat: BOATS, flag: FLAGS, hat: HATS } as const;
+
+/** Localised cosmetic name. */
+export const cosmeticName = (slot: string, c: Cosmetic): string => tr(`cos.${slot}.${c.id}`, c.name);

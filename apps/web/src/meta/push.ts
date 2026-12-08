@@ -6,6 +6,7 @@
 import { create } from 'zustand';
 import { usePwa } from '../pwa';
 import { cloudEnabled, sb } from './cloud';
+import { t, useI18n } from '../i18n/i18n';
 
 const VAPID = import.meta.env.VITE_VAPID_PUBLIC_KEY as string | undefined;
 const KEY = 'ferrytale.reminder';
@@ -61,13 +62,13 @@ export async function enableReminder(hour: number): Promise<void> {
   useReminder.setState({ busy: true, error: null });
   try {
     const support = pushSupport();
-    if (support === 'needs-install') throw new Error('On iPhone and iPad, add Ferrytale to your Home Screen first, then turn reminders on there.');
-    if (support === 'blocked') throw new Error('Notifications are blocked for this site. Allow them in your browser settings.');
-    if (support !== 'ok') throw new Error('Reminders are not available on this device.');
-    if ((await Notification.requestPermission()) !== 'granted') throw new Error('No problem! Reminders stay off.');
+    if (support === 'needs-install') throw new Error(t('remind.errInstall'));
+    if (support === 'blocked') throw new Error(t('remind.errBlocked'));
+    if (support !== 'ok') throw new Error(t('remind.errUnavailable'));
+    if ((await Notification.requestPermission()) !== 'granted') throw new Error(t('remind.errDeclined'));
     const reg = await navigator.serviceWorker.ready;
     const sub = (await reg.pushManager.getSubscription()) ?? (await reg.pushManager.subscribe({ userVisibleOnly: true, applicationServerKey: b64ToBytes(VAPID!) }));
-    await call({ action: 'subscribe', subscription: sub.toJSON(), remindHour: hour, tzOffsetMin: -new Date().getTimezoneOffset() });
+    await call({ action: 'subscribe', subscription: sub.toJSON(), remindHour: hour, tzOffsetMin: -new Date().getTimezoneOffset(), lang: useI18n.getState().locale });
     localStorage.setItem(KEY, String(hour));
     useReminder.setState({ hour });
   } catch (e) {
@@ -93,4 +94,4 @@ export async function disableReminder(): Promise<void> {
   }
 }
 
-export const hourLabel = (h: number) => new Date(2026, 0, 1, h).toLocaleTimeString(undefined, { hour: 'numeric' });
+export const hourLabel = (h: number) => new Date(2026, 0, 1, h).toLocaleTimeString(useI18n.getState().locale, { hour: 'numeric' });

@@ -2,11 +2,13 @@ import { AnimatePresence, motion } from 'framer-motion';
 import { useState } from 'react';
 import { audio } from '../audio/audio';
 import { applyUpdate, promptInstall, usePwa } from '../pwa';
+import { t, useT } from '../i18n/i18n';
 
 /** "A new version is ready" toast. Never interrupts a level: the player chooses when. */
 export function UpdateToast() {
   const ready = usePwa((s) => s.updateReady);
   const [later, setLater] = useState(false);
+  useT();
   return (
     <AnimatePresence>
       {ready && !later && (
@@ -18,11 +20,11 @@ export function UpdateToast() {
           role="status"
         >
           <div className="flex items-center gap-2 rounded-full bg-paper py-1.5 pr-1.5 pl-4 shadow-xl">
-            <span className="font-semibold">⛵ A new version is ready</span>
+            <span className="font-semibold">⛵ {t('pwa.ready')}</span>
             <button className="btn btn-sun min-h-10 px-4 text-base" onClick={applyUpdate}>
-              Update
+              {t('pwa.update')}
             </button>
-            <button className="min-h-10 px-2 text-ink-soft" aria-label="Later" onClick={() => setLater(true)}>
+            <button className="min-h-10 px-2 text-ink-soft" aria-label={t('pwa.later')} onClick={() => setLater(true)}>
               ✕
             </button>
           </div>
@@ -38,6 +40,7 @@ export function InstallButton() {
   const ios = usePwa((s) => s.iosHint);
   const installed = usePwa((s) => s.installed);
   const [help, setHelp] = useState(false);
+  useT();
   if (installed || (!canInstall && !ios)) return null;
   return (
     <>
@@ -49,7 +52,7 @@ export function InstallButton() {
           else setHelp(true);
         }}
       >
-        📲 Install the game
+        📲 {t('pwa.install')}
       </button>
       <AnimatePresence>
         {help && (
@@ -60,21 +63,19 @@ export function InstallButton() {
             exit={{ opacity: 0 }}
             onClick={() => setHelp(false)}
             role="dialog"
-            aria-label="Install on iPhone or iPad"
+            aria-label={t('pwa.iosLabel')}
           >
             <div className="safe-bottom panel w-full max-w-sm justify-self-center text-left">
-              <h3 className="text-xl font-bold">Add Ferrytale to your Home Screen</h3>
+              <h3 className="text-xl font-bold">{t('pwa.iosTitle')}</h3>
               <ol className="mt-2 list-decimal space-y-1 pl-5">
                 <li>
-                  Tap the <strong>Share</strong> button <span aria-hidden>⬆️</span> in Safari.
+                  {t('pwa.ios1')} <span aria-hidden>⬆️</span>
                 </li>
-                <li>
-                  Choose <strong>Add to Home Screen</strong>.
-                </li>
-                <li>Open Ferrytale from your Home Screen. It plays offline, too!</li>
+                <li>{t('pwa.ios2')}</li>
+                <li>{t('pwa.ios3')}</li>
               </ol>
               <button className="btn btn-sun mt-3 w-full" onClick={() => setHelp(false)} autoFocus>
-                Got it
+                {t('pwa.gotIt')}
               </button>
             </div>
           </motion.div>

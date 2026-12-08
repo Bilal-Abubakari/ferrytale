@@ -7,6 +7,13 @@ import { admin, handler, HttpError, json } from '../_shared/http.ts';
 
 const EPOCH = '2026-12-01';
 
+type Lang = 'en' | 'fr' | 'es';
+const TEXT: Record<Lang, { title(n: number, cast: string): string; streak(d: number): string; fresh: string }> = {
+  en: { title: (n, c) => `Daily #${n} is at the dock ${c}`, streak: (d) => `Keep your 🔥 ${d}-day streak going!`, fresh: 'A fresh puzzle, the same for everyone. Can you make par?' },
+  fr: { title: (n, c) => `Le défi n° ${n} attend au quai ${c}`, streak: (d) => `Gardez votre série 🔥 de ${d} jour${d > 1 ? 's' : ''} !`, fresh: 'Une nouvelle énigme, la même pour tout le monde. Ferez-vous le par ?' },
+  es: { title: (n, c) => `El reto n.º ${n} espera en el muelle ${c}`, streak: (d) => `¡Mantén tu racha 🔥 de ${d} día${d === 1 ? '' : 's'}!`, fresh: 'Un puzle nuevo, el mismo para todos. ¿Conseguirás el par?' },
+};
+
 Deno.serve(
   handler(async (req) => {
     const secret = Deno.env.get('CRON_SECRET');
@@ -22,10 +29,11 @@ Deno.serve(
     const cast = [...new Set(dailyPuzzle(day).entities.map((e: { emoji: string }) => e.emoji))].slice(0, 4).join('');
     let sent = 0;
     let removed = 0;
-    for (const s of (due ?? []) as { id: number; endpoint: string; p256dh: string; auth: string; streak: number }[]) {
+    for (const s of (due ?? []) as { id: number; endpoint: string; p256dh: string; auth: string; streak: number; lang: Lang }[]) {
+      const tx = TEXT[s.lang] ?? TEXT.en;
       const payload = JSON.stringify({
-        title: `Daily #${n} is at the dock ${cast}`,
-        body: s.streak > 0 ? `Keep your 🔥 ${s.streak}-day streak going!` : 'A fresh puzzle, the same for everyone. Can you make par?',
+        title: tx.title(n, cast),
+        body: s.streak > 0 ? tx.streak(s.streak) : tx.fresh,
         url: '/?open=daily&source=push',
         tag: `daily-${day}`,
       });

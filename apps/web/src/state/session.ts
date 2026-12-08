@@ -31,6 +31,9 @@ import { checkAchievements } from '../meta/achievements';
 import { submitDaily, submitScore, track, type DailyResponse } from '../meta/cloud';
 import { useRemoteConfig } from '../meta/remoteConfig';
 import { useProgress, type Mode } from './progress';
+import { failureText, placeText, t } from '../i18n/i18n';
+import { invalidText } from '../ui/failures';
+import { achievementTitle } from '../meta/achievements';
 import { useSettings } from './settings';
 
 export type { Mode } from './progress';
@@ -168,7 +171,7 @@ export function remainingSec(s: Pick<SessionState, 'clock' | 'limitSec' | 'run'>
 }
 
 export const placeName = (level: Level, loc: string): string =>
-  level.places?.[loc]?.name ?? (loc === 'left' ? 'near bank' : loc === 'right' ? 'far bank' : loc);
+  (level.places?.[loc]?.name ? placeText(level.id, loc, level.places[loc]!.name!) : undefined) ?? (loc === 'left' ? t('place.near') : loc === 'right' ? t('place.far') : loc);
 
 /** Reachable destinations for a boat, best guess first (forward, then islands, then back). */
 export function boatDestinations(level: Level, state: GameState, boatId: string): string[] {
@@ -217,7 +220,7 @@ function announceAchievements(set: (p: Partial<SessionState>) => void, get: () =
   const fresh = checkAchievements();
   if (!fresh.length) return;
   set({ unlocked: [...get().unlocked, ...fresh.map((a) => a.id)] });
-  fresh.forEach((a, i) => later(400 + i * 2800, () => get().say(`${a.icon} Achievement: ${a.title}`)));
+  fresh.forEach((a, i) => later(400 + i * 2800, () => get().say(`${a.icon} ${t('ach.toast', { title: achievementTitle(a.id) })}`)));
 }
 
 function initialDocks(level: Level, state: GameState): Record<string, string | null> {
@@ -371,14 +374,14 @@ export const useSession = create<SessionState>((set, get) => {
         const other = s.level.boats.find((b) => state.boats[b.id]!.location === at);
         if (!other || s.crew.length > 0) {
           audio.play('deny');
-          return s.say(other ? 'Finish loading this boat first, or tap the other boat.' : `There's no boat at the ${placeName(s.level, at!)}.`);
+          return s.say(other ? t('say.finishLoading') : t('say.noBoatAt', { place: placeName(s.level, at!) }));
         }
         boatId = other.id;
       }
       const boat = s.level.boats.find((b) => b.id === boatId)!;
       if (s.crew.length >= boat.seats) {
         audio.play('deny');
-        return s.say(`The boat only has ${boat.seats} seats.`);
+        return s.say(t('say.seats', { n: boat.seats }));
       }
       audio.play('board');
       haptic('board');
@@ -419,13 +422,13 @@ export const useSession = create<SessionState>((set, get) => {
       const aim = s.dest && dests.includes(s.dest) ? s.dest : dests[0];
       if (!aim) {
         audio.play('deny');
-        return s.say('This boat has nowhere to go.');
+        return s.say(t('say.nowhere'));
       }
       const move: Move = { boatId, passengers: s.crew, from, to: aim };
       const out = applyMove(level, state, move);
       if (out.kind === 'invalid') {
         audio.play('deny');
-        return s.say(out.message);
+        return s.say(invalidText(out.reason));
       }
       const reduced = useSettings.getState().reducedMotion;
       const docksNow = currentDocks(s);
@@ -459,7 +462,7 @@ export const useSession = create<SessionState>((set, get) => {
         later(duration * 0.45, () => {
           audio.play('swoop');
           const msg = level.constraints.find((c) => c.type === 'current')?.message;
-          get().say(msg ?? `The current sweeps the boat to the ${placeName(level, out.arrivedAt)}!`);
+          get().say(msg ? failureText(level.id, level.constraints.findIndex((c) => c.type === 'current'), msg) : t('say.current', { place: placeName(level, out.arrivedAt) }));
         });
       }
 
@@ -574,7 +577,7 @@ export const useSession = create<SessionState>((set, get) => {
             set({ run: { ...r, scores, usedSec, over: 'done' } });
             return;
           }
-          get().say(`Level ${nextIndex} of ${r.ids.length} done!`);
+          get().say(t('say.runProgress', { n: nextIndex, total: r.ids.length }));
           later(gameConfig.timing.winCelebration, () => get().start(r.ids[nextIndex]!, { run: { ...r, index: nextIndex, scores, usedSec } }));
           return;
         }
@@ -628,10 +631,10 @@ export const useSession = create<SessionState>((set, get) => {
       const s = get();
       if (!s.level || s.phase !== 'planning') return;
       const h = solverHint(s.level, currentState(s));
-      if (!h) return s.say('No way across from here. Try Undo.');
+      if (!h) return s.say(t('say.noWay'));
       if (!useProgress.getState().spendHint(useRemoteConfig.getState().hints_per_day)) {
         audio.play('deny');
-        return s.say('No hints left today. They refill at midnight (UTC).');
+        return s.say(t('say.noHints'));
       }
       useProgress.getState().bump((st) => ({ hintsUsed: st.hintsUsed + 1 }));
       track('hint_used', s.level.id, { moves: s.moveLog.length });

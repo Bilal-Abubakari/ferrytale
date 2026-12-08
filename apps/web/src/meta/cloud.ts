@@ -44,7 +44,7 @@ interface CloudState {
 
 export const useCloud = create<CloudState>(() => ({ status: cloudEnabled ? 'connecting' : 'offline', profile: null, email: null, lastSync: 0, error: null }));
 
-const SETTINGS_KEYS = ['musicVolume', 'sfxVolume', 'haptics', 'quality', 'liteMode', 'reducedMotion', 'showWeights', 'showRuleReminders', 'leftHanded', 'defaultMode'] as const;
+const SETTINGS_KEYS = ['musicVolume', 'sfxVolume', 'haptics', 'quality', 'liteMode', 'reducedMotion', 'showWeights', 'showRuleReminders', 'leftHanded', 'defaultMode', 'language'] as const;
 const settingsData = () => Object.fromEntries(SETTINGS_KEYS.map((k) => [k, useSettings.getState()[k]]));
 
 async function uid(): Promise<string | null> {
