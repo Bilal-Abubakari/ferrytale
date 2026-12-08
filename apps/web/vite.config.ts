@@ -1,9 +1,22 @@
 import tailwindcss from '@tailwindcss/vite';
 import react from '@vitejs/plugin-react';
+import { execSync } from 'node:child_process';
 import { defineConfig } from 'vite';
 import { serviceWorker } from './build/sw-plugin.ts';
 
+/** Release id for crash reports: the deploy's commit, else the local one, else 'dev'. */
+const release = (() => {
+  const sha = process.env.VERCEL_GIT_COMMIT_SHA ?? process.env.GITHUB_SHA;
+  if (sha) return sha.slice(0, 7);
+  try {
+    return execSync('git rev-parse --short HEAD', { stdio: ['ignore', 'pipe', 'ignore'] }).toString().trim();
+  } catch {
+    return 'dev';
+  }
+})();
+
 export default defineConfig({
+  define: { 'import.meta.env.VITE_RELEASE': JSON.stringify(release) },
   plugins: [react(), tailwindcss(), serviceWorker()],
   server: { host: true },
   build: {

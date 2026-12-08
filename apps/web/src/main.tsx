@@ -1,8 +1,10 @@
 import { StrictMode, lazy, Suspense } from 'react';
 import { createRoot } from 'react-dom/client';
+import { connectAnalytics, initMonitoring } from './lib/monitor';
 import { initPwa } from './pwa';
 import { ErrorBoundary } from './ui/ErrorBoundary';
 
+initMonitoring();
 initPwa();
 
 const params = new URLSearchParams(location.search);
@@ -19,7 +21,8 @@ const App = lazy(async () => {
 // The online layer (anonymous account, cloud save, remote config) loads after the game, off the critical path.
 if (!params.has('board')) {
   setTimeout(async () => {
-    const [{ initCloud, flushScores }, { loadRemoteConfig }] = await Promise.all([import('./meta/cloud'), import('./meta/remoteConfig')]);
+    const [{ initCloud, flushScores, track }, { loadRemoteConfig }] = await Promise.all([import('./meta/cloud'), import('./meta/remoteConfig')]);
+    connectAnalytics((name, props) => track(name, undefined, props));
     await Promise.all([initCloud(), loadRemoteConfig()]);
     flushScores();
   }, 1200);

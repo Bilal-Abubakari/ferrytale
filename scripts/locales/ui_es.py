@@ -91,7 +91,7 @@ ES = {
 'privacy.p2':'Empiezas como invitado con un nombre de capitán al azar. No te pedimos tu nombre, edad ni ubicación.',
 'privacy.p3':'Si vinculas un correo, solo lo usamos para iniciar sesión. Los demás jugadores nunca lo ven.',
 'privacy.p4':'Guardamos tu progreso, ajustes, puntuaciones, resultados diarios, racha, lista de amigos y nombre en la clasificación para sincronizarlos entre dispositivos.',
-'privacy.p5':'Contamos eventos de juego sencillos (nivel empezado, ganado, fallado, pista usada, dónde lo dejaste) para mejorar los puzles. Van ligados a tu identificador de invitado, nunca a un correo, y se borran con tu cuenta.',
+'privacy.p5':'Contamos eventos de juego sencillos (nivel empezado, ganado, fallado, pista usada, dónde lo dejaste), además de informes anónimos de errores y de velocidad de carga, para mejorar el juego. Van ligados a tu identificador de invitado, nunca a un correo, y se borran con tu cuenta.',
 'privacy.p6':'Las puntuaciones se comprueban en nuestro servidor repitiendo tus movimientos, para que las clasificaciones sean justas.',
 'privacy.p7':'Si activas los recordatorios diarios, guardamos la dirección push de este dispositivo hasta que los desactives.',
 'privacy.p8':'¿Sin conexión? Todo se queda en tu dispositivo hasta que vuelvas a estar en línea.',

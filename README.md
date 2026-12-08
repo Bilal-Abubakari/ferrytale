@@ -2,9 +2,15 @@
 
 *Every crossing tells a story.* A cozy 3D river-crossing puzzle PWA.
 
-**Status: Phase 5 (PWA).**
+**Status: Phase 6 (quality).**
 
-Phase 5 makes the game an installable app:
+Phase 6 polishes performance, accessibility and reach:
+- **Performance:** the 3D scene compiles its shaders before the first frame, and the online layer (Supabase) loads lazily after the game. On a throttled mid-range phone profile, Lighthouse performance went from 64 to 77, Total Blocking Time from 8.8 s to 1.0 s, and Time to Interactive from 11.6 s to 4.4 s.
+- **Accessibility:** automated axe audits (WCAG 2.2 AA) run on every screen and overlay on three devices, and they pass with no violations. Every colour pair meets contrast, and every control has a name. Lighthouse accessibility is 100.
+- **Languages:** English, French and Spanish, covering the whole UI, all 70 levels, the rule cards, achievements and the generated Daily Puzzles. The game follows the device language, or the player picks one in Settings (it syncs with the rest of the settings). Push reminders arrive in the chosen language.
+- **Monitoring:** crashes and Core Web Vitals are reported anonymously, to an optional Sentry-compatible DSN and to the game's own analytics table. No SDK is bundled.
+
+**Phase 5 (PWA)** makes the game an installable app:
 - **Install:** a web manifest with icons (including maskable and Apple touch icons) and Home Screen shortcuts. There's an install button on the title screen; on iPhone and iPad it shows the "Add to Home Screen" steps instead.
 - **Offline:** a service worker precaches every build asset, so after the first visit the whole game plays offline, including the Daily Puzzle, which is generated on the device.
 - **Updates:** a polite "A new version is ready" toast. It never interrupts a level.
@@ -109,3 +115,40 @@ supabase            Migrations (tables, RLS, leaderboard RPCs), seed (remote con
 - Keyboard: `1`–`9` board the Nth character at the active boat, `Enter`/`Space` rows, arrow keys pick the destination, `B` switches boats, `U` undoes, `R` restarts, `H` gives a hint, `Esc` pauses.
 - A polite live region narrates every action, so screen readers follow along.
 - Settings: default mode, reduced motion, left-handed layout, always show weights, rule reminders, music and SFX volume, haptics, and graphics quality (Auto steps down when FPS drops).
+
+## Languages
+
+UI strings live in `apps/web/src/i18n/en.ts`, which is the typed source of every key. French and Spanish are generated from the translation tables in `scripts/locales/`:
+
+```sh
+python3 scripts/locales/build.py   # writes apps/web/src/i18n/{fr,es}.ts and fails on any missing key or level text
+```
+
+Messages take `{vars}` and ICU-style plurals (`{n, plural, one {# star} other {# stars}}`). Each locale pack is a lazy chunk of about 13 kB gzipped, so English players never download it. Add `?lang=fr` to any URL to try a language.
+
+To add a language:
+1. Add it to `LOCALES` in `i18n/i18n.ts`.
+2. Add a column to the tables in `scripts/locales/`.
+3. Add its push reminder text in `supabase/functions/push-reminders`, and allow it in the `push_subscriptions.lang` check.
+
+## Monitoring
+
+`apps/web/src/lib/monitor.ts` reports uncaught errors, unhandled rejections and React render errors.
+- Reports go to the `events` table as `client_error`, always. They also go to `VITE_SENTRY_DSN` if it is set; that works with Sentry or GlitchTip.
+- Core Web Vitals (LCP, CLS, INP, TTFB) are reported once per page load as `web_vitals`.
+- Query strings are stripped from every URL, and nothing identifies the player.
+- At most 10 distinct errors are sent per session.
+- Builds are tagged with the commit (`VERCEL_GIT_COMMIT_SHA`, `GITHUB_SHA` or the local `git` hash).
+
+If you use Sentry, turn on *Prevent Storing of IP Addresses* in the project's security settings.
+
+Some useful queries:
+
+```sql
+-- top crashes this week
+select props->>'message' msg, props->>'release' rel, count(*) from events
+where name = 'client_error' and at > now() - interval '7 days' group by 1, 2 order by 3 desc limit 20;
+-- p75 Largest Contentful Paint by release
+select props->>'release', percentile_cont(0.75) within group (order by (props->>'lcp')::int) from events
+where name = 'web_vitals' and props ? 'lcp' group by 1;
+```

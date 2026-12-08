@@ -1,7 +1,7 @@
 import { t } from '../i18n/i18n';
 import { Component, type ReactNode } from 'react';
 
-/** Optional Sentry-compatible hook: set window.__ferrytaleReport = (err) => … (Phase 6 wires a DSN). */
+/** Render errors are reported through window.__ferrytaleReport (see lib/monitor.ts). */
 declare global {
   interface Window {
     __ferrytaleReport?: (error: unknown, info?: unknown) => void;

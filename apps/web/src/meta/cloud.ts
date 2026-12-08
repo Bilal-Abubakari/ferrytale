@@ -334,7 +334,7 @@ export const dailyBoard = (day: string, friends: boolean) => rpc<DailyRow>('dail
 
 // ---------------------------------------------------------------- analytics
 
-export type EventName = 'level_start' | 'level_win' | 'level_fail' | 'hint_used' | 'quit_point' | 'daily_win' | 'run_end';
+export type EventName = 'level_start' | 'level_win' | 'level_fail' | 'hint_used' | 'quit_point' | 'daily_win' | 'run_end' | 'client_error' | 'web_vitals';
 const EVENTS_KEY = 'ferrytale.events';
 let events: { name: EventName; level_id?: string; props?: Record<string, unknown> }[] = JSON.parse(localStorage.getItem(EVENTS_KEY) ?? '[]');
 

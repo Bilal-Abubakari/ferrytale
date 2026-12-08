@@ -138,6 +138,19 @@ describe('backend', { timeout: 60_000 }, () => {
     expect(n2).toBe(0);
   });
 
+  it('accepts crash and vitals reports, but drops oversized or malformed props', async () => {
+    const c = await player();
+    const { data: n } = await c.rpc('log_events', {
+      batch: [
+        { name: 'client_error', props: { type: 'TypeError', message: 'x is undefined' } },
+        { name: 'web_vitals', props: { lcp: 1800, cls: 0.02 } },
+        { name: 'client_error', props: { message: 'x'.repeat(3000) } },
+        { name: 'client_error', props: 'not an object' },
+      ],
+    });
+    expect(n).toBe(2);
+  });
+
   it('rate-limits score submissions', async () => {
     const c = await player();
     const results = [];

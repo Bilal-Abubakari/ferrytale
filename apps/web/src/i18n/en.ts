@@ -316,7 +316,7 @@ export const en = {
   "privacy.p2": "You start as a guest with a random captain name. We don’t ask for your name, age or location.",
   "privacy.p3": "If you link an email, we use it only to sign you in. Other players never see it.",
   "privacy.p4": "We store your progress, settings, scores, daily results, streak, friend list and leaderboard name so they sync across devices.",
-  "privacy.p5": "We count simple gameplay events (level started, won, failed, hint used, where you stopped) to make the puzzles better. They are tied to your guest id, never to an email, and deleted with your account.",
+  "privacy.p5": 'We count simple gameplay events (level started, won, failed, hint used, where you stopped), plus anonymous crash and loading-speed reports, to make the game better. They are tied to your guest id, never to an email, and deleted with your account.',
   "privacy.p6": "Scores are checked on our server by replaying your moves, so the leaderboards stay fair.",
   "privacy.p7": "If you turn on daily reminders, we keep this device’s push address until you turn them off.",
   "privacy.p8": "Offline? Everything stays on your device until you’re back online.",

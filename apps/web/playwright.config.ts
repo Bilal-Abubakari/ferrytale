@@ -1,6 +1,6 @@
 import { defineConfig, devices } from '@playwright/test';
 
-const game = /(game|meta|debug-board|a11y|i18n)\.spec\.ts/;
+const game = /(game|meta|debug-board|a11y|i18n|health)\.spec\.ts/;
 
 export default defineConfig({
   testDir: './e2e',
@@ -8,6 +8,9 @@ export default defineConfig({
   reporter: process.env.CI ? 'github' : 'list',
   // WebGL on CI's software GPU is slow; one retry absorbs timing flakes.
   retries: process.env.CI ? 1 : 0,
+  // Without a GPU, the first shader compile blocks the main thread for seconds
+  // (no KHR_parallel_shader_compile), so screen transitions get more time.
+  expect: { timeout: 15_000 },
   use: { baseURL: 'http://localhost:5173', trace: 'retain-on-failure' },
   projects: [
     { name: 'pixel-7', testMatch: game, use: { ...devices['Pixel 7'] } },

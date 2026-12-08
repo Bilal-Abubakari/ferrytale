@@ -91,7 +91,7 @@ FR = {
 'privacy.p2':'Vous commencez en invité avec un nom de capitaine au hasard. Nous ne demandons ni votre nom, ni votre âge, ni votre position.',
 'privacy.p3':'Si vous associez un e-mail, il sert uniquement à vous connecter. Les autres joueurs ne le voient jamais.',
 'privacy.p4':'Nous conservons votre progression, vos réglages, scores, résultats quotidiens, série, liste d’amis et nom au classement pour les synchroniser entre vos appareils.',
-'privacy.p5':'Nous comptons de simples événements de jeu (niveau commencé, gagné, raté, indice utilisé, où vous vous êtes arrêté) pour améliorer les énigmes. Ils sont liés à votre identifiant d’invité, jamais à un e-mail, et supprimés avec votre compte.',
+'privacy.p5':'Nous comptons de simples événements de jeu (niveau commencé, gagné, raté, indice utilisé, où vous vous êtes arrêté), ainsi que des rapports anonymes de plantage et de vitesse de chargement, pour améliorer le jeu. Ils sont liés à votre identifiant d’invité, jamais à un e-mail, et supprimés avec votre compte.',
 'privacy.p6':'Les scores sont vérifiés sur notre serveur en rejouant vos coups, pour des classements équitables.',
 'privacy.p7':'Si vous activez les rappels quotidiens, nous gardons l’adresse push de cet appareil jusqu’à ce que vous les désactiviez.',
 'privacy.p8':'Hors ligne ? Tout reste sur votre appareil jusqu’à votre retour en ligne.',
